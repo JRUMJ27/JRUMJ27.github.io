@@ -568,6 +568,8 @@
   gtag('js', new Date());
   gtag('config', 'G-BS2YC87NZ2');
 </script>
+<link rel="stylesheet" href="assets/cozy-v2.css">
+<link rel="canonical" href="https://jrumj27.github.io/whiskey-match.html">
 </head>
 <body>
 
@@ -699,7 +701,7 @@
         </div>
 
         <div class="facts">
-          <span>총 6문항</span><i></i><span>약 30초</span><i></i><span>실제 위스키 17종</span>
+          <span>총 6문항</span><i></i><span>약 30초</span><i></i><span>실제 위스키 32종</span>
         </div>
 
         <button class="btn" id="startBtn" type="button">테스트 시작하기</button>
@@ -820,29 +822,8 @@
         </div>
 
         <div class="alts" aria-label="대안 위스키 추천">
-          <h3 class="alts-title">이런 한 병도 잘 맞아요</h3>
-          <div class="alt">
-            <span class="alt-ico" aria-hidden="true">
-              <svg viewBox="0 0 160 160"><use href="#w-bourbon" id="alt1Ico" x="-8" y="-10" width="176" height="176"/></svg>
-            </span>
-            <span class="alt-body">
-              <span class="alt-k">Alternative 01</span>
-              <div class="alt-name" id="alt1Name"></div>
-              <div class="alt-spec" id="alt1Spec"></div>
-              <div class="alt-why" id="alt1Why"></div>
-            </span>
-          </div>
-          <div class="alt">
-            <span class="alt-ico" aria-hidden="true">
-              <svg viewBox="0 0 160 160"><use href="#w-bourbon" id="alt2Ico" x="-8" y="-10" width="176" height="176"/></svg>
-            </span>
-            <span class="alt-body">
-              <span class="alt-k">Alternative 02</span>
-              <div class="alt-name" id="alt2Name"></div>
-              <div class="alt-spec" id="alt2Spec"></div>
-              <div class="alt-why" id="alt2Why"></div>
-            </span>
-          </div>
+          <h3 class="alts-title" id="altTitle">이런 한 병도 잘 맞아요</h3>
+          <div class="alt-list" id="altList" style="display:flex;flex-direction:column;gap:10px"></div>
         </div>
 
         <p class="quote" id="resQuote"></p>
@@ -913,9 +894,24 @@
         </div>
       </section>
 
-      <p class="foot">
+      <!-- ===== 테스트 안내 · 해석 포인트 · FAQ (정적 콘텐츠) ===== -->
+<section class="gz gz-light" aria-labelledby="gz-title">
+  <span class="gz-kicker">TEST GUIDE · 이 테스트 안내</span>
+  <h2 id="gz-title">나만의 위스키 바텐더 추천 테스트 — 이 테스트 안내</h2>
+  <p>어떤 향·단맛·피트·마시는 법·안주·예산을 6문항으로 고르면 32종의 위스키 중 내 취향에 가장 가까운 한 병과 마시는 법, 안주 페어링을 추천해 주는 테스트예요.</p>
+  <p>결과에는 취향 일치도, 향미·도수·가격대, 맛 프로필 게이지와 대안 위스키 5종이 담겨요.</p>
+  <p class="gz-extra-text">위스키 추천은 실제 국내에서 유통되는 제품을 바탕으로 향·단맛·피트·바디 점수를 계산해요. 도수와 숙성 연수는 제품 정보이며, 가격은 판매처·시즌에 따라 달라질 수 있어요.</p>
+  <h3>해석 포인트</h3>
+  <ul><li>버번·셰리·스페이사이드·피트·부드러운 스타일 중 취향에 가까운 원액을 찾아요.</li><li>가격은 2026년 12월 국내 판매처 시세 기준 대략값이에요.</li><li>음주는 만 19세 이상부터, 과음은 금물이에요.</li></ul>
+  <h3>자주 묻는 질문 (FAQ)</h3>
+  <dl class="gz-faq"><dt>위스키를 처음 마셔요.</dt><dd>피트가 적고 달콤·부드러운 스타일을 골라 보세요.</dd><dt>추천은 어떤 기준인가요?</dt><dd>향·단맛·피트·도수·안주·예산 점수를 합산해요.</dd><dt>가격이 실제와 다른데요?</dt><dd>판매처·시즌에 따라 달라질 수 있어요.</dd></dl>
+  <div class="gz-links"><a href="guides/whiskey-beginner-guide.html">📖 위스키 입문 가이드: 싱글몰트·블렌디드·버번 차이와 마시는 법 <span>가이드 읽기</span></a><a href="guides/wine-beginner-guide.html">📖 와인 입문자를 위한 품종·바디감·산도 선택 가이드 <span>가이드 읽기</span></a></div>
+  <p class="gz-note">이 테스트는 재미와 참고를 위한 콘텐츠이며, 결과는 브라우저 안에서만 계산됩니다.</p>
+</section>
+
+<p class="foot">
         <b>코지 테스트 랩</b> · 점선 박스는 광고가 들어갈 자리<br>
-        <a href="index.html">전체 테스트</a> · <a href="about.html">사이트 소개</a> · <a href="privacy.html">개인정보처리방침</a><br>
+        <a href="index.html">전체 테스트</a> · <a href="about.html">사이트 소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="guides/index.html">가이드</a> · <a href="terms.html">이용약관</a><br>
         음주는 만 19세 이상부터, 과음은 금물이에요. 가격은 2026년 12월 국내 시세 기준이에요.
       </p>
 
@@ -1323,7 +1319,22 @@
       why: "복숭아·파인애플 같은 화사한 과일 향에 코코넛·버터의 부드러움, 생강·계피의 긴 여운이 이어지는 재패니즈 싱글몰트의 아이콘. 부드럽고 정교한 한 병을 특별한 날에.",
       quote: "정교한 한 잔, 시간을 들일수록 빛나요.",
       altWhy: "정교한 재패니즈 싱글몰트"
-    }
+    },
+    {"id": "jameson-black", "style": "smooth", "brand": "제임슨", "name": "블랙 배럴", "en": "Jameson Black Barrel Irish Whiskey", "age": "NAS", "abv": "40%", "origin": "아일랜드", "region": "아일랜드 더블린", "type": "트리플 디스틸 아이리시 위스키 (더블 차링 캐스크)", "price": "약 5.5~7만 원대 (700ml)", "tier": 2, "sweet": 64, "peat": 0, "spicy": 36, "body": 60, "serve": ["neat", "rocks", "highball"], "serveTip": "니트로 마시면 구운 오크와 토피 향이 또렷해요. 온더락·하이볼도 잘 어울려요.", "food": ["chocolate", "cheese", "bbq"], "foodTip": "다크초콜릿·견과류와 잘 어울리고, 짭조름한 치즈·육포에도 무난해요.", "notes": "바닐라 · 토피 · 구운 오크 · 은은한 향신료", "why": "더블 차링한 버번·셰리 캐스크에서 숙성해 제임슨 특유의 부드러움에 구운 오크와 달콤한 토피가 깊게 얹힌 버전이에요.", "quote": "부드러움을 한 겹 더 구운 한 잔.", "altWhy": "구운 오크의 부드러운 아이리시"},
+    {"id": "tullamore-dew", "style": "smooth", "brand": "털라모어", "name": "D.E.W.", "en": "Tullamore D.E.W. Original Irish Whiskey", "age": "NAS", "abv": "40%", "origin": "아일랜드", "region": "아일랜드 오팔리", "type": "트리플 디스틸 · 트리플 블렌드 아이리시 위스키", "price": "약 3.8~4.6만 원대 (700ml)", "tier": 1, "sweet": 66, "peat": 0, "spicy": 30, "body": 48, "serve": ["neat", "rocks", "highball"], "serveTip": "니트로도 부드럽고 하이볼로도 산뜻해요. 온더락에 얼음을 크게 넣어 천천히 마셔 보세요.", "food": ["cheese", "chocolate", "bbq"], "foodTip": "고다·체다 치즈나 가벼운 육포와 잘 맞아요. 튀김·바비큐에도 부담이 없어요.", "notes": "사과 · 배 · 바닐라 · 시트러스", "why": "몰트·그레인·포트 스틸 세 가지 원액을 모두 트리플 디스틸해 산뜻한 과일향과 부드러운 질감이 특징이에요. 아이리시 입문용으로 부담이 적습니다.", "quote": "가볍고 산뜻한 첫 아이리시.", "altWhy": "가성비 아이리시"},
+    {"id": "monkey-shoulder", "style": "speyside", "brand": "몽키 숄더", "name": "몽키 숄더", "en": "Monkey Shoulder Blended Malt Scotch Whisky", "age": "NAS", "abv": "40%", "origin": "스코틀랜드", "region": "스코틀랜드 스페이사이드", "type": "블렌디드 몰트 스카치", "price": "약 5~6.5만 원대 (700ml)", "tier": 2, "sweet": 62, "peat": 0, "spicy": 38, "body": 52, "serve": ["neat", "rocks", "highball"], "serveTip": "하이볼 베이스로 특히 인기가 많고, 니트·온더락으로도 꿀·오렌지 향이 잘 느껴져요.", "food": ["chocolate", "cheese", "bbq"], "foodTip": "다크초콜릿·견과류와 잘 어울리고, 치즈·바비큐에도 무난해요.", "notes": "오렌지 껍질 · 꿀 · 바닐라 · 은은한 몰트", "why": "스페이사이드의 세 싱글몰트를 블렌딩해 부드럽고 둥근 꿀·오렌지 풍미가 중심이에요. 어떤 자리에나 어울리는 무난한 블렌디드 몰트입니다.", "quote": "어느 자리에나 어울리는 둥근 한 잔.", "altWhy": "부드러운 블렌디드 몰트"},
+    {"id": "glenmorangie-lasanta", "style": "sherry", "brand": "글렌모렌지", "name": "라산타 12년", "en": "Glenmorangie Lasanta 12 Year Old", "age": "12년", "abv": "43%", "origin": "스코틀랜드", "region": "스코틀랜드 하이랜드", "type": "셰리 캐스크 피니시 싱글몰트", "price": "약 8~10만 원대 (700ml)", "tier": 2, "sweet": 72, "peat": 0, "spicy": 40, "body": 60, "serve": ["neat", "rocks"], "serveTip": "니트로 천천히 향을 음미해 보세요. 온더락으로 달콤함이 한층 부드러워져요.", "food": ["chocolate", "cheese"], "foodTip": "다크초콜릿, 건과일, 숙성 치즈와 특히 잘 어울려요.", "notes": "건포도 · 초콜릿 · 토피 · 향신료", "why": "버번 캐스크에서 10년 숙성한 뒤 셰리 캐스크에서 2년 더 익혀 건포도·초콜릿·토피 같은 진한 단맛이 입혀진 싱글몰트예요. 셰리 향 입문으로 좋습니다.", "quote": "진한 단맛이 포근하게 감도는 한 잔.", "altWhy": "셰리 피니시 입문"},
+    {"id": "highland-park-12", "style": "peaty", "brand": "하이랜드 파크", "name": "12년", "en": "Highland Park 12 Year Old Viking Honour", "age": "12년", "abv": "40%", "origin": "스코틀랜드", "region": "스코틀랜드 오크니 제도", "type": "싱글몰트 (은은한 히더 피트)", "price": "약 7~8.5만 원대 (700ml)", "tier": 2, "sweet": 60, "peat": 22, "spicy": 42, "body": 56, "serve": ["neat", "rocks"], "serveTip": "니트로 마시면 꿀·오렌지 향 뒤로 은은한 스모크가 따라와요. 물 몇 방울로 향을 열어도 좋아요.", "food": ["chocolate", "cheese", "bbq"], "foodTip": "다크초콜릿·숙성 치즈와 잘 어울리고, 훈제 고기·바비큐에도 좋아요.", "notes": "꿀 · 오렌지 · 맥아 · 은은한 스모크", "why": "오크니 특유의 은은한 히더 피트와 꿀·오렌지 같은 달콤한 과일향이 균형을 이루는 싱글몰트예요. 스모키함을 처음 접하는 분께 딱 좋은 강도입니다.", "quote": "은은한 연기 위에 달콤함이 번지는 한 잔.", "altWhy": "은은한 피트 입문"},
+    {"id": "laphroaig-quarter-cask", "style": "peaty", "brand": "라프로익", "name": "쿼터 캐스크", "en": "Laphroaig Quarter Cask", "age": "NAS", "abv": "48%", "origin": "스코틀랜드", "region": "스코틀랜드 아일레이", "type": "쿼터 캐스크 숙성 피트 싱글몰트", "price": "약 7~9만 원대 (700ml)", "tier": 2, "sweet": 42, "peat": 88, "spicy": 50, "body": 70, "serve": ["neat", "rocks", "highball"], "serveTip": "니트로도 좋지만 물을 몇 방울 떨어뜨리면 스모크가 부드러워져요. 하이볼로도 진한 개성이 살아 있어요.", "food": ["cheese", "bbq", "chocolate"], "foodTip": "훈제 연어·바비큐, 블루치즈처럼 개성 강한 안주와 잘 어울려요.", "notes": "이탄 스모크 · 요오드 · 바닐라 · 검은 후추", "why": "작은 쿼터 캐스크에서 숙성해 오크와 스모크가 진하게 배어든 라프로익이에요. 도수 48%지만 바닐라 같은 단맛이 받쳐 주어 피트 마니아에게 사랑받습니다.", "quote": "연기와 바다, 그리고 오크의 깊이.", "altWhy": "피트 마니아용"},
+    {"id": "johnnie-walker-black", "style": "smooth", "brand": "조니 워커", "name": "블랙 라벨 12년", "en": "Johnnie Walker Black Label 12 Year Old Blended Scotch Whisky", "age": "12년", "abv": "40%", "origin": "스코틀랜드", "region": "스코틀랜드 (블렌디드)", "type": "블렌디드 스카치", "price": "약 5~6.5만 원대 (700ml)", "tier": 2, "sweet": 58, "peat": 14, "spicy": 40, "body": 54, "serve": ["neat", "rocks", "highball"], "serveTip": "니트·온더락 모두 무난하고, 하이볼로 마시면 스모크가 가볍게 느껴져요.", "food": ["cheese", "chocolate", "bbq"], "foodTip": "치즈·훈제 육류·다크초콜릿과 두루 잘 어울려요.", "notes": "말린 과일 · 바닐라 · 오크 · 은은한 스모크", "why": "40여 종의 몰트와 그레인을 블렌딩한 스테디셀러로, 달콤한 말린 과일·바닐라에 은은한 훈연이 더해져 균형이 좋아요. 식당·바에서 가장 만나기 쉬운 스카치입니다.", "quote": "언제 마셔도 익숙한 클래식.", "altWhy": "국민 블렌디드 스카치"},
+    {"id": "makers-46", "style": "bourbon", "brand": "메이커스 마크", "name": "46", "en": "Maker's 46 Kentucky Straight Bourbon Whisky", "age": "NAS", "abv": "47%", "origin": "미국", "region": "미국 켄터키", "type": "휘티드 버번 (프렌치 오크 스태브 피니시)", "price": "약 6.5~8.5만 원대 (750ml)", "tier": 2, "sweet": 72, "peat": 0, "spicy": 35, "body": 58, "serve": ["neat", "rocks"], "serveTip": "니트로 카라멜·구운 오크 향을 음미해 보세요. 온더락에서도 달콤함이 잘 살아 있어요.", "food": ["chocolate", "cheese", "bbq"], "foodTip": "다크초콜릿·견과류, 숙성 치즈, 바비큐와 잘 어울려요.", "notes": "카라멜 · 바닐라 · 구운 오크 · 계피", "why": "오리지널 메이커스 마크를 프렌치 오크 스태브로 한 번 더 숙성해 카라멜과 바닐라에 구운 오크·계피 향이 더해진 버번이에요. 47%의 도수로 풍미가 한층 진합니다.", "quote": "달콤함에 구운 향을 한 겹 더.", "altWhy": "진한 달콤함의 업그레이드 버번"},
+    {"id": "woodford-double-oak", "style": "bourbon", "brand": "우드포드", "name": "더블 오크", "en": "Woodford Reserve Double Oaked Kentucky Straight Bourbon Whiskey", "age": "NAS", "abv": "43.2%", "origin": "미국", "region": "미국 켄터키", "type": "켄터키 스트레이트 버번 (더블 오크 숙성)", "price": "약 8~10만 원대 (750ml)", "tier": 2, "sweet": 76, "peat": 0, "spicy": 42, "body": 66, "serve": ["neat", "rocks"], "serveTip": "니트로 메이플·토스트 오크 향을 천천히 음미해 보세요. 온더락에서도 진한 단맛이 살아 있어요.", "food": ["chocolate", "cheese", "bbq"], "foodTip": "다크초콜릿·피칸, 숙성 치즈, 달콤짭짤한 바비큐와 잘 어울려요.", "notes": "메이플 · 카라멜 · 바닐라 · 토스트 오크", "why": "두 번 구운 새 오크통에서 추가 숙성해 메이플·카라멜처럼 진한 단맛과 토스트한 오크 향이 가득한 버번이에요. 디저트 같은 풍미를 원할 때 잘 맞습니다.", "quote": "디저트처럼 진한 버번.", "altWhy": "달콤·진한 더블 오크"},
+    {"id": "springbank10", "style": "peaty", "brand": "스프링뱅크", "name": "스프링뱅크 10년", "en": "Springbank 10 Year Old Campbeltown Single Malt Scotch Whisky", "age": "10년", "abv": "46%", "origin": "스코틀랜드", "region": "스코틀랜드 캠벨타운", "type": "캠벨타운 싱글몰트 (라이트 피트)", "price": "약 22~30만 원대 (700ml)", "tier": 3, "sweet": 54, "peat": 24, "spicy": 36, "body": 58, "serve": ["neat", "rocks"], "serveTip": "물 몇 방울을 떨어뜨린 니트가 가장 좋아요. 오일리한 질감과 짭짤한 바닷바람, 사과·꿀이 천천히 열려요.", "food": ["cheese", "bbq", "chocolate"], "foodTip": "숙성 체다·고다 치즈, 훈제 고기·육포, 다크초콜릿과 잘 어울려요. 짭조름한 안주가 캠벨타운의 짠기를 살려 줘요.", "notes": "사과 · 배 · 꿀 · 짭짤한 바닷바람 · 은은한 피트 · 오일리한 질감. 젖은 흙·밀랍 같은 펑키한 개성 위로 가벼운 훈연이 스쳐 지나가요.", "why": "캠벨타운 특유의 펑키한 개성과 짭짤한 짠기, 사과·꿀의 과실미, 가벼운 피트가 한 잔에 겹쳐진 싱글몰트예요. 46%의 도수에 비냉각 여과라 질감이 오일리하고, ‘은은한 훈연’을 좋아하는 입맛에 특히 잘 맞아요.", "quote": "바닷바람을 머금은, 캠벨타운의 클래식.", "altWhy": "캠벨타운 라이트 피트의 교과서"},
+    {"id": "kilkerran12", "style": "peaty", "brand": "킬커란", "name": "킬커란 12년", "en": "Kilkerran 12 Year Old Campbeltown Single Malt Scotch Whisky", "age": "12년", "abv": "46%", "origin": "스코틀랜드", "region": "스코틀랜드 캠벨타운", "type": "캠벨타운 싱글몰트 (라이트 피트)", "price": "약 13~17만 원대 (700ml)", "tier": 3, "sweet": 52, "peat": 20, "spicy": 34, "body": 52, "serve": ["neat", "rocks"], "serveTip": "니트로 마시면 레몬 껍질과 꿀, 은은한 훈연이 차례로 올라와요. 온더락에서는 미네랄감이 더 또렷해져요.", "food": ["cheese", "bbq", "chocolate"], "foodTip": "담백한 숙성 치즈, 훈제 연어·육포, 고소한 견과와 잘 어울려요.", "notes": "레몬 껍질 · 꿀 · 보리 · 미네랄 · 은은한 훈연. 젖은 돌 같은 미네랄감과 산뜻한 과실미가 나란히 이어져요.", "why": "캠벨타운 글렌가일 증류소의 12년 싱글몰트로, 가벼운 훈연과 짭짤한 미네랄감이 매력이에요. 레몬·꿀처럼 산뜻한 과실미가 중심이라 피트가 처음인 분도 편하게 즐길 수 있어요.", "quote": "가볍게 스치는 훈연, 산뜻한 캠벨타운.", "altWhy": "가장 산뜻한 캠벨타운 라이트 피트"},
+    {"id": "glenallachie12", "style": "sherry", "brand": "글렌알라키", "name": "글렌알라키 12년", "en": "GlenAllachie 12 Year Old Speyside Single Malt Scotch Whisky", "age": "12년", "abv": "46%", "origin": "스코틀랜드", "region": "스코틀랜드 스페이사이드", "type": "싱글몰트 스카치 (셰리·버진 오크)", "price": "약 9~12만 원대 (700ml)", "tier": 2, "sweet": 78, "peat": 0, "spicy": 40, "body": 64, "serve": ["neat", "rocks"], "serveTip": "니트로 마시면 건포도·다크초콜릿·버터스카치가 진하게 퍼져요. 온더락에서도 단맛이 뭉개지지 않아요.", "food": ["chocolate", "cheese", "none"], "foodTip": "다크초콜릿·건과일, 숙성 체다 치즈와 잘 어울려요. 46%의 진한 단맛이라 안주 없이도 좋아요.", "notes": "다크초콜릿 · 건포도 · 버터스카치 · 시나몬 · 오크. 셰리 캐스크의 진한 단맛에 스파이스가 한 겹 더해져요.", "why": "셰리 캐스크 중심으로 숙성해 건포도·다크초콜릿·버터스카치 같은 진한 단맛이 풍부한 스페이사이드 싱글몰트예요. 46%의 넉넉한 도수까지 더해져 ‘달콤하고 진한 셰리’를 원할 때 잘 맞아요.", "quote": "달콤함이 진할수록, 오래 기억돼요.", "altWhy": "가성비 좋은 진한 셰리 캐스크"},
+    {"id": "arran10", "style": "speyside", "brand": "아란", "name": "아란 10년", "en": "Arran 10 Year Old Island Single Malt Scotch Whisky", "age": "10년", "abv": "46%", "origin": "스코틀랜드", "region": "스코틀랜드 아란섬", "type": "아란섬 싱글몰트 (논피트)", "price": "약 7~9만 원대 (700ml)", "tier": 2, "sweet": 66, "peat": 0, "spicy": 26, "body": 48, "serve": ["neat", "highball", "rocks"], "serveTip": "니트로 마시면 청사과·시트러스와 꿀이 산뜻하게 열려요. 하이볼로도 과실미가 잘 살아 있어요.", "food": ["cheese", "chocolate", "none"], "foodTip": "고소한 치즈, 화이트 초콜릿·과일 디저트와 잘 어울려요. 안주 없이 향만 음미해도 좋아요.", "notes": "청사과 · 레몬 · 바닐라 · 꿀 · 맑은 과실미. 피트 없이 산뜻한 아란섬의 개성이 그대로 담겨 있어요.", "why": "피트 없이 청사과·시트러스·꿀의 산뜻한 과실미를 중심으로, 46%의 도수로 맑고 깨끗하게 떨어지는 아란섬 싱글몰트예요. 스페이사이드의 과일·꿀 스타일을 좋아하면서 조금 더 또렷한 도수를 원할 때 잘 맞아요.", "quote": "산뜻한 과실미, 46%의 맑은 한 모금.", "altWhy": "논피트 청사과·꿀의 산뜻한 싱글몰트"},
+    {"id": "hibiki-harmony", "style": "smooth", "brand": "산토리", "name": "히비키 하모니", "en": "Suntory Hibiki Japanese Harmony Blended Whisky", "age": "NAS", "abv": "43%", "origin": "일본", "region": "일본 (블렌디드)", "type": "재패니즈 블렌디드", "price": "약 13~18만 원대 (700ml)", "tier": 3, "sweet": 66, "peat": 6, "spicy": 28, "body": 50, "serve": ["neat", "rocks", "highball"], "serveTip": "니트로 마시면 꿀·오렌지 필·미즈나라 오크 향이 부드럽게 이어져요. 온더락이나 하이볼로 가볍게 즐겨도 좋아요.", "food": ["chocolate", "none", "cheese"], "foodTip": "화이트 초콜릿·과일 디저트, 담백한 치즈와 잘 어울려요. 안주 없이 향을 음미하기에도 좋아요.", "notes": "꿀 · 오렌지 필 · 화이트 초콜릿 · 미즈나라 오크 · 옅은 스모크. 여러 증류소의 원액을 부드럽게 블렌딩해 향이 차분하게 이어져요.", "why": "산토리의 여러 증류소 원액을 부드럽게 블렌딩한 재패니즈 블렌디드예요. 꿀·오렌지 필·화이트 초콜릿처럼 달콤하고 둥근 향에 미즈나라 오크의 은은함이 더해져 ‘부드럽고 깔끔한’ 취향에 잘 맞아요.", "quote": "부드러움 속에, 다정한 하모니.", "altWhy": "부드러운 재패니즈 블렌디드"},
+    {"id": "hakushu12", "style": "peaty", "brand": "산토리", "name": "하쿠슈 12년", "en": "Suntory Hakushu 12 Year Old Single Malt Japanese Whisky", "age": "12년", "abv": "43%", "origin": "일본", "region": "일본 (싱글몰트)", "type": "재패니즈 싱글몰트 (라이트 피트)", "price": "약 30~38만 원대 (700ml)", "tier": 3, "sweet": 56, "peat": 24, "spicy": 30, "body": 48, "serve": ["neat", "rocks", "highball"], "serveTip": "니트로 마시면 청사과·허브 향과 옅은 훈연이 산뜻하게 올라와요. 온더락에서는 허브·스모크가 더 또렷해져요.", "food": ["chocolate", "none", "cheese"], "foodTip": "담백한 치즈, 과일 디저트와 잘 어울려요. 안주 없이 향과 옅은 훈연을 음미하기 좋아요.", "notes": "청사과 · 허브 · 레몬 · 옅은 스모크 · 부드러운 오크. 숲을 닮은 산뜻함 위로 은은한 훈연이 스쳐 지나가요.", "why": "하쿠슈 증류소 특유의 산뜻한 허브·청사과 향에 옅은 피트 훈연이 더해진 재패니즈 싱글몰트예요. ‘은은한 훈연은 좋지만 강한 피트는 부담스럽다’는 입맛에 잘 맞아요.", "quote": "숲의 공기를 닮은, 옅은 훈연.", "altWhy": "산뜻한 허브·옅은 훈연의 재패니즈 싱글몰트"}
   ];
 
   var ORDER = WHISKEYS.map(function (w) { return w.id; });
@@ -1400,7 +1411,16 @@
     balvenie12: "The Balvenie", glendronach12: "The GlenDronach", aberlour12: "Aberlour",
     macallan12: "The Macallan", talisker10: "Talisker", laphroaig10: "Laphroaig",
     ardbeg10: "Ardbeg", lagavulin16: "Lagavulin", jameson: "Jameson",
-    toki: "Suntory", yamazaki12: "Yamazaki"
+    toki: "Suntory", yamazaki12: "Yamazaki",
+    "jameson-black": "Jameson", "tullamore-dew": "Tullamore D.E.W.", "monkey-shoulder": "Monkey Shoulder",
+    "glenmorangie-lasanta": "Glenmorangie", "highland-park-12": "Highland Park", "laphroaig-quarter-cask": "Laphroaig",
+    "johnnie-walker-black": "Johnnie Walker", "makers-46": "Maker's Mark", "woodford-double-oak": "Woodford Reserve",
+    springbank10: "Springbank",
+    kilkerran12: "Kilkerran",
+    glenallachie12: "GlenAllachie",
+    arran10: "Arran",
+    "hibiki-harmony": "Hibiki",
+    hakushu12: "Hakushu"
   };
 
   var STYLE_ADJ = {
@@ -1538,14 +1558,8 @@
     resServeTip: document.getElementById("resServeTip"),
     resFoodBest: document.getElementById("resFoodBest"),
     resFoodTip: document.getElementById("resFoodTip"),
-    alt1Ico: document.getElementById("alt1Ico"),
-    alt1Name: document.getElementById("alt1Name"),
-    alt1Spec: document.getElementById("alt1Spec"),
-    alt1Why: document.getElementById("alt1Why"),
-    alt2Ico: document.getElementById("alt2Ico"),
-    alt2Name: document.getElementById("alt2Name"),
-    alt2Spec: document.getElementById("alt2Spec"),
-    alt2Why: document.getElementById("alt2Why"),
+    altList: document.getElementById("altList"),
+    altTitle: document.getElementById("altTitle"),
     resQuote: document.getElementById("resQuote"),
     resSummary: document.getElementById("resSummary"),
     copyBtn: document.getElementById("copyBtn"),
@@ -1596,7 +1610,7 @@
     return out;
   }
 
-  function summarize(w, pct, alt1, alt2) {
+  function summarize(w, pct, alts) {
     return [
       "🥃 나만의 위스키 바텐더 추천 테스트",
       "오늘의 한 병: " + fullName(w) + " (" + w.en + ")",
@@ -1608,7 +1622,7 @@
       "· 마시는 법: " + topServe(w) + " — " + w.serveTip,
       "· 안주 페어링: " + topFood(w) + " — " + w.foodTip,
       "· 가격대: " + w.price,
-      "· 대안: " + fullName(alt1) + " (" + alt1.age + " · " + alt1.abv + ", " + alt1.price + ") / " + fullName(alt2) + " (" + alt2.age + " · " + alt2.abv + ", " + alt2.price + ")",
+      "· 대안: " + alts.map(function (a) { return fullName(a) + " (" + a.age + " · " + a.abv + ", " + a.price + ")"; }).join(" / "),
       "",
       "※ 가격은 2026년 12월 국내 시세 기준, 판매처에 따라 달라질 수 있어요.",
       "음주는 만 19세 이상부터, 과음은 금물!"
@@ -1628,7 +1642,7 @@
       var raw = window.localStorage.getItem(STORE_KEY);
       if (!raw) return null;
       var data = JSON.parse(raw);
-      if (!data || !data.top || !BY_ID[data.top[0]] || !BY_ID[data.top[1]] || !BY_ID[data.top[2]]) return null;
+      if (!data || !data.top || !BY_ID[data.top[0]]) return null;
       return data;
     } catch (e) {
       return null;
@@ -1727,7 +1741,7 @@
     });
     var rows = scoreAll(ansKeys);
     var pct = matchPercent(rows);
-    var top = rows.slice(0, 3).map(function (r) { return r.w.id; });
+    var top = rows.slice(0, 7).map(function (r) { return r.w.id; });
     var payload = {
       top: top,
       match: pct,
@@ -1750,17 +1764,23 @@
     window.setTimeout(function () { fillEl.style.width = val + "%"; }, 50);
   }
 
-  function paintAlt(prefix, w) {
-    el[prefix + "Ico"].setAttribute("href", styleIcon(w.style));
-    el[prefix + "Name"].textContent = fullName(w);
-    el[prefix + "Spec"].textContent = w.age + " · " + w.abv + " · " + w.region + " · " + w.price;
-    el[prefix + "Why"].textContent = w.altWhy;
+  function altHTML(w, i) {
+    var no = (i + 1 < 10 ? "0" : "") + (i + 1);
+    return '<div class="alt">' +
+      '<span class="alt-ico" aria-hidden="true"><svg viewBox="0 0 160 160"><use href="' + styleIcon(w.style) + '" x="-8" y="-10" width="176" height="176"></use></svg></span>' +
+      '<span class="alt-body"><span class="alt-k">Alternative ' + no + '</span>' +
+      '<div class="alt-name">' + fullName(w) + '</div>' +
+      '<div class="alt-spec">' + w.age + ' · ' + w.abv + ' · ' + w.region + ' · ' + w.price + '</div>' +
+      '<div class="alt-why">' + w.altWhy + '</div></span></div>';
   }
 
   function renderResult(top, pct, ans) {
     var w = BY_ID[top[0]];
-    var alt1 = BY_ID[top[1]] || BY_ID[ORDER[1]];
-    var alt2 = BY_ID[top[2]] || BY_ID[ORDER[2]];
+    var alts = [];
+    for (var ai = 1; ai < 6; ai++) {
+      var aw = BY_ID[top[ai]] || BY_ID[ORDER[(ai + 1) % ORDER.length]];
+      if (aw && aw.id !== w.id && alts.indexOf(aw) < 0) alts.push(aw);
+    }
     current = w;
 
     el.resUse.setAttribute("href", styleIcon(w.style));
@@ -1795,11 +1815,11 @@
     el.resFoodBest.textContent = topFood(w);
     el.resFoodTip.textContent = w.foodTip;
 
-    paintAlt("alt1", alt1);
-    paintAlt("alt2", alt2);
+    el.altList.innerHTML = alts.map(function (a, i) { return altHTML(a, i); }).join("");
+    if (el.altTitle) el.altTitle.textContent = "이런 한 병도 잘 맞아요 · 추천 " + alts.length + "종";
 
     el.resQuote.textContent = w.quote;
-    el.resSummary.textContent = summarize(w, pct, alt1, alt2);
+    el.resSummary.textContent = summarize(w, pct, alts);
   }
 
   el.retryBtn.addEventListener("click", function () {

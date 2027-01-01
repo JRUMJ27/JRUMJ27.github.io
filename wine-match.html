@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#6d2340">
-<meta name="description" content="30초면 끝나는 와인 취향 테스트. 종류·당도·산미·탄닌·곁들일 음식·예산을 고르면 실제 유통 중인 와인 19종 중 내 취향에 맞는 한 병과 빈티지, 안주 팁을 소믈리에처럼 추천해 드려요.">
+<meta name="description" content="30초면 끝나는 와인 취향 테스트. 종류·당도·산미·탄닌·곁들일 음식·예산을 고르면 실제 유통 중인 와인 31종 중 내 취향에 맞는 한 병과 빈티지, 안주 팁을 소믈리에처럼 추천해 드려요.">
 <title>나만의 와인 소믈리에 추천 테스트 | 코지 테스트 랩</title>
 <style>
   :root{
@@ -445,6 +445,8 @@
   gtag('js', new Date());
   gtag('config', 'G-BS2YC87NZ2');
 </script>
+<link rel="stylesheet" href="assets/cozy-v2.css">
+<link rel="canonical" href="https://jrumj27.github.io/wine-match.html">
 </head>
 <body>
 
@@ -536,7 +538,7 @@
         </div>
 
         <div class="facts">
-          <span>총 6문항</span><i></i><span>약 30초</span><i></i><span>실제 와인 19종</span>
+          <span>총 6문항</span><i></i><span>약 30초</span><i></i><span>실제 와인 31종</span>
         </div>
 
         <button class="btn" id="startBtn" type="button">와인 추천받기</button>
@@ -654,10 +656,25 @@
         </div>
       </section>
 
-      <p class="foot">
+      <!-- ===== 테스트 안내 · 해석 포인트 · FAQ (정적 콘텐츠) ===== -->
+<section class="gz gz-light" aria-labelledby="gz-title">
+  <span class="gz-kicker">TEST GUIDE · 이 테스트 안내</span>
+  <h2 id="gz-title">나만의 와인 소믈리에 추천 테스트 — 이 테스트 안내</h2>
+  <p>와인 종류·당도·산미·탄닌·바디·안주·예산을 6문항으로 고르면 31종의 와인 중 내 취향에 가장 맞는 와인과 어울리는 안주, 마시는 방법을 추천해 주는 테스트예요.</p>
+  <p>결과에는 취향 궁합 %, 와인 기본 정보와 맛 프로필 게이지, 그리고 다음으로 잘 맞는 대안 와인 6종이 담겨요.</p>
+  <p class="gz-extra-text">와인 추천은 실제 유통 중인 대중적인 와인을 기준으로 취향 점수를 계산해요. 같은 와인이라도 빈티지와 마시는 온도에 따라 맛이 달라질 수 있어요.</p>
+  <h3>해석 포인트</h3>
+  <ul><li>바디감·산도·당도·탄닌 네 가지 지표로 내 취향과의 거리를 계산해요.</li><li>가격대는 국내 판매처 기준 대략값이며 시즌·판매처에 따라 달라져요.</li><li>19세 미만은 음주하지 마세요.</li></ul>
+  <h3>자주 묻는 질문 (FAQ)</h3>
+  <dl class="gz-faq"><dt>양이 적게 나오는데요?</dt><dd>6문항이면 30초면 끝나요.</dd><dt>추천 와인은 어디서 사나요?</dt><dd>편의점·마트·온라인몰에서 찾을 수 있는 대중적인 와인 위주예요.</dd><dt>와인 가격이 맞나요?</dt><dd>대략적인 가격대이며 시점에 따라 달라질 수 있어요.</dd></dl>
+  <div class="gz-links"><a href="guides/wine-beginner-guide.html">📖 와인 입문자를 위한 품종·바디감·산도 선택 가이드 <span>가이드 읽기</span></a><a href="guides/whiskey-beginner-guide.html">📖 위스키 입문 가이드: 싱글몰트·블렌디드·버번 차이와 마시는 법 <span>가이드 읽기</span></a></div>
+  <p class="gz-note">이 테스트는 재미와 참고를 위한 콘텐츠이며, 결과는 브라우저 안에서만 계산됩니다.</p>
+</section>
+
+<p class="foot">
         <b>코지 테스트 랩</b> &middot; 재미로 보는 테스트 &middot; 응답은 서버에 저장되지 않아요<br>
         19세 미만은 음주하지 마세요. 가격대는 국내 판매처 기준 대략적인 값이에요.<br>
-        <a href="index.html">전체 테스트</a> &middot; <a href="about.html">사이트 소개</a> &middot; <a href="privacy.html">개인정보처리방침</a>
+        <a href="index.html">전체 테스트</a> &middot; <a href="about.html">사이트 소개</a> &middot; <a href="privacy.html">개인정보처리방침</a> &middot; <a href="guides/index.html">가이드</a> &middot; <a href="terms.html">이용약관</a>
       </p>
 
     </div>
@@ -671,7 +688,7 @@
 (function () {
   "use strict";
 
-  /* ---------------- wine database (실제 유통 와인 19종) ---------------- */
+  /* ---------------- wine database (실제 유통 와인 31종) ---------------- */
   var WINES = [
     {
       id: "yt-pinot", kind: "red", icon: "#wine-red",
@@ -881,7 +898,19 @@
       why: "1942년부터 이어진 포르투갈 대표 로제예요. 딸기·라즈베리의 살짝 달콤한 과실에 약한 기포가 톡톡 터져 편하게 즐기기 좋습니다.",
       pairing: "치킨·튀김, 과일·치즈, 가벼운 파스타, 디저트.",
       tip: "6~8℃로 차갑게. 도수 11%로 가볍고 달콤한 스타일이에요."
-    }
+    },
+    {"id": "trapiche-terraza-malbec", "kind": "red", "icon": "#wine-red", "brandKo": "트라피체", "brandEn": "Trapiche", "nameKo": "테라자 말벡", "nameEn": "Terraza Malbec", "vintage": "2023", "grape": "말벡 100%", "origin": "아르헨티나 멘도사", "price": "약 2만~2만 7천 원대", "tier": 1, "sweet": 2, "acid": 3, "tannin": 3, "body": 4, "food": ["meat", "pasta", "dessert"], "why": "자두·블랙베리와 제비꽃 향이 풍부하고 탄닌이 매끄러운 아르헨티나 대표 말벡이에요. 밝은 과실미 덕분에 고기 요리부터 매콤한 음식까지 두루 잘 어울립니다.", "pairing": "소고기 스테이크, 바비큐, 매콤한 멕시코 요리, 숙성 체다 치즈.", "tip": "16~18℃에서. 개봉 후 30분쯤 두면 탄닌이 부드러워져요."},
+    {"id": "casillero-cab", "kind": "red", "icon": "#wine-red", "brandKo": "카시예로 델 디아블로", "brandEn": "Casillero del Diablo", "nameKo": "카베르네 소비뇽", "nameEn": "Cabernet Sauvignon", "vintage": "2023", "grape": "카베르네 소비뇽 100%", "origin": "칠레 센트럴 밸리", "price": "약 1만 8천~2만 3천 원대", "tier": 1, "sweet": 1, "acid": 3, "tannin": 4, "body": 4, "food": ["meat", "pasta", "dessert"], "why": "블랙커런트·자두에 바닐라와 구운 파프리카 향이 어우러진 데일리 카베르네예요. 2만 원 안팎의 가격에 묵직한 바디를 즐기기 좋습니다.", "pairing": "등심 스테이크, 소고기 불고기, 토마토 라구 파스타, 고다 치즈.", "tip": "16~18℃에서 20~30분 미리 열어 두세요. 도수 13.5%로 무난한 편이에요."},
+    {"id": "campo-viejo-rioja", "kind": "red", "icon": "#wine-red", "brandKo": "캄포 비에호", "brandEn": "Campo Viejo", "nameKo": "리오하 템프라니요", "nameEn": "Rioja Tempranillo", "vintage": "2022", "grape": "템프라니요 중심 블렌딩", "origin": "스페인 리오하", "price": "약 2만~2만 8천 원대", "tier": 1, "sweet": 1, "acid": 3, "tannin": 3, "body": 3, "food": ["meat", "pasta", "dessert"], "why": "말린 체리·가죽에 바닐라 같은 오크 향이 부드럽게 감도는 스페인 리오하 스테디셀러예요. 탄닌이 둥글어 와인 입문자도 편하게 즐깁니다.", "pairing": "하몽·살라미, 양고기 구이, 토마토 파스타, 만체고 치즈.", "tip": "15~17℃에서. 오크 숙성향이 좋아 30분쯤 미리 열어 두면 향이 풍성해져요."},
+    {"id": "errazuriz-estate-cab", "kind": "red", "icon": "#wine-red", "brandKo": "에라주리스", "brandEn": "Errázuriz", "nameKo": "에스테이트 카베르네 소비뇽", "nameEn": "Estate Cabernet Sauvignon", "vintage": "2022", "grape": "카베르네 소비뇽 중심 블렌딩", "origin": "칠레 아콩카과 밸리", "price": "약 3만~3만 8천 원대", "tier": 2, "sweet": 1, "acid": 3, "tannin": 4, "body": 4, "food": ["meat", "pasta", "dessert"], "why": "잘 익은 블랙베리와 카시스에 허브·초콜릿 향이 더해진 아콩카과 밸리의 카베르네예요. 매끄러운 탄닌과 균형 잡힌 산도가 장점입니다.", "pairing": "소고기 스테이크, 양갈비, 버섯 크림 파스타, 숙성 치즈.", "tip": "16~18℃에서 30분쯤 디캔팅해 드세요. 구매 후 2~3년 안에 즐기기 좋아요."},
+    {"id": "yt-chardonnay", "kind": "white", "icon": "#wine-white", "brandKo": "옐로우 테일", "brandEn": "Yellow Tail", "nameKo": "옐로우 테일 샤르도네", "nameEn": "Yellow Tail Chardonnay", "vintage": "2023", "grape": "샤르도네 100%", "origin": "호주 사우스이스턴 오스트레일리아", "price": "약 1만 3천~1만 6천 원대", "tier": 1, "sweet": 1, "acid": 2, "tannin": 1, "body": 3, "food": ["seafood", "pasta", "alone"], "why": "복숭아·파인애플의 부드러운 과실미에 은은한 바닐라 향이 더해진 가성비 샤르도네예요. 산미가 부담스럽지 않아 화이트 입문자에게 잘 맞습니다.", "pairing": "크림 파스타, 구운 닭고기, 새우 요리, 부드러운 치즈.", "tip": "10~12℃로 살짝 차갑게. 너무 차게 마시면 단맛이 덜 느껴져요."},
+    {"id": "villa-maria-sb", "kind": "white", "icon": "#wine-white", "brandKo": "빌라 마리아", "brandEn": "Villa Maria", "nameKo": "프라이빗 빈 소비뇽 블랑", "nameEn": "Private Bin Sauvignon Blanc", "vintage": "2023", "grape": "소비뇽 블랑 100%", "origin": "뉴질랜드 말보로", "price": "약 2만~2만 6천 원대", "tier": 1, "sweet": 1, "acid": 5, "tannin": 1, "body": 2, "food": ["seafood", "pasta", "alone"], "why": "패션프루트·라임·허브 향이 선명하게 터지는 말보로 소비뇽 블랑이에요. 칼칼한 산미가 기름진 요리와 해산물을 산뜻하게 받쳐 줍니다.", "pairing": "굴·회, 새우구이, 닭가슴살 샐러드, 염소치즈.", "tip": "8~10℃로 충분히 차갑게. 개봉 후 2~3일 안에 마시면 좋아요."},
+    {"id": "freixenet-cordon-brut", "kind": "sparkling", "icon": "#wine-sparkling", "brandKo": "프레시넷", "brandEn": "Freixenet", "nameKo": "코르돈 네그로 브륏", "nameEn": "Cordon Negro Brut", "vintage": "NV", "grape": "마카베오·샤렐로·파레야다 블렌딩", "origin": "스페인 카바", "price": "약 1만 5천~2만 원대", "tier": 1, "sweet": 1, "acid": 4, "tannin": 1, "body": 2, "food": ["seafood", "pasta", "alone"], "why": "사과·시트러스의 산뜻한 과실과 고운 기포가 어우러진 스페인 카바예요. 샴페인보다 가격 부담이 적어 데일리 스파클링으로 좋습니다.", "pairing": "핑거푸드, 회·튀김, 샐러드, 가벼운 파스타.", "tip": "6~8℃로 차갑게. 잔에 따른 뒤 바로 마셔야 기포가 오래 살아 있어요."},
+    {"id": "miraval-rose", "kind": "rose", "icon": "#wine-rose", "brandKo": "미라발", "brandEn": "Miraval", "nameKo": "미라발 로제", "nameEn": "Miraval Rosé", "vintage": "2023", "grape": "그르나슈·쌩쏘·롤 블렌딩", "origin": "프랑스 프로방스", "price": "약 5만~6만 원대", "tier": 3, "sweet": 1, "acid": 3, "tannin": 1, "body": 2, "food": ["seafood", "pasta", "alone"], "why": "복숭아·라즈베리의 우아한 향과 매끄러운 산미가 어우러진 프로방스 로제예요. 브래드 피트·졸리 가문이 소유한 와이너리로도 알려져 있습니다.", "pairing": "해산물·그릴 생선, 니수아즈 샐러드, 가벼운 파스타, 브런치.", "tip": "8~10℃로 차갑게. 특별한 날의 브런치·피크닉에 잘 어울려요."},
+    {"id": "casa-concha-cab", "kind": "red", "icon": "#wine-red", "brandKo": "마르케스 데 카사 콘차", "brandEn": "Marqués de Casa Concha", "nameKo": "카베르네 소비뇽", "nameEn": "Cabernet Sauvignon", "vintage": "2022", "grape": "카베르네 소비뇽 중심 블렌딩", "origin": "칠레 마우레 밸리", "price": "약 3만 5천~4만 5천 원대", "tier": 2, "sweet": 1, "acid": 3, "tannin": 4, "body": 4, "food": ["meat", "pasta", "dessert"], "why": "콘차이토로의 프리미엄 라인으로, 블랙커런트·자두와 오크 향이 촘촘하게 짜인 카베르네예요. 구조감이 좋아 스테이크와 잘 어울립니다.", "pairing": "숙성 스테이크, 양고기, 바비큐, 진한 치즈.", "tip": "16~18℃에서 30분~1시간 디캔팅해 마시면 좋아요."},
+    {"id": "trimbach-gw", "kind": "white", "icon": "#wine-white", "brandKo": "트림바크", "brandEn": "Trimbach", "nameKo": "게뷔르츠트래미너", "nameEn": "Gewürztraminer", "vintage": "2022", "grape": "게뷔르츠트래미너 100%", "origin": "프랑스 알자스", "price": "약 4만~5만 원대", "tier": 2, "sweet": 2, "acid": 3, "tannin": 1, "body": 3, "food": ["dessert", "seafood", "pasta"], "why": "장미 꽃잎·리치·복숭아처럼 화려한 아로마가 가득하고, 알자스 특유의 드라이한 마무리로 스파이시한 여운이 남는 화이트예요. 1626년부터 이어온 트림바크 가문의 대표 품종으로, 향이 진한 음식과도 잘 어울립니다.", "pairing": "푸아그라 테린, 뮌스터 치즈, 과일 타르트, 매콤한 아시안 요리.", "tip": "8~10℃로 차갑게. 향이 진하므로 잔을 돌리며 향을 먼저 즐겨 보세요."},
+    {"id": "fevre-chablis", "kind": "white", "icon": "#wine-white", "brandKo": "윌리엄 페브르", "brandEn": "William Fèvre", "nameKo": "샤블리", "nameEn": "Chablis", "vintage": "2022", "grape": "샤르도네 100%", "origin": "프랑스 부르고뉴 샤블리", "price": "약 4만 5천~5만 5천 원대", "tier": 2, "sweet": 1, "acid": 4, "tannin": 1, "body": 2, "food": ["seafood", "alone", "pasta"], "why": "오크 향 없이 석회암 토양의 미네랄과 청사과·레몬의 산뜻함을 그대로 담은 샤르도네예요. 굴·해산물과 가장 잘 어울리는 ‘바다의 화이트’로 불립니다.", "pairing": "생굴·조개, 생선회, 해산물 파스타, 튀김.", "tip": "8~10℃로 차갑게. 오크 숙성 없는 산뜻한 스타일이에요."},
+    {"id": "pio-cesare-barolo", "kind": "red", "icon": "#wine-red", "brandKo": "피오 체사레", "brandEn": "Pio Cesare", "nameKo": "바롤로", "nameEn": "Barolo", "vintage": "2019", "grape": "네비올로 100%", "origin": "이탈리아 피에몬테 바롤로", "price": "약 14~18만 원대", "tier": 3, "sweet": 1, "acid": 4, "tannin": 5, "body": 5, "food": ["meat", "pasta", "dessert"], "why": "장미 꽃잎·타르·말린 체리 향과 촘촘한 탄닌, 높은 산미가 특징인 네비올로의 왕, 바롤로예요. 1881년부터 이어온 피오 체사레의 대표작으로, 시간이 지날수록 우아해집니다.", "pairing": "브레이즈드 비프, 트러플 파스타, 양송이 리소토, 숙성 파르미지아노.", "tip": "18℃ 전후로 1시간 이상 디캔팅하면 탄닌이 부드러워져요."}
   ];
 
   var QUESTIONS = [
@@ -1095,7 +1124,7 @@
     if (!last) return;
     var w = wineById(last.id);
     var ranked = rankWines(last.ans);
-    var alts = ranked.filter(function (r) { return r.w.id !== w.id; }).slice(0, 2).map(function (r) { return r.w; });
+    var alts = ranked.filter(function (r) { return r.w.id !== w.id; }).slice(0, 6).map(function (r) { return r.w; });
     renderResult(w, last.ans, last.pct || 90, alts);
     show(el.result);
   });
@@ -1175,7 +1204,7 @@
     var ranked = rankWines(ans);
     var top = ranked[0];
     var pct = matchPercent(ans, top.s);
-    var alts = ranked.slice(1, 3).map(function (r) { return r.w; });
+    var alts = ranked.slice(1, 7).map(function (r) { return r.w; });
     try {
       window.localStorage.setItem(STORE_KEY, JSON.stringify({ id: top.w.id, ans: ans, pct: pct, at: new Date().toISOString() }));
     } catch (e) { /* storage may be blocked; the test still works */ }
@@ -1289,7 +1318,7 @@
       '<div class="block"><h3>어울리는 안주 팁</h3><p>' + w.pairing + '</p></div>' +
       '<div class="block"><h3>이렇게 즐겨보세요</h3><p>' + w.tip + '</p></div>';
 
-    var altHtml = '<div class="alts-title">다음으로 잘 맞는 대안 와인</div>';
+    var altHtml = '<div class="alts-title">다음으로 잘 맞는 대안 와인 · 추천 ' + alts.length + '종</div>';
     alts.forEach(function (a, i) { altHtml += altHTML(a, i); });
     el.alts.innerHTML = altHtml;
 
