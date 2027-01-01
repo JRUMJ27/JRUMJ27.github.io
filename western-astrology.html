@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#eef1f6">
-<meta name="description" content="생년월일(양력)만 입력하면 태양 별자리와 달 별자리를 계산해 4원소·3양식·수호성·키워드, 성격·연애·일과 재물·2027년 흐름까지 5줄씩 풀어 주는 서양 별자리·점성술 리포트. 12별자리 상세 해설과 점성술 용어 안내 포함.">
+<meta name="theme-color" content="#F5F7FA">
+<meta name="description" content="생년월일(양력)과 태어난 시각을 입력하면 태양·달·상승 별자리와 원형 출생 차트(네이탈 휠), 10행성 배치, 4원소·3양식 그래프, 주요 각도(어스펙트), 12별자리궁 별자리 연결선 일러스트와 성격·연애·일과 재물·2027년 흐름까지 풀어 주는 무료 서양 별자리·점성술 리포트.">
 <title>서양 별자리·점성술 리포트 (태양 별자리·달 별자리) | 코지 테스트 랩</title>
 <style>
   :root{
@@ -135,7 +135,7 @@
 
   /* ---------- result head ---------- */
   .report-head{position:relative; padding:4px 2px 0; margin-bottom:4px;}
-  .report-head .mast{font-family:var(--font-mono); font-size:9.5px; letter-spacing:.2em; color:var(--accent); font-weight:700; margin-bottom:4px;}
+  .report-head .mast{font-family:var(--font-mono); font-size:9.5px; letter-spacing:.16em; color:var(--accent); font-weight:700; margin-bottom:4px; padding-right:54px;}
   .report-title{font-family:var(--font-display); font-size:clamp(22px,6.2vw,28px); line-height:1.32; font-weight:700; letter-spacing:-0.02em; margin:0 0 9px; padding-right:54px;}
   .report-title em{font-style:normal; color:var(--accent);}
   .seal-stamp{
@@ -324,6 +324,249 @@
   .page .gz.gz-light .gz-links a span{color:var(--ink-3);}
   .page .gz.gz-light .gz-note{color:var(--ink-3);}
 
+  /* ================= v4 업그레이드: 소프트 오로라 배경 · 히어로 배너 · 차트 컴포넌트 ================= */
+  body{
+    background-color:#F5F7FA;
+    background-image:
+      radial-gradient(70% 30% at 10% -4%, rgba(199,207,255,.62) 0%, rgba(199,207,255,0) 70%),
+      radial-gradient(58% 26% at 94% 4%, rgba(255,214,226,.55) 0%, rgba(255,214,226,0) 72%),
+      radial-gradient(52% 26% at 78% 26%, rgba(197,235,255,.45) 0%, rgba(197,235,255,0) 72%),
+      radial-gradient(64% 30% at 20% 96%, rgba(210,243,232,.5) 0%, rgba(210,243,232,0) 72%),
+      linear-gradient(180deg,#f8fafe 0%,#eef2f8 100%);
+    background-attachment:fixed;
+  }
+  .sheet{border-radius:24px; border-color:rgba(24,27,34,.07); box-shadow:0 30px 64px -36px rgba(27,40,90,.38), 0 2px 6px rgba(27,40,90,.04);}
+
+  /* 상단 히어로 배너 */
+  .hero-banner{
+    position:relative; overflow:hidden; isolation:isolate;
+    display:grid; gap:8px; padding:16px 14px 16px;
+    border-radius:24px; border:1px solid rgba(24,27,34,.07);
+    background:
+      radial-gradient(70% 90% at 100% 0%, rgba(255,226,214,.75) 0%, rgba(255,226,214,0) 70%),
+      radial-gradient(60% 80% at 0% 100%, rgba(207,214,255,.75) 0%, rgba(207,214,255,0) 70%),
+      linear-gradient(140deg,#f1f4ff 0%,#f8f6ff 44%,#edf7ff 74%,#fff6f1 100%);
+    box-shadow:0 20px 44px -34px rgba(60,70,160,.4);
+    text-align:center;
+  }
+  .hero-banner::after{
+    content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(circle at 12% 16%, rgba(255,255,255,.9) 0 1.4px, transparent 2.4px),
+      radial-gradient(circle at 88% 12%, rgba(124,140,232,.55) 0 1.4px, transparent 2.4px),
+      radial-gradient(circle at 8% 82%, rgba(229,150,120,.5) 0 1.2px, transparent 2.2px),
+      radial-gradient(circle at 92% 78%, rgba(111,184,168,.55) 0 1.3px, transparent 2.3px);
+    opacity:.9;
+  }
+  .hb-art{
+    width:142px; height:142px; margin:0 auto; border-radius:34px; overflow:hidden;
+    background:#ffffff; border:1px solid rgba(255,255,255,.9);
+    box-shadow:0 22px 38px -24px rgba(80,90,180,.55), 0 0 0 5px rgba(255,255,255,.55);
+  }
+  .hb-art img{display:block; width:100%; height:100%; object-fit:cover;}
+  .hero-banner h1{
+    font-family:var(--font-display); font-weight:700;
+    font-size:clamp(23px, 6.4vw, 31px); line-height:1.32; letter-spacing:-0.025em;
+    margin:0 0 8px; color:var(--ink);
+  }
+  .hero-banner h1 em{font-style:normal; color:var(--accent);}
+  .hero-banner .lede{margin:0 auto; max-width:420px; font-size:13px; line-height:1.7; color:var(--ink-2);}
+  .hb-chips{display:flex; flex-wrap:wrap; justify-content:center; gap:4px; margin-top:9px;}
+  .hb-chips span{font-size:10px; font-weight:700; color:var(--accent-deep); background:rgba(255,255,255,.78); border:1px solid rgba(79,70,184,.18); border-radius:99px; padding:3px 8px; line-height:1.4;}
+  @media (min-width:480px){
+    .hero-banner{grid-template-columns:1fr 156px; align-items:center; text-align:left; padding:20px 18px;}
+    .hb-art{order:2; width:156px; height:156px;}
+    .hb-text{order:1;}
+    .hero-banner .lede{margin:0;}
+    .hero-banner .kicker{margin-bottom:6px;}
+    .hb-chips{justify-content:flex-start;}
+    .hero-banner .kicker{font-size:9px; letter-spacing:.2em; color:var(--accent); font-weight:700; text-transform:uppercase; margin-bottom:5px;}
+  }
+
+  /* 시간 + 분 */
+  .time-row{display:grid; grid-template-columns:1.35fr 1fr; gap:7px;}
+  select:disabled{opacity:.5; cursor:not-allowed; background-color:#f3f5f9;}
+
+  /* ---------- 결과: 출생 차트 카드 ---------- */
+  .chart-card{
+    margin-top:2px; padding:12px 8px 12px; border-radius:24px;
+    border:1px solid var(--line); background:linear-gradient(180deg,#ffffff 0%,#f6f8fe 100%);
+    box-shadow:0 16px 38px -30px rgba(27,40,90,.4);
+  }
+  .wheel-wrap{max-width:460px; margin:0 auto;}
+  .wheel-svg{display:block; width:100%; height:auto;}
+  .wheel-meta{display:flex; flex-wrap:wrap; gap:5px; justify-content:center; margin:10px 4px 0;}
+  .wm-chip{
+    display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:99px;
+    font-size:10.5px; font-weight:700; color:var(--ink-2); background:#ffffff; border:1px solid var(--line);
+    line-height:1.5;
+  }
+  .wm-chip.accent{color:var(--accent-deep); border-color:rgba(79,70,184,.3); background:var(--accent-soft);}
+  .wm-chip.warm{color:#9a5a3e; border-color:rgba(229,150,120,.4); background:#fff4ef;}
+  .wheel-legend{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:5px 11px;
+    margin:10px 4px 0; padding-top:9px; border-top:1px dashed var(--line);
+  }
+  .wl-item{display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:700; color:var(--ink-2); line-height:1.4;}
+  .wl-line{display:inline-block; width:20px; height:0; border-top:2px solid; border-radius:2px;}
+  .wl-line.dash{border-top-style:dashed;}
+  .wl-dot{width:7px; height:7px; border-radius:50%; display:inline-block;}
+  .chart-note{font-size:11px; line-height:1.65; color:var(--ink-3); margin:9px 4px 0;}
+
+  /* ---------- 결과: 빅3 일러스트 카드 ---------- */
+  .big3{display:flex; flex-direction:column; gap:10px;}
+  .sign-hero{
+    display:grid; grid-template-columns:96px 1fr; gap:11px; align-items:start;
+    border:1px solid var(--line); border-radius:20px; padding:11px;
+    background:linear-gradient(180deg,#ffffff,#f7f9fd); min-width:0;
+    box-shadow:0 12px 26px -24px rgba(27,40,90,.4);
+  }
+  .sign-hero.moon{background:linear-gradient(180deg,#ffffff,#f4f5fe);}
+  .sign-hero.rising{background:linear-gradient(180deg,#ffffff,#f2f9f8);}
+  .sign-hero.moon .sc-glyph{background:radial-gradient(circle at 35% 30%, #8d84ef, #4f46b8 62%, #37318f); box-shadow:0 0 20px -8px rgba(79,70,184,.65);}
+  .sign-hero.rising .sc-glyph{background:radial-gradient(circle at 35% 30%, #7fd2c2, #2f9a88 62%, #1f7a6b); box-shadow:0 0 20px -8px rgba(47,154,136,.6);}
+  .sign-hero .sh-art{border-radius:17px; overflow:hidden; min-width:0; box-shadow:0 10px 20px -16px rgba(27,40,90,.45);}
+  .sign-hero .sh-art svg{display:block; width:100%; height:auto;}
+  .sign-hero .sh-main{min-width:0;}
+  .sign-hero .sc-top{margin-bottom:3px;}
+  .sign-hero .sc-glyph{width:34px; height:34px; font-size:17px;}
+  .sign-hero .sc-name{font-size:19px; margin:0 0 0;}
+  .sign-hero .sc-name small{font-size:10.5px; margin-left:2px;}
+  .sc-deg{margin:2px 0 7px; font-size:11px; color:var(--ink-3); line-height:1.5;}
+  .sc-deg b{color:var(--ink); font-weight:700;}
+  .sign-hero .sc-kw{margin-bottom:7px;}
+  .sign-hero .sc-kw span{font-size:10px; padding:1.5px 7px;}
+  .sign-hero .sc-facts{padding-top:6px;}
+  .sign-hero .sc-facts div{padding:4px 0; display:grid; grid-template-columns:42px 1fr; gap:6px; align-items:baseline;}
+  .sign-hero .sc-facts dt{font-size:8.5px; letter-spacing:.06em;}
+  .sign-hero .sc-facts dd{margin:0; font-size:10.5px; line-height:1.5;}
+  .sign-hero .sc-facts dd b{font-size:11px; margin-right:2px;}
+  @media (min-width:430px){
+    .sign-hero{grid-template-columns:116px 1fr; gap:13px; padding:12px 13px;}
+    .sign-hero .sc-name{font-size:21px;}
+    .sign-hero .sc-facts div{grid-template-columns:48px 1fr;}
+    .sign-hero .sc-facts dd{font-size:11px;}
+  }
+
+  /* ---------- 결과: 4원소 · 3양식 그래프 ---------- */
+  .graph-card{
+    margin-top:9px; padding:13px 12px 12px; border-radius:20px; border:1px solid var(--line);
+    background:linear-gradient(180deg,#ffffff,#f8f9fe);
+    box-shadow:0 12px 28px -26px rgba(27,40,90,.4);
+  }
+  .graph-card:first-of-type{margin-top:0;}
+  .graph-title{display:flex; align-items:baseline; gap:7px; margin:0 0 11px; font-size:13.5px; font-weight:800; color:var(--ink); letter-spacing:-0.01em;}
+  .graph-title small{font-family:var(--font-mono); font-size:8.5px; letter-spacing:.14em; color:var(--accent); font-weight:700;}
+  .el-graph{display:grid; grid-template-columns:112px 1fr; gap:11px; align-items:center;}
+  .el-donut{min-width:0;}
+  .donut-svg{display:block; width:100%; height:auto;}
+  .el-rows{display:flex; flex-direction:column; gap:7px; min-width:0;}
+  .el-row{display:grid; grid-template-columns:9px 1fr auto; gap:3px 6px; align-items:center; min-width:0;}
+  .el-dot{width:9px; height:9px; border-radius:50%; display:block;}
+  .el-name{font-size:12px; font-weight:800; color:var(--ink); line-height:1.3; min-width:0;}
+  .el-name small{display:block; font-size:9px; font-weight:600; color:var(--ink-3); letter-spacing:.01em;}
+  .el-val{font-size:10.5px; color:var(--ink-3); white-space:nowrap; text-align:right;}
+  .el-val b{font-size:13.5px; color:var(--ink); font-weight:800;}
+  .el-val small{font-size:9.5px;}
+  .el-bar{grid-column:2 / 4; display:block; height:5px; border-radius:99px; background:#eef1f7; overflow:hidden;}
+  .el-bar i{display:block; height:100%; border-radius:99px;}
+  .graph-summary{
+    margin:11px 0 0; padding-top:9px; border-top:1px dashed var(--line);
+    font-size:11.5px; line-height:1.68; color:var(--ink-2);
+  }
+  .graph-summary b{color:var(--ink); font-weight:800;}
+  .graph-summary i{font-style:normal; color:var(--accent-deep); font-weight:700;}
+  .mod-spectrum{display:flex; gap:2px; height:20px; border-radius:99px; overflow:hidden;}
+  .mod-seg{display:grid; place-items:center; font-size:10px; font-weight:800; color:#ffffff; letter-spacing:.02em; text-shadow:0 1px 1px rgba(0,0,0,.08); min-width:0; overflow:hidden;}
+  .mod-rows{margin-top:10px; display:flex; flex-direction:column; gap:6px;}
+  .mod-row{display:grid; grid-template-columns:44px 1fr auto; gap:8px; align-items:center; min-width:0;}
+  .mod-key{display:inline-grid; place-items:center; height:22px; border-radius:8px; color:#ffffff; font-size:11px; font-weight:800;}
+  .mod-txt{font-size:11px; color:var(--ink-2); line-height:1.35; min-width:0;}
+  .mod-txt b{color:var(--ink); font-size:12px; margin-right:3px; font-family:var(--font-mono); font-size:10px; letter-spacing:.04em;}
+  .mod-txt small{font-size:10.5px; color:var(--ink-3);}
+  .mod-val{font-size:11px; color:var(--ink-3); white-space:nowrap;}
+  .mod-val b{font-size:13px; color:var(--ink); font-weight:800;}
+
+  /* ---------- 결과: 행성 배치표 ---------- */
+  .t-fire{--ec-line:#E7957A; --ec-bg:#FDECE4; --ec-deep:#C26A4B; --ec-ink:#8A452E;}
+  .t-earth{--ec-line:#82BE97; --ec-bg:#E8F4EB; --ec-deep:#4F9A6D; --ec-ink:#2F6B49;}
+  .t-air{--ec-line:#94A2EE; --ec-bg:#ECEFFE; --ec-deep:#5F6FD6; --ec-ink:#3D4A9E;}
+  .t-water{--ec-line:#7FB5D6; --ec-bg:#E6F2F9; --ec-deep:#4E8EB5; --ec-ink:#2C6486;}
+  .planet-list{display:flex; flex-direction:column; gap:8px;}
+  .pl-row{
+    display:grid; grid-template-columns:38px 1fr; gap:10px; align-items:start;
+    border:1px solid var(--line); border-radius:16px; padding:10px 11px;
+    background:linear-gradient(180deg,#ffffff,#f9faff); min-width:0;
+  }
+  .pl-sym{
+    width:38px; height:38px; border-radius:50%; display:grid; place-items:center;
+    font-size:19px; line-height:1; font-family:'Hahmlet','Noto Serif CJK KR',serif;
+    border:1.4px solid var(--ec-line); background:var(--ec-bg); color:var(--ec-ink);
+  }
+  .pl-body{min-width:0;}
+  .pl-top{display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 7px;}
+  .pl-top b{font-size:14px; font-weight:800; color:var(--ink);}
+  .pl-en{font-family:var(--font-mono); font-size:8.5px; letter-spacing:.12em; color:var(--ink-3); font-weight:700; text-transform:uppercase;}
+  .pl-pos{margin-left:auto; font-size:12px; font-weight:800; color:var(--ink); white-space:nowrap;}
+  .pl-pos small{font-size:10px; font-weight:700; color:var(--ink-3); margin-left:2px;}
+  .pl-badges{display:flex; flex-wrap:wrap; gap:4px; margin-top:4px;}
+  .pbadge{
+    display:inline-flex; align-items:center; gap:3px; font-size:9.5px; font-weight:700; line-height:1.5;
+    padding:1.5px 7px; border-radius:99px; border:1px solid var(--line); color:var(--ink-2); background:#ffffff;
+  }
+  .pbadge.el{color:var(--ec-ink); background:var(--ec-bg); border-color:var(--ec-line);}
+  .pbadge.house{color:var(--accent-deep); background:var(--accent-soft); border-color:rgba(79,70,184,.25);}
+  .pbadge.retro{color:#9a5a3e; background:#fff1ea; border-color:rgba(219,122,99,.45);}
+  .pl-txt{margin:5px 0 0; font-size:11px; line-height:1.62; color:var(--ink-2);}
+  .pl-txt b{color:var(--ink); font-weight:700;}
+
+  /* ---------- 결과: 어스펙트 ---------- */
+  .asp-legend{
+    display:flex; flex-direction:column; gap:6px; margin:0 0 10px; padding:11px 12px;
+    border:1px solid var(--line); border-radius:16px; background:#fbfcff;
+  }
+  .asp-leg{display:grid; grid-template-columns:18px 76px 1fr; gap:7px; align-items:baseline; min-width:0;}
+  .asp-leg .sym{font-size:14px; font-weight:800; text-align:center; line-height:1.3;}
+  .asp-leg .nm{font-size:11px; font-weight:800; color:var(--ink); white-space:nowrap;}
+  .asp-leg .nm small{display:block; font-size:8px; font-weight:700; color:var(--ink-3); font-family:var(--font-mono); letter-spacing:0;}
+  .asp-leg .ds{font-size:10.5px; line-height:1.55; color:var(--ink-2);}
+  .asp-count{display:flex; flex-wrap:wrap; gap:5px; margin-bottom:9px;}
+  .asp-chip{
+    display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:99px;
+    font-size:10.5px; font-weight:800; color:#ffffff; line-height:1.5;
+  }
+  .asp-chip.zero{background:#eef1f7; color:var(--ink-3);}
+  .asp-chip i{font-style:normal; opacity:.85; font-size:9.5px;}
+  .asp-list{display:flex; flex-direction:column; gap:6px;}
+  .asp-row{
+    display:flex; flex-wrap:wrap; align-items:center; gap:4px 7px;
+    border:1px solid var(--line); border-radius:13px; padding:8px 10px; background:#ffffff; min-width:0;
+  }
+  .asp-row .asp-pair{font-size:12px; font-weight:800; color:var(--ink); white-space:nowrap;}
+  .asp-row .asp-pair small{font-size:9.5px; font-weight:700; color:var(--ink-3); margin-left:2px;}
+  .asp-row .asp-sym{font-size:15px; font-weight:800; line-height:1;}
+  .asp-row .asp-meta{margin-left:auto; font-size:10.5px; color:var(--ink-3); white-space:nowrap; display:inline-flex; align-items:center; gap:4px;}
+  .asp-row .asp-meta b{color:var(--ink); font-size:11.5px;}
+  .asp-tone{padding:1px 6px; border-radius:99px; font-size:9px; font-weight:800; color:#ffffff;}
+
+  /* ---------- 결과: 12별자리 궁 도감 ---------- */
+  .atlas-grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:9px;}
+  @media (min-width:480px){ .atlas-grid{grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px;} }
+  .atlas-card{
+    position:relative; border:1px solid var(--line); border-radius:18px; padding:7px 7px 9px;
+    background:#ffffff; min-width:0; box-shadow:0 10px 22px -22px rgba(27,40,90,.35);
+  }
+  .atlas-card.is-active{border-color:rgba(79,70,184,.5); box-shadow:0 14px 28px -20px rgba(79,70,184,.55);}
+  .atlas-card svg{display:block; width:100%; height:auto; border-radius:13px;}
+  .atlas-tags{position:absolute; top:13px; left:13px; display:flex; gap:3px;}
+  .atlas-tag{font-size:8.5px; font-weight:800; color:#ffffff; background:#4f46b8; border-radius:99px; padding:1.5px 6px; line-height:1.4; box-shadow:0 4px 8px -4px rgba(55,49,143,.6);}
+  .atlas-tag.moon{background:#5f6fd6;}
+  .atlas-tag.rising{background:#3f9a8a;}
+  .atlas-name{margin-top:6px; font-size:12.5px; font-weight:800; color:var(--ink); line-height:1.3; letter-spacing:-0.01em;}
+  .atlas-name small{display:inline-block; margin-left:2px; font-size:9px; font-weight:700; color:var(--ink-3); letter-spacing:.02em;}
+  .atlas-sub{margin-top:1px; font-size:9px; line-height:1.4; color:var(--ink-3);}
+  .atlas-el{margin-top:3px; font-size:9.5px; font-weight:800; color:var(--ec-deep);}
+
   @media (prefers-reduced-motion: reduce){
     *{transition-duration:.001s !important; animation-duration:.001s !important;}
     html{scroll-behavior:auto;}
@@ -356,37 +599,17 @@
       <section class="screen on" id="screen-start">
         <div class="masthead">
           <span>VOL. WESTERN &middot; ZODIAC</span>
-          <span class="m-right">태양 별자리 &middot; 달 별자리 &middot; 2027</span>
+          <span class="m-right">출생 차트 &middot; 12별자리궁 &middot; 2027</span>
         </div>
 
-        <div class="hero">
-          <svg class="emblem" viewBox="0 0 200 200" role="img" aria-label="황도 12궁 별자리 문양">
-            <circle cx="100" cy="100" r="92" fill="none" stroke="rgba(79,70,184,.35)" stroke-width="1"/>
-            <circle cx="100" cy="100" r="82" fill="none" stroke="rgba(79,70,184,.22)" stroke-width="1" stroke-dasharray="1 5"/>
-            <circle cx="100" cy="100" r="40" fill="#f3f4fd" stroke="rgba(79,70,184,.35)" stroke-width="1"/>
-            <g font-family="'Hahmlet','Noto Serif CJK KR',serif" font-size="12.5" font-weight="700" text-anchor="middle">
-              <text x="100" y="22" fill="#b07a1f">♈</text>
-              <text x="144.5" y="34" fill="#4f46b8">♉</text>
-              <text x="173" y="62.5" fill="#b07a1f">♊</text>
-              <text x="185" y="104" fill="#4f46b8">♋</text>
-              <text x="173" y="145.5" fill="#b07a1f">♌</text>
-              <text x="144.5" y="172" fill="#4f46b8">♍</text>
-              <text x="100" y="184" fill="#b07a1f">♎</text>
-              <text x="55.5" y="172" fill="#4f46b8">♏</text>
-              <text x="27" y="145.5" fill="#b07a1f">♐</text>
-              <text x="15" y="104" fill="#4f46b8">♑</text>
-              <text x="27" y="62.5" fill="#b07a1f">♒</text>
-              <text x="55.5" y="34" fill="#4f46b8">♓</text>
-            </g>
-            <circle cx="100" cy="100" r="24" fill="#4f46b8"/>
-            <circle cx="100" cy="100" r="19" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1"/>
-            <text x="100" y="106.5" text-anchor="middle" font-family="'Hahmlet','Noto Serif CJK KR',serif" font-size="17" font-weight="700" fill="#ffffff">☉☽</text>
-            <path d="M100 10 l1.4 3.2 3.2 1.4 -3.2 1.4 -1.4 3.2 -1.4 -3.2 -3.2 -1.4 3.2 -1.4z" fill="#b07a1f" opacity=".85"/>
-            <path d="M174 26 l1 2.3 2.3 1 -2.3 1 -1 2.3 -1 -2.3 -2.3 -1 2.3 -1z" fill="#4f46b8" opacity=".7"/>
-          </svg>
-          <div class="kicker">Western Astrology Report &middot; Sun &amp; Moon</div>
-          <h1>별이 새겨진 내 안의<br><em>서양 별자리</em> 리포트</h1>
-          <p class="lede">생년월일 하나로 태양 별자리와 달 별자리를 찾고, 4원소·3양식·수호성부터 성격·연애·일과 재물, 2027년 흐름까지 다섯 줄씩 풀어 드려요.</p>
+        <div class="hero-banner">
+          <div class="hb-art"><img src="assets/feat/feat-astro.webp" alt="소프트 스카이·라벤더 파스텔 3D 천구의와 초승달 일러스트" width="560" height="560" loading="eager" decoding="async"></div>
+          <div class="hb-text">
+            <div class="kicker">Western Astrology Report</div>
+            <h1>별이 새겨진 내 안의<br><em>서양 별자리</em> 리포트</h1>
+            <p class="lede">생년월일 하나로 태양·달·상승 별자리와 원형 출생 차트, 10행성 배치, 4원소·3양식 그래프, 주요 각도까지 한눈에 펼쳐 드려요.</p>
+            <div class="hb-chips"><span>✦ 원형 출생 차트</span><span>✦ 12별자리궁 일러스트</span><span>✦ 4원소·3양식 그래프</span><span>✦ 행성·각도 분석</span></div>
+          </div>
         </div>
 
         <form class="form-card" id="westForm" novalidate>
@@ -402,8 +625,11 @@
 
           <div class="field">
             <div class="field-label"><span class="num">02</span> 태어난 시간 <small>Birth Time &middot; 선택</small></div>
-            <select id="selHour" class="full" aria-label="태어난 시간"></select>
-            <p class="hint">달은 하루에도 약 13도씩 움직여요. 시간을 모르면 정오(12:00) 기준으로 계산해요.</p>
+            <div class="time-row">
+              <select id="selHour" aria-label="태어난 시간(시)"></select>
+              <select id="selMinute" aria-label="태어난 시간(분)"></select>
+            </div>
+            <p class="hint">시간을 알면 상승궁·MC와 하우스까지 정확하게 계산해요. 모르면 정오(12:00) 기준 솔라 차트로 계산하고, 달은 하루에도 약 13도씩 움직여요.</p>
           </div>
 
           <button class="btn-primary" id="submitBtn" type="submit">
@@ -426,7 +652,7 @@
       <!-- ================= RESULT ================= -->
       <section class="screen" id="screen-result" hidden>
         <div class="report-head">
-          <div class="mast">WESTERN ASTROLOGY REPORT &middot; SUN ☉ MOON ☽</div>
+          <div class="mast">WESTERN ASTROLOGY &middot; SUN ☉ MOON ☽</div>
           <h2 class="report-title" id="reportTitle"></h2>
           <div class="seal-stamp" aria-hidden="true">☉☽</div>
           <div class="meta-row" id="metaRow"></div>
@@ -442,6 +668,9 @@
             <dt>태양 별자리 (Sun Sign)</dt><dd>생일에 태양이 있던 별자리로, 타고난 중심 성향과 에너지를 나타내요. 생년월일만으로 거의 정확히 정해집니다.</dd>
             <dt>달 별자리 (Moon Sign)</dt><dd>태어난 날 달이 있던 별자리로, 감정과 무의식적인 반응 방식을 보여 줘요. 달은 하루에 약 13도씩 움직여 태어난 시각에 따라 하루 안에도 달라질 수 있습니다.</dd>
             <dt>4원소 &middot; 3양식 &middot; 수호성</dt><dd>12별자리는 불&middot;흙&middot;공기&middot;물의 4원소와 활동&middot;고정&middot;변통의 3양식으로 묶여요. 4원소는 에너지의 성질을, 3양식은 에너지가 움직이는 방식을, 수호성은 별자리의 성격을 이끄는 행성을 뜻합니다.</dd>
+            <dt>출생 차트 (네이탈 휠)</dt><dd>태어난 순간의 황도를 원으로 펼쳐 12별자리(바깥 고리)와 행성 위치, 하우스, 행성 사이의 각도를 한눈에 보여 주는 원형 차트예요.</dd>
+            <dt>상승궁(ASC) &middot; MC</dt><dd>상승궁은 태어난 순간 동쪽 지평선에서 떠오르던 황도의 지점이고, MC(천정)는 하늘 한가운데에 있던 지점이에요. 둘 다 태어난 시각과 장소가 있어야 계산할 수 있어요.</dd>
+            <dt>어스펙트 (각도)</dt><dd>두 행성이 황도에서 이루는 각도예요. 합 0°&middot;육합 60°&middot;사각 90°&middot;삼각 120°&middot;충 180°를 주요 각도로 보고, 정확한 각도에 가까울수록(오차가 작을수록) 그 기운이 또렷하게 드러난다고 봅니다.</dd>
           </dl>
         </section>
 
@@ -491,14 +720,16 @@
       <section class="gz gz-light" aria-labelledby="gz-title">
         <span class="gz-kicker">WESTERN ASTROLOGY · 이 테스트 안내</span>
         <h2 id="gz-title">서양 별자리·점성술 리포트 — 이 테스트 안내</h2>
-        <p>이 테스트는 양력 생년월일과 태어난 시각으로 <b>태양 별자리(Sun Sign)</b>와 <b>달 별자리(Moon Sign)</b>를 찾아, 12별자리 각각의 4원소&middot;3양식&middot;수호성&middot;키워드와 성격&middot;연애&middot;일과 재물&middot;2027년 흐름을 풀어 주는 무료 서양 점성술 도구예요.</p>
-        <p>태양 별자리는 생일에 태양이 머문 황도 12궁의 구간으로 정해져요. 달 별자리는 저정밀도 천체 계산식으로 달의 황경을 근사해 구하기 때문에, 별자리 경계에 걸친 날이면 이웃 별자리로 나올 수 있어요. 입력한 생년월일은 브라우저 안에서만 계산되고 서버로 전송되지 않아요.</p>
+        <p>이 테스트는 양력 생년월일과 태어난 시각으로 <b>태양 별자리(Sun Sign)</b>&middot;<b>달 별자리(Moon Sign)</b>&middot;<b>상승궁(ASC)</b>을 찾아, <b>원형 출생 차트(네이탈 휠)</b>와 <b>12별자리궁 별자리 연결선 일러스트</b>, <b>10행성 배치</b>, <b>4원소&middot;3양식 그래프</b>, <b>주요 각도(어스펙트)</b>까지 한 화면에 보여 주는 무료 서양 점성술 도구예요. 12별자리 각각의 4원소&middot;3양식&middot;수호성&middot;키워드와 성격&middot;연애&middot;일과 재물&middot;2027년 흐름도 함께 풀어 드립니다.</p>
+        <p>태양&middot;달&middot;행성의 위치는 저정밀도 천체 궤도식으로 계산한 근사치라, 별자리 경계에 걸친 날이면 이웃 별자리로 나올 수 있어요. 상승궁&middot;MC와 하우스는 출생지를 서울(북위 37.57°), 표준시를 한국 표준시(UTC+9)로 가정해 계산하고, 하우스는 상승궁부터 30°씩 나눈 이퀄 하우스를 사용해요. 입력한 생년월일은 브라우저 안에서만 계산되고 서버로 전송되지 않아요.</p>
         <h3>해석 포인트</h3>
         <ul>
           <li>태양 별자리는 남에게 보여 주는 중심 성향, 달 별자리는 혼자 있을 때 스며 나오는 감정의 결이에요. 두 별자리를 함께 보면 같은 별자리라도 훨씬 입체적으로 읽힙니다.</li>
           <li>4원소(불&middot;흙&middot;공기&middot;물)는 에너지의 성질을, 3양식(활동&middot;고정&middot;변통)은 에너지가 움직이는 방식을 보여 줘요.</li>
           <li>결과 카드를 톡 눌러 뒤집으면 성향&middot;연애&middot;일과 재물&middot;2027년 흐름의 다섯 줄 풀이가 펼쳐져요.</li>
           <li>결과는 마지막으로 본 입력을 이 브라우저에만 기억해 두었다가 다시 불러올 수 있어요.</li>
+          <li>출생 차트의 바깥 고리는 12별자리(30° 눈금), 안쪽 12칸은 상승궁부터 30°씩 나눈 이퀄 하우스예요. 시간을 모르면 정오 기준 솔라 차트로 계산해요.</li>
+          <li>4원소&middot;3양식 그래프는 10개 행성(태양~명왕성)이 머문 별자리로 센 비율이에요. 12별자리궁 도감에서는 이번 차트의 태양&middot;달&middot;상승 궁에 이름표가 붙어요.</li>
         </ul>
         <h3>자주 묻는 질문 (FAQ)</h3>
         <dl class="gz-faq">
@@ -507,6 +738,8 @@
           <dt>달 별자리가 맞지 않는 것 같아요.</dt><dd>달은 하루에도 약 13도씩 움직여요. 이 계산은 간단한 근사식이라 별자리 경계에 걸친 날에는 이웃 별자리로 나올 수 있고, 태어난 시각&middot;장소에 따라 달라질 수 있어요.</dd>
           <dt>태양 별자리 경계일에 태어났어요.</dt><dd>별자리 경계는 해마다, 또 태어난 시각에 따라 하루 정도 차이가 날 수 있어요. 이 테스트는 통상적인 날짜 경계로 계산해요.</dd>
           <dt>결과가 운명을 정하나요?</dt><dd>아니에요. 서양 점성술은 오랜 전통 상징을 바탕으로 한 재미&middot;참고용 해석이에요. 자기 성찰의 작은 거울로 가볍게 즐겨 주세요.</dd>
+          <dt>상승궁과 하우스는 어떤 기준으로 계산하나요?</dt><dd>태어난 날짜&middot;시각과 서울(북위 37.57°, 동경 126.98°), 한국 표준시(UTC+9)를 기준으로 상승궁(ASC)&middot;MC를 계산하고, 하우스는 상승궁부터 30°씩 나누는 이퀄 하우스로 보여 줘요. 출생지가 다르거나 서머타임 기간에 태어났다면 조금 달라질 수 있어요.</dd>
+          <dt>행성 위치는 얼마나 정확한가요?</dt><dd>태양계 궤도 요소로 계산하는 저정밀도 천체식으로 구한 근사치예요. 태양&middot;달&middot;행성 대부분 ±0.1~0.2° 안팎, 먼 행성은 ±1° 내외로 실제 천체력과 비슷하게 맞아요. 다만 출생지&middot;서머타임은 반영하지 않으니 재미와 참고로 봐 주세요.</dd>
         </dl>
         <div class="gz-links">
           <a href="guides/east-vs-west-astrology.html">📖 동양 사주와 서양 점성술, 무엇이 다를까? <span>가이드 읽기</span></a>
@@ -517,7 +750,7 @@
 
       <p class="foot">
         <b>코지 테스트 랩</b> &middot; 서양 점성술은 오랜 전통 상징을 바탕으로 한 재미&middot;참고용 해석입니다. 과학적 검증이나 의학&middot;투자&middot;법률 조언이 아니에요.<br>
-        달 별자리는 저정밀도 천체 계산식으로 구한 근사치이며, 입력한 정보는 이 화면 밖으로 나가지 않아요.<br>
+        달&middot;행성 위치와 상승궁은 저정밀도 천체 계산식과 서울&middot;UTC+9 가정으로 구한 근사치이며, 입력한 정보는 이 화면 밖으로 나가지 않아요.<br>
         <a href="index.html">전체 테스트</a> &middot; <a href="about.html">사이트 소개</a> &middot; <a href="privacy.html">개인정보처리방침</a> &middot; <a href="guides/index.html">가이드</a> &middot; <a href="terms.html">이용약관</a>
       </p>
 
@@ -528,18 +761,20 @@
 <div class="toast" id="toast" role="status" aria-live="polite">결과를 복사했어요!</div>
 
 <script src="assets/west-zodiac.js"></script>
+<script src="assets/west-charts.js"></script>
 <script>
 (function () {
   "use strict";
 
   var CW = window.CozyWest;
+  var CH = window.CozyWestCharts;
   var ZODIAC = CW.ZODIAC;
   var ELEMENT = CW.ELEMENT;
   var MODALITY = CW.MODALITY;
 
   var $ = function (id) { return document.getElementById(id); };
   var screenStart = $("screen-start"), screenResult = $("screen-result");
-  var selYear = $("selYear"), selMonth = $("selMonth"), selDay = $("selDay"), selHour = $("selHour");
+  var selYear = $("selYear"), selMonth = $("selMonth"), selDay = $("selDay"), selHour = $("selHour"), selMinute = $("selMinute");
   var birthErr = $("birthErr");
   var toastTimer = null;
   var STORE_KEY = "cozyWest.v1";
@@ -547,6 +782,13 @@
   var savedInfo = null;
 
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  function posOf(lon) {
+    var sign = Math.floor(lon / 30);
+    var din = lon - sign * 30;
+    var deg = Math.floor(din), min = Math.floor((din - deg) * 60);
+    return { sign: sign, deg: deg, min: min, text: ZODIAC[sign].ko + " " + deg + "°" + pad2(min) + "′" };
+  }
 
   /* ---------- 폼 초기화 ---------- */
   (function initForm() {
@@ -575,6 +817,17 @@
       oh.value = String(h); oh.textContent = pad2(h) + "시 (" + pad2(h) + ":00~" + pad2(h) + ":59)";
       selHour.appendChild(oh);
     }
+    selMinute.innerHTML = "";
+    for (var mi = 0; mi < 60; mi++) {
+      var omi = document.createElement("option");
+      omi.value = String(mi); omi.textContent = pad2(mi) + "분";
+      if (mi === 0) omi.selected = true;
+      selMinute.appendChild(omi);
+    }
+    selMinute.disabled = true;
+    selHour.addEventListener("change", function () {
+      selMinute.disabled = (selHour.value === "");
+    });
     fillDays(null);
     selYear.addEventListener("change", function () { fillDays(null); clearBirthErr(); });
     selMonth.addEventListener("change", function () { fillDays(null); clearBirthErr(); });
@@ -605,11 +858,13 @@
 
   function readForm() {
     var yv = selYear.value, mv = selMonth.value, dv = selDay.value;
+    var hv = selHour.value;
     return {
       y: yv ? parseInt(yv, 10) : null,
       m: mv ? parseInt(mv, 10) : null,
       d: dv ? parseInt(dv, 10) : null,
-      hour: selHour.value === "" ? null : parseInt(selHour.value, 10)
+      hour: hv === "" ? null : parseInt(hv, 10),
+      minute: hv === "" ? null : (selMinute.value === "" ? 0 : parseInt(selMinute.value, 10))
     };
   }
 
@@ -619,10 +874,13 @@
 
   /* ---------- 계산 ---------- */
   function calc(info) {
-    var sun = ZODIAC[CW.sunIndex(info.m, info.d)];
-    var hb = (info.hour === null || info.hour === undefined) ? null : Math.floor(info.hour / 2);
-    var moon = ZODIAC[CW.moonIndex(info.y, info.m, info.d, hb)];
-    return { sun: sun, moon: moon };
+    var comp = CH.compute(info);
+    return {
+      sun: ZODIAC[comp.sunSign],
+      moon: ZODIAC[comp.moonSign],
+      rising: ZODIAC[comp.risingSign],
+      comp: comp
+    };
   }
 
   function loveExtra(mn) {
@@ -663,23 +921,159 @@
     return "겉으로 보이는 " + el[0] + " 기운과 마음속 " + mel[0] + " 기운의 온도가 달라요. 처음에는 나조차 낯설게 느낄 수 있지만, 그 차이를 알아 가는 과정에서 입체적인 매력이 드러나요.";
   }
 
-  /* ---------- 렌더링 ---------- */
-  function signCardHTML(role, s) {
+  /* ---------- 렌더링: 01 출생 차트 ---------- */
+  function wheelSection(comp) {
+    var legend = CH.ASPECT_DEFS.map(function (a) {
+      return '<span class="wl-item"><span class="wl-line' + (a.key === "conjunction" ? " dash" : "") + '" style="border-color:' + a.color + '"></span>' + a.ko + ' ' + a.angle + '°</span>';
+    }).join("");
+    var meta;
+    if (comp.timeKnown) {
+      var ap = posOf(comp.asc), mp = posOf(comp.mc);
+      meta = '<span class="wm-chip accent">ASC ' + ap.text + '</span>' +
+        '<span class="wm-chip accent">MC ' + mp.text + '</span>' +
+        '<span class="wm-chip">이퀄 하우스 · 30° 등분</span>' +
+        '<span class="wm-chip">' + CH.CITY.ko + ' · UTC+9 가정</span>';
+    } else {
+      meta = '<span class="wm-chip warm">시간 미입력 · 정오(12:00) 기준 솔라 차트</span>' +
+        '<span class="wm-chip accent">솔라 1하우스 = 태양 위치</span>' +
+        '<span class="wm-chip">' + CH.CITY.ko + ' · UTC+9 가정</span>';
+    }
+    var note = comp.timeKnown
+      ? '바깥 고리는 12별자리(30° 눈금), 안쪽 12칸은 상승궁부터 30°씩 나눈 이퀄 하우스예요. 행성 마커는 겹치지 않게 살짝 밀어 두었고, 별자리 안쪽 가장자리의 작은 눈금·점이 실제 도수 위치예요.'
+      : '태어난 시간을 모르면 정오(12:00) 기준으로 계산하고, 태양이 있는 자리를 1하우스 시작점으로 두는 솔라 차트로 보여 드려요. 시간을 입력하면 상승궁·MC 축과 진짜 하우스가 그려져요.';
+    return '<section class="res-sec" aria-labelledby="wc1">' +
+      '<div class="sec-head"><span class="sec-no">01</span><h3 id="wc1">출생 차트 한눈에</h3><span class="sec-hj">NATAL WHEEL</span></div>' +
+      '<p class="sec-sub">출생 순간의 하늘을 원 하나에 담았어요. 12별자리 30° 눈금 위에 10행성의 실제 위치와 주요 각도(어스펙트)가 선으로 이어집니다.</p>' +
+      '<div class="chart-card">' +
+        '<div class="wheel-wrap">' + CH.wheelSVG(comp) + '</div>' +
+        '<div class="wheel-meta">' + meta + '</div>' +
+        '<div class="wheel-legend">' + legend +
+          '<span class="wl-item"><span class="wl-dot" style="background:#4f46b8"></span>ASC · MC 축</span>' +
+          '<span class="wl-item"><span class="wl-dot" style="background:#C26A4B"></span>℞ 역행</span>' +
+        '</div>' +
+      '</div>' +
+      '<p class="chart-note">※ ' + note + '</p>' +
+    '</section>';
+  }
+
+  /* ---------- 렌더링: 02 빅3 별자리궁 일러스트 카드 ---------- */
+  function signHeroHTML(role, signIdx, comp) {
+    var s = ZODIAC[signIdx];
     var el = ELEMENT[s.element], mod = MODALITY[s.modality];
-    return '<article class="sign-card ' + role + '">' +
-      '<div class="sc-top"><span class="sc-badge">' + (role === "sun" ? "SUN SIGN · 태양 별자리" : "MOON SIGN · 달 별자리") + '</span>' +
-      '<span class="sc-glyph" aria-hidden="true">' + s.glyph + '</span></div>' +
-      '<h3 class="sc-name">' + s.ko + ' <small>' + s.en + '</small></h3>' +
-      '<p class="sc-dates">' + (role === "sun" ? s.dates : "달이 머문 별자리 · 근사 계산") + '</p>' +
-      '<div class="sc-kw">' + s.keywords.map(function (k) { return "<span>#" + k + "</span>"; }).join("") + '</div>' +
-      '<dl class="sc-facts">' +
-        '<div><dt>4원소 · ELEMENT</dt><dd><b>' + el[0] + '</b>' + el[1] + '</dd></div>' +
-        '<div><dt>3양식 · MODALITY</dt><dd><b>' + mod[0] + '</b>' + mod[1] + '</dd></div>' +
-        '<div><dt>수호성 · RULER</dt><dd><b>' + s.ruler + '</b>별자리의 성격을 이끄는 행성</dd></div>' +
-      '</dl>' +
+    var badge, degLine;
+    if (role === "sun") {
+      var ps = posOf(comp.points[0].lon);
+      badge = "SUN SIGN &middot; 태양궁";
+      degLine = "<b>" + ps.deg + "°" + pad2(ps.min) + "′</b> · " + s.dates;
+    } else if (role === "moon") {
+      var pm = posOf(comp.points[1].lon);
+      badge = "MOON SIGN &middot; 달궁";
+      degLine = "<b>" + pm.deg + "°" + pad2(pm.min) + "′</b> · 달이 머문 별자리 (근사 계산)";
+    } else {
+      var pa = posOf(comp.asc);
+      badge = comp.timeKnown ? "RISING &middot; 상승궁" : "RISING &middot; 상승궁 (솔라 기준)";
+      degLine = "<b>" + pa.deg + "°" + pad2(pa.min) + "′</b> · " + (comp.timeKnown ? "출생 순간 동쪽 지평선에서 떠오르던 별자리" : "태어난 시간을 입력하면 정확해져요 · 정오 기준");
+    }
+    return '<article class="sign-hero ' + role + ' t-' + s.element + '">' +
+      '<div class="sh-art">' + CH.constellationSVG(signIdx, { uid: "h" + role }) + '</div>' +
+      '<div class="sh-main">' +
+        '<div class="sc-top"><span class="sc-badge">' + badge + '</span><span class="sc-glyph" aria-hidden="true">' + s.glyph + '</span></div>' +
+        '<h3 class="sc-name">' + s.ko + ' <small>' + s.en + '</small></h3>' +
+        '<p class="sc-deg">' + degLine + '</p>' +
+        '<div class="sc-kw">' + s.keywords.map(function (k) { return "<span>#" + k + "</span>"; }).join("") + '</div>' +
+        '<dl class="sc-facts">' +
+          '<div><dt>4원소</dt><dd><b>' + el[0] + '</b>' + el[1] + '</dd></div>' +
+          '<div><dt>3양식</dt><dd><b>' + mod[0] + '</b>' + mod[1] + '</dd></div>' +
+          '<div><dt>수호성</dt><dd><b>' + s.ruler + '</b>별자리의 성격을 이끄는 행성</dd></div>' +
+        '</dl>' +
+      '</div>' +
     '</article>';
   }
 
+  function big3Section(comp) {
+    return '<section class="res-sec" aria-labelledby="wc2">' +
+      '<div class="sec-head"><span class="sec-no">02</span><h3 id="wc2">세 개의 별자리궁 — 태양 · 달 · 상승</h3><span class="sec-hj">BIG 3</span></div>' +
+      '<p class="sec-sub">각 별자리궁의 실제 별자리 연결선 일러스트와 함께 봐요. 태양궁은 중심 성향, 달궁은 마음의 결, 상승궁은 첫인상과 삶의 문이에요.</p>' +
+      '<div class="big3">' +
+        signHeroHTML("sun", comp.sunSign, comp) +
+        signHeroHTML("moon", comp.moonSign, comp) +
+        signHeroHTML("rising", comp.risingSign, comp) +
+      '</div>' +
+    '</section>';
+  }
+
+  /* ---------- 렌더링: 03 4원소 & 3양식 그래프 ---------- */
+  function graphSection(comp) {
+    return '<section class="res-sec" aria-labelledby="wc3">' +
+      '<div class="sec-head"><span class="sec-no">03</span><h3 id="wc3">4원소 &amp; 3양식 그래프</h3><span class="sec-hj">ELEMENTS · MODALITIES</span></div>' +
+      '<p class="sec-sub">10개 행성(태양~명왕성)이 머문 별자리로 센 비율이에요. 불·흙·공기·물의 균형과 활동·고정·변통의 리듬이 한눈에 보여요.</p>' +
+      '<div class="graph-card"><div class="graph-title">4원소 비율 <small>ELEMENTS</small></div>' + CH.elementsHTML(comp) + '</div>' +
+      '<div class="graph-card"><div class="graph-title">3양식 비율 <small>MODALITIES</small></div>' + CH.modalitiesHTML(comp) + '</div>' +
+    '</section>';
+  }
+
+  /* ---------- 렌더링: 04 행성 배치표 ---------- */
+  function planetSection(comp) {
+    var rows = comp.points.map(function (p) {
+      var s = ZODIAC[p.sign];
+      var retroTxt = p.retro ? ' <b>역행</b> 중이라 이 기운이 겉보다 안쪽에서 깊게 흘러요.' : '';
+      return '<div class="pl-row t-' + p.element + '">' +
+        '<span class="pl-sym" aria-hidden="true">' + p.glyph + '</span>' +
+        '<div class="pl-body">' +
+          '<div class="pl-top"><b>' + p.ko + '</b><span class="pl-en">' + p.en + '</span>' +
+            '<span class="pl-pos">' + s.ko + ' ' + p.deg + '°' + pad2(p.min) + '′<small>' + p.house + 'H</small></span></div>' +
+          '<div class="pl-badges">' +
+            '<span class="pbadge el">' + CH.EL_LABEL[p.element].ko + ' 기운</span>' +
+            '<span class="pbadge house">' + p.house + 'H · ' + CH.HOUSE_MEANING[p.house - 1] + '</span>' +
+            (p.retro ? '<span class="pbadge retro">℞ 역행</span>' : '') +
+          '</div>' +
+          '<p class="pl-txt"><b>' + p.what + '</b> — ' + CH.SIGN_STYLE[p.sign] + retroTxt + '</p>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+    var sub = '태양·달·수성부터 명왕성까지 10개 행성의 실제 계산 위치예요. 하우스는 상승궁부터 30°씩 나눈 이퀄 하우스 기준' +
+      (comp.timeKnown ? '이에요.' : '이고, 시간을 모르니 정오 기준 솔라 차트로 계산했어요.');
+    return '<section class="res-sec" aria-labelledby="wc4">' +
+      '<div class="sec-head"><span class="sec-no">04</span><h3 id="wc4">행성 배치표</h3><span class="sec-hj">PLANETS</span></div>' +
+      '<p class="sec-sub">' + sub + '</p>' +
+      '<div class="planet-list">' + rows + '</div>' +
+    '</section>';
+  }
+
+  /* ---------- 렌더링: 05 주요 각도(어스펙트) ---------- */
+  function aspectSection(comp) {
+    var counts = {};
+    CH.ASPECT_DEFS.forEach(function (d) { counts[d.key] = 0; });
+    comp.aspects.forEach(function (a) { counts[a.key]++; });
+    var chips = CH.ASPECT_DEFS.map(function (d) {
+      var n = counts[d.key];
+      return '<span class="asp-chip' + (n ? '' : ' zero') + '"' + (n ? ' style="background:' + d.color + '"' : '') + '>' + d.sym + ' ' + d.ko + ' ' + d.angle + '° <i>' + n + '개</i></span>';
+    }).join("");
+    var legend = CH.ASPECT_DEFS.map(function (d) {
+      return '<div class="asp-leg"><span class="sym" style="color:' + d.color + '">' + d.sym + '</span>' +
+        '<span class="nm">' + d.ko + ' ' + d.angle + '°<small>' + d.en.toUpperCase() + '</small></span>' +
+        '<span class="ds">' + d.text + '</span></div>';
+    }).join("");
+    var rows = comp.aspects.map(function (a) {
+      var A = comp.points[a.a], B = comp.points[a.b];
+      return '<div class="asp-row" style="border-left:3px solid ' + a.color + '">' +
+        '<span class="asp-pair">' + A.glyph + ' ' + A.ko + '</span>' +
+        '<span class="asp-sym" style="color:' + a.color + '" aria-hidden="true">' + a.sym + '</span>' +
+        '<span class="asp-pair">' + B.glyph + ' ' + B.ko + '</span>' +
+        '<span class="asp-meta"><b>' + a.ko + ' ' + a.angle + '°</b> · 오차 ' + a.orb.toFixed(1) + '° <span class="asp-tone" style="background:' + a.color + '">' + a.tone + '</span></span>' +
+      '</div>';
+    }).join("");
+    if (!comp.aspects.length) rows = '<p class="graph-summary">이번 차트에는 기준 오차 안에 드는 주요 각도가 없어요. 각 행성이 각자 자기 자리에서 독립적으로 움직이는 편안한 배치예요.</p>';
+    return '<section class="res-sec" aria-labelledby="wc5">' +
+      '<div class="sec-head"><span class="sec-no">05</span><h3 id="wc5">주요 각도 — 어스펙트</h3><span class="sec-hj">ASPECTS</span></div>' +
+      '<p class="sec-sub">두 행성이 이루는 각도가 가까울수록(오차가 작을수록) 그 기운이 또렷하게 작용해요. 합 8°, 육합 5°, 사각·삼각 7°, 충 8° 안에 드는 각만 담았어요.</p>' +
+      '<div class="asp-legend">' + legend + '</div>' +
+      '<div class="asp-count">' + chips + '</div>' +
+      '<div class="asp-list">' + rows + '</div>' +
+    '</section>';
+  }
+
+  /* ---------- 렌더링: 06 카드 뒤집기 4종 ---------- */
   function liLines(arr) {
     return (arr || []).map(function (t) { return "<li>" + t + "</li>"; }).join("");
   }
@@ -702,62 +1096,92 @@
     '</div>';
   }
 
-  function contentHTML(info, res) {
+  function flipSection(res) {
     var s = res.sun, mn = res.moon;
-    var el = ELEMENT[s.element], mel = ELEMENT[mn.element];
-    var hourNote = (info.hour === null || info.hour === undefined)
-      ? "태어난 시간을 몰라 정오(12:00) 기준으로 계산했어요."
-      : pad2(info.hour) + "시 출생 기준으로 계산했어요.";
-    var h = "";
-
-    /* 01 태양·달 별자리 카드 */
-    h += '<section class="res-sec" aria-labelledby="wc1">' +
-      '<div class="sec-head"><span class="sec-no">01</span><h3 id="wc1">두 개의 별: 태양과 달</h3><span class="sec-hj">SUN &amp; MOON</span></div>' +
-      '<p class="sec-sub">태양 별자리는 남에게 보여 주는 중심 성향, 달 별자리는 마음속에서 반응하는 감정의 결이에요.</p>' +
-      '<div class="sign-pair">' + signCardHTML("sun", s) + signCardHTML("moon", mn) + '</div>' +
-    '</section>';
-
-    /* 02 카드 뒤집기 4종 */
     var loveLines = s.love.concat(loveExtra(mn));
     var workLines = s.work.concat(moneyExtra(mn));
-    h += '<section class="res-sec" aria-labelledby="wc2">' +
-      '<div class="sec-head"><span class="sec-no">02</span><h3 id="wc2">성향 · 연애 · 일과 재물 · 2027</h3><span class="sec-hj">FLIP CARDS</span></div>' +
+    return '<section class="res-sec" aria-labelledby="wc6">' +
+      '<div class="sec-head"><span class="sec-no">06</span><h3 id="wc6">성향 · 연애 · 일과 재물 · 2027</h3><span class="sec-hj">FLIP CARDS</span></div>' +
       '<p class="sec-sub">카드를 톡 누르면 뒤집히면서 다섯 줄 풀이가 펼쳐져요. 다시 누르면 앞면으로 돌아옵니다.</p>' +
       flipHTML({ k: "PERSONALITY · 性格", title: "<em>" + s.ko + "</em> 타고난 성향", teaser: s.personality[0], backTitle: s.ko + " — 다섯 줄 성향 풀이", lines: s.personality, aria: s.ko + " 성향 다섯 줄 풀이 보기" }) +
       flipHTML({ k: "LOVE · 戀愛", title: "<em>" + s.ko + "</em> 연애 스타일", teaser: s.love[0], backTitle: s.ko + " — 연애 다섯 줄 풀이", lines: loveLines, aria: s.ko + " 연애 다섯 줄 풀이 보기" }) +
       flipHTML({ k: "WORK & MONEY · 仕事", title: "<em>" + s.ko + "</em> 일과 재물", teaser: s.work[0], backTitle: s.ko + " — 일과 재물 다섯 줄 풀이", lines: workLines, aria: s.ko + " 일과 재물 다섯 줄 풀이 보기" }) +
       flipHTML({ k: "2027 OUTLOOK · 丁未", title: "2027년 <em>" + s.ko + "</em>의 흐름", teaser: s.outlook2027[0], backTitle: "2027년 " + s.ko + " — 다섯 줄 흐름", lines: s.outlook2027, aria: "2027년 " + s.ko + " 흐름 다섯 줄 풀이 보기" }) +
     '</section>';
+  }
 
-    /* 03 태양과 달의 조합 */
-    h += '<section class="res-sec" aria-labelledby="wc3">' +
-      '<div class="sec-head"><span class="sec-no">03</span><h3 id="wc3">태양과 달의 조합 한눈에</h3><span class="sec-hj">COMBO</span></div>' +
+  /* ---------- 렌더링: 07 태양과 달의 조합 ---------- */
+  function comboSection(info, res) {
+    var s = res.sun, mn = res.moon, comp = res.comp;
+    var el = ELEMENT[s.element], mel = ELEMENT[mn.element];
+    var hourNote = !comp.timeKnown
+      ? "태어난 시간을 몰라 정오(12:00) 기준으로 계산했어요."
+      : pad2(info.hour) + ":" + pad2(comp.minute) + " 출생, 서울(북위 37.57°)·한국 표준시(UTC+9) 기준으로 계산했어요.";
+    return '<section class="res-sec" aria-labelledby="wc7">' +
+      '<div class="sec-head"><span class="sec-no">07</span><h3 id="wc7">태양과 달의 조합 한눈에</h3><span class="sec-hj">COMBO</span></div>' +
       '<div class="combo">' +
         '<div class="combo-row"><span class="cu">겉의 나 · SUN</span><p><b>' + s.ko + ' (' + el[0] + ')</b> — ' + s.personality[0] + '</p></div>' +
         '<div class="combo-row"><span class="cu">속의 나 · MOON</span><p><b>' + mn.ko + ' (' + mel[0] + ')</b> — ' + mn.moon + '</p></div>' +
         '<div class="combo-row"><span class="cu">기운 조합</span><p>' + el[0] + ' 태양 × ' + mel[0] + ' 달 — ' + comboText(s, mn) + '</p></div>' +
         '<div class="combo-row"><span class="cu">한 줄 정리</span><p>겉으로는 <b>' + el[1].split(" · ")[0] + '</b>이 느껴지고, 속으로는 <b>' + mel[1].split(" · ")[0] + '</b>이 흐르는 사람이에요.</p></div>' +
       '</div>' +
-      '<p class="disclaimer">※ <b>달 별자리 근사 계산 안내</b> — 달 별자리는 저정밀도 천체 계산식으로 구한 근사치예요. 달은 하루에 약 13도씩 움직여 별자리 경계에 걸친 날이면 이웃 별자리로 나올 수 있어요. ' + hourNote + ' 별자리 경계 날짜 역시 해마다 하루 정도 차이가 날 수 있어요.</p>' +
+      '<p class="disclaimer">※ <b>달·행성 위치 근사 계산 안내</b> — 태양·달·행성 위치는 저정밀도 천체 궤도식으로 계산한 근사치예요(태양·달·행성 대부분 ±0.1~0.2° 안팎, 먼 행성은 ±1° 내외). 달은 하루에 약 13도씩 움직여 별자리 경계에 걸친 날이면 이웃 별자리로 나올 수 있어요. ' + hourNote + ' 별자리 경계 날짜 역시 해마다 하루 정도 차이가 날 수 있어요.</p>' +
+      '<p class="disclaimer">※ <b>출생지·하우스 가정 안내</b> — 출생지는 서울(북위 37.57°, 동경 126.98°), 표준시는 한국 표준시(UTC+9)로 가정했어요. 하우스는 상승궁부터 30°씩 나눈 이퀄 하우스이고, MC는 천정(하늘 한가운데) 방향을 따로 계산한 실제 위치예요. 실제 출생지나 서머타임(1948~60·1987~88년), Placidus 하우스와는 조금 다를 수 있어요.</p>' +
       '<p class="disclaimer">※ 서양 점성술은 오랜 전통 상징을 바탕으로 한 <b>재미·참고용 해석</b>입니다. 과학적으로 검증된 예측이나 의학·투자·법률 조언이 아니에요. 모든 계산은 브라우저 안에서만 이루어지고 서버로 전송되지 않아요.</p>' +
     '</section>';
+  }
 
-    return h;
+  /* ---------- 렌더링: 08 12별자리 궁 도감 ---------- */
+  function atlasSection(comp) {
+    var cards = "";
+    for (var i = 0; i < 12; i++) {
+      var s = ZODIAC[i], el = ELEMENT[s.element], mod = MODALITY[s.modality];
+      var tags = [];
+      if (i === comp.sunSign) tags.push('<span class="atlas-tag">태양</span>');
+      if (i === comp.moonSign) tags.push('<span class="atlas-tag moon">달</span>');
+      if (i === comp.risingSign) tags.push('<span class="atlas-tag rising">' + (comp.timeKnown ? "상승" : "솔라") + '</span>');
+      cards += '<article class="atlas-card' + (tags.length ? ' is-active' : '') + ' t-' + s.element + '">' +
+        CH.constellationSVG(i, { uid: "at" + i, sparkle: false }) +
+        (tags.length ? '<div class="atlas-tags">' + tags.join("") + '</div>' : '') +
+        '<div class="atlas-name">' + s.glyph + ' ' + s.ko + '<small>' + s.en + '</small></div>' +
+        '<div class="atlas-sub">' + s.dates + '</div>' +
+        '<div class="atlas-el">' + el[0] + ' · ' + mod[0] + ' · 수호성 ' + s.ruler + '</div>' +
+      '</article>';
+    }
+    return '<section class="res-sec" aria-labelledby="wc8">' +
+      '<div class="sec-head"><span class="sec-no">08</span><h3 id="wc8">12별자리 궁 도감</h3><span class="sec-hj">ZODIAC ATLAS</span></div>' +
+      '<p class="sec-sub">열두 별자리궁을 실제 별자리 연결선으로 그린 도감이에요. 이번 차트에서 태양·달·상승이 머문 궁에는 이름표가 붙어요.</p>' +
+      '<div class="atlas-grid">' + cards + '</div>' +
+      '<p class="chart-note">※ 별자리 연결선은 각 별자리의 주요 별자리를 옛 천문도 방식으로 이은 일러스트예요.</p>' +
+    '</section>';
+  }
+
+  function contentHTML(info, res) {
+    var comp = res.comp;
+    return wheelSection(comp) +
+      big3Section(comp) +
+      graphSection(comp) +
+      planetSection(comp) +
+      aspectSection(comp) +
+      flipSection(res) +
+      comboSection(info, res) +
+      atlasSection(comp);
   }
 
   function renderResult(info) {
     var res = calc(info);
     current = { info: info, res: res };
-    var s = res.sun, mn = res.moon;
+    var s = res.sun, mn = res.moon, comp = res.comp;
     var el = ELEMENT[s.element], mel = ELEMENT[mn.element];
 
     $("reportTitle").innerHTML = "내 안의 태양과 달,<br><em>" + s.ko + "</em> · <em>" + mn.ko + "</em>";
-    var timeTxt = (info.hour === null || info.hour === undefined) ? "시간 모름" : pad2(info.hour) + "시";
+    var timeTxt = comp.timeKnown ? pad2(info.hour) + ":" + pad2(comp.minute) : "시간 모름";
     $("metaRow").innerHTML =
       '<span class="meta-chip accent">' + info.y + '.' + pad2(info.m) + '.' + pad2(info.d) + ' (양력)</span>' +
       '<span class="meta-chip">' + timeTxt + '</span>' +
       '<span class="meta-chip">태양 ' + s.ko + '</span>' +
       '<span class="meta-chip">달 ' + mn.ko + ' · 근사</span>' +
+      '<span class="meta-chip">' + (comp.timeKnown ? '상승 ' + ZODIAC[comp.risingSign].ko : '상승 · 시간 미입력') + '</span>' +
       '<span class="meta-chip">' + el[0] + ' × ' + mel[0] + '</span>';
 
     $("westContent").innerHTML = contentHTML(info, res);
@@ -767,12 +1191,32 @@
 
   function buildSummary() {
     if (!current) return "";
-    var info = current.info, res = current.res, s = res.sun, mn = res.moon;
+    var info = current.info, res = current.res, s = res.sun, mn = res.moon, comp = res.comp;
     var el = ELEMENT[s.element], mod = MODALITY[s.modality], mel = ELEMENT[mn.element];
-    var timeTxt = (info.hour === null || info.hour === undefined) ? "시간 모름(정오 기준)" : pad2(info.hour) + "시";
+    var timeTxt = comp.timeKnown ? pad2(info.hour) + ":" + pad2(comp.minute) + " (서울·UTC+9 가정)" : "시간 모름(정오 12:00 기준)";
     var L = [];
     L.push("✦ 서양 별자리·점성술 리포트 ✦");
     L.push(info.y + "년 " + info.m + "월 " + info.d + "일 (양력) · " + timeTxt);
+    L.push("");
+    L.push("【출생 차트】 " + (comp.timeKnown
+      ? "ASC " + posOf(comp.asc).text + " · MC " + posOf(comp.mc).text + " · 이퀄 하우스"
+      : "정오 기준 솔라 차트 (1하우스 = 태양 위치)"));
+    L.push("【행성 배치】");
+    comp.points.forEach(function (p) {
+      L.push("· " + p.glyph + " " + p.ko + " — " + ZODIAC[p.sign].ko + " " + p.deg + "°" + pad2(p.min) + "′ · " + p.house + "H(" + CH.HOUSE_MEANING[p.house - 1] + ") · " + CH.EL_LABEL[p.element].ko + (p.retro ? " · 역행℞" : ""));
+    });
+    L.push("");
+    L.push("【4원소】 불 " + comp.elements.fire + " · 흙 " + comp.elements.earth + " · 공기 " + comp.elements.air + " · 물 " + comp.elements.water);
+    L.push("【3양식】 활동 " + comp.modalities.cardinal + " · 고정 " + comp.modalities.fixed + " · 변통 " + comp.modalities.mutable);
+    L.push("【주요 각도】");
+    if (comp.aspects.length) {
+      comp.aspects.forEach(function (a) {
+        var A = comp.points[a.a], B = comp.points[a.b];
+        L.push("· " + A.ko + " " + a.sym + " " + B.ko + " — " + a.ko + " " + a.angle + "° (오차 " + a.orb.toFixed(1) + "°)");
+      });
+    } else {
+      L.push("· 기준 오차 안에 드는 주요 각도 없음");
+    }
     L.push("");
     L.push("【태양 별자리】 " + s.ko + " (" + s.en + ") " + s.glyph);
     L.push("· " + s.dates + " · " + el[0] + " · " + mod[0] + " · 수호성 " + s.ruler);
@@ -796,7 +1240,7 @@
     L.push(comboText(s, mn));
     L.push("겉으로는 " + el[1].split(" · ")[0] + "이 느껴지고, 속으로는 " + mel[1].split(" · ")[0] + "이 흐르는 사람이에요.");
     L.push("");
-    L.push("※ 달 별자리는 저정밀도 천체 계산식으로 구한 근사치예요.");
+    L.push("※ 달·행성 위치와 상승궁은 저정밀도 천체 계산식과 서울·UTC+9 가정으로 구한 근사치예요.");
     L.push("재미와 참고를 위한 서양 점성술 해석 · 코지 테스트 랩");
     return L.join("\n");
   }
@@ -819,8 +1263,9 @@
   function updateLastBtn(info) {
     var lb = $("lastBtn");
     lb.hidden = false;
-    lb.textContent = "지난번에 본 별자리 다시 보기 · " + info.y + "." + pad2(info.m) + "." + pad2(info.d) +
-      ((info.hour === null || info.hour === undefined) ? "" : " · " + pad2(info.hour) + "시");
+    var minTxt = (info.hour === null || info.hour === undefined) ? "" :
+      " · " + pad2(info.hour) + ":" + pad2(info.minute || 0);
+    lb.textContent = "지난번에 본 별자리 다시 보기 · " + info.y + "." + pad2(info.m) + "." + pad2(info.d) + minTxt;
   }
 
   /* ---------- 제출 ---------- */
@@ -907,7 +1352,8 @@
   function shareUrl() {
     if (!current) return "";
     var info = current.info;
-    var q = "?y=" + info.y + "&m=" + info.m + "&d=" + info.d + (info.hour === null || info.hour === undefined ? "" : "&h=" + info.hour);
+    var mi = (info.hour === null || info.hour === undefined) ? "" : (info.minute ? "&mi=" + info.minute : "");
+    var q = "?y=" + info.y + "&m=" + info.m + "&d=" + info.d + (info.hour === null || info.hour === undefined ? "" : "&h=" + info.hour + mi);
     return location.origin + location.pathname + q + "#result";
   }
 
@@ -924,7 +1370,10 @@
     selYear.value = String(info.y);
     selMonth.value = String(info.m);
     fillDays(info.d);
-    selHour.value = (info.hour === null || info.hour === undefined || isNaN(info.hour)) ? "" : String(info.hour);
+    var hasHour = !(info.hour === null || info.hour === undefined || isNaN(info.hour));
+    selHour.value = hasHour ? String(info.hour) : "";
+    selMinute.disabled = !hasHour;
+    selMinute.value = hasHour && info.minute !== null && info.minute !== undefined && !isNaN(info.minute) ? String(info.minute) : "0";
     updateLastBtn(info);
     if (fromShare) showResult(info);
     return true;
@@ -936,7 +1385,7 @@
     if (saved && saved.y) restoreInfo(saved, false);
     else savedInfo = null;
 
-    // 공유 링크(?y=&m=&d=&h=)로 열면 바로 결과를 보여 준다
+    // 공유 링크(?y=&m=&d=&h=&mi=)로 열면 바로 결과를 보여 준다
     try {
       var qs = location.search || "";
       if (qs) {
@@ -947,7 +1396,8 @@
         });
         if (p.y && p.m && p.d) {
           var info = { y: parseInt(p.y, 10), m: parseInt(p.m, 10), d: parseInt(p.d, 10),
-                       hour: (p.h === undefined || p.h === "") ? null : parseInt(p.h, 10) };
+                       hour: (p.h === undefined || p.h === "") ? null : parseInt(p.h, 10),
+                       minute: (p.mi === undefined || p.mi === "") ? 0 : parseInt(p.mi, 10) };
           if (restoreInfo(info, true)) {
             try { localStorage.setItem(STORE_KEY, JSON.stringify(info)); } catch (e2) {}
           }
@@ -957,7 +1407,7 @@
   })();
 
   /* 테스트/검증용 훅 */
-  window.__west = { calc: calc, ZODIAC: ZODIAC };
+  window.__west = { calc: calc, ZODIAC: ZODIAC, Charts: CH };
 })();
 </script>
 <script src="assets/cozy-v2.js"></script>
