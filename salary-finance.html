@@ -145,6 +145,65 @@
   .btn.ghost:hover{background:rgba(91,108,255,.09); border-color:var(--gold-soft);}
   .btn.small{padding:12px 16px; font-size:14px;}
 
+  /* ---------- top 2-tab switch · quiz CTA (v3 pastel) ---------- */
+  .tabs{
+    display:flex; gap:5px; padding:5px; margin:0 0 10px;
+    border-radius:14px; background:rgba(24,27,34,.045);
+    border:1px solid rgba(122,92,255,.18);
+  }
+  .tabs.tabs-in{margin:0 0 14px;}
+  .tab{
+    flex:1; min-width:0; display:flex; align-items:center; justify-content:center; gap:4px;
+    border:0; background:none; cursor:pointer; font-family:inherit;
+    font-size:12.5px; font-weight:700; letter-spacing:-0.02em; line-height:1.25;
+    color:var(--ink-3); padding:11px 4px; border-radius:10px;
+    word-break:keep-all; text-align:center;
+    transition:color .18s, background .18s, box-shadow .18s;
+  }
+  .tab .t-ico{font-size:14px; line-height:1; flex:0 0 auto;}
+  .tab:hover{color:var(--ink-2);}
+  .tab[aria-selected="true"]{
+    color:#4C5FE0;
+    background:linear-gradient(180deg,#EEF1FF,#E4E9FF);
+    box-shadow:0 0 0 1px rgba(91,108,255,.35), 0 8px 18px -12px rgba(91,108,255,.4);
+  }
+  .quiz-cta{
+    display:block; width:100%;
+    margin:0 0 4px; padding:11px 10px; border-radius:12px; cursor:pointer;
+    border:1px solid rgba(122,92,255,.32);
+    background:linear-gradient(100deg, rgba(91,108,255,.10) 0%, rgba(122,92,255,.12) 45%, rgba(255,104,153,.15) 100%);
+    color:#3E45D6; font-family:inherit; font-size:12px; font-weight:700;
+    letter-spacing:-0.02em; line-height:1.4; text-align:center; word-break:keep-all;
+    text-wrap:balance;
+    transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+  }
+  .quiz-cta .qc-nowrap{white-space:nowrap;}
+  .quiz-cta:hover{border-color:rgba(255,104,153,.75); transform:translateY(-1px); box-shadow:0 12px 26px -18px rgba(255,104,153,.9);}
+  .quiz-cta:active{transform:translateY(0);}
+  .tab:focus-visible, .quiz-cta:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+
+  /* ---------- salary-notice (연봉 미입력 기본값 안내) ---------- */
+  .salary-notice{
+    margin:14px 0 2px; padding:13px 14px 13px; border-radius:13px; text-align:left;
+    border:1px solid rgba(255,104,153,.36);
+    background:linear-gradient(135deg, rgba(91,108,255,.09) 0%, rgba(122,92,255,.08) 45%, rgba(255,104,153,.12) 100%);
+  }
+  .salary-notice[hidden]{display:none !important;}
+  .salary-notice .sn-title{
+    display:flex; align-items:center; gap:6px; margin:0 0 4px;
+    font-size:12.5px; font-weight:800; color:#3E45D6; line-height:1.45;
+  }
+  .salary-notice p{margin:0 0 10px; font-size:11.5px; line-height:1.62; color:var(--ink-2);}
+  .salary-notice b{color:var(--ink); font-weight:700;}
+  .salary-notice .btn{padding:10px 14px; font-size:13px;}
+  .sim-salary-link{
+    display:inline-flex; align-items:center; gap:4px; margin-top:10px;
+    border:0; background:none; padding:0; cursor:pointer;
+    color:var(--gold); font-family:inherit; font-size:11.5px; font-weight:700;
+    text-decoration:underline; text-underline-offset:3px;
+  }
+  .sim-salary-link[hidden]{display:none !important;}
+
   /* ---------- ads ---------- */
   .adslot{
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
@@ -571,6 +630,9 @@
     .copy-row{grid-template-columns:1fr;}
     .pay-stats b{font-size:12px;}
     .kpi b{font-size:13.5px;}
+    .tab{font-size:11.5px; padding:10px 3px; gap:3px;}
+    .tab .t-ico{font-size:13px;}
+    .quiz-cta{font-size:11.5px; padding:10px 8px;}
   }
   @media (min-width:700px){
     body{padding-top:34px; padding-bottom:46px;}
@@ -652,6 +714,17 @@
           <span>2026 요율 적용</span><i></i><span>5문항 &middot; 30초</span><i></i><span>1억 시뮬레이터</span>
         </div>
 
+        <!-- ===== 상단 2탭 스위치 : 연봉 실수령액 계산기 / 내 재테크 성향 테스트 ===== -->
+        <div class="tabs" role="tablist" aria-label="연봉 실수령액 계산기 또는 내 재테크 성향 테스트 선택">
+          <button class="tab" type="button" role="tab" data-tab="calc" aria-selected="true" aria-controls="screen-calc"><span class="t-ico" aria-hidden="true">🧮</span>연봉 실수령액 계산기</button>
+          <button class="tab" type="button" role="tab" data-tab="quiz" aria-selected="false" aria-controls="screen-quiz"><span class="t-ico" aria-hidden="true">✨</span>내 재테크 성향 테스트</button>
+        </div>
+
+        <!-- ===== 히어로 직하 보조 CTA : 연봉 입력 없이 바로 성향 테스트 ===== -->
+        <button class="quiz-cta" id="quizCtaBtn" type="button">
+          <span class="qc-nowrap">연봉 안 넣어도 OK ·</span> <span class="qc-nowrap">5문항 재테크 성향</span> <span class="qc-nowrap">바로 해보기 →</span>
+        </button>
+
         <!-- ===== ① 계산기 상단 AD 자리 ===== -->
         <div class="adslot" id="calcTopAd">
           <span class="ad-tag">AD</span>
@@ -703,6 +776,8 @@
             </div>
           </div>
         </div>
+
+        <button class="btn ghost small" id="resultBackBtn" type="button" hidden style="margin-top:12px">✨ 내 재테크 성향 결과 다시 보기 →</button>
 
         <div class="paycard" id="payCard" aria-live="polite">
           <div class="pay-label">월 예상 실수령액</div>
@@ -808,6 +883,10 @@
 
       <!-- ================= ② QUIZ ================= -->
       <section class="screen" id="screen-quiz">
+        <div class="tabs tabs-in" role="tablist" aria-label="연봉 실수령액 계산기 또는 내 재테크 성향 테스트 선택">
+          <button class="tab" type="button" role="tab" data-tab="calc" aria-selected="false" aria-controls="screen-calc"><span class="t-ico" aria-hidden="true">🧮</span>연봉 실수령액 계산기</button>
+          <button class="tab" type="button" role="tab" data-tab="quiz" aria-selected="true" aria-controls="screen-quiz"><span class="t-ico" aria-hidden="true">✨</span>내 재테크 성향 테스트</button>
+        </div>
         <div class="quiz-top">
           <button class="back" id="backBtn" type="button" aria-label="이전 문항">&lsaquo; 이전</button>
           <span class="stepno" id="stepNo">Q 01 / 05</span>
@@ -831,12 +910,23 @@
 
       <!-- ================= ③ RESULT ================= -->
       <section class="screen" id="screen-result">
+        <div class="tabs tabs-in" role="tablist" aria-label="연봉 실수령액 계산기 또는 내 재테크 성향 테스트 선택">
+          <button class="tab" type="button" role="tab" data-tab="calc" aria-selected="false" aria-controls="screen-calc"><span class="t-ico" aria-hidden="true">🧮</span>연봉 실수령액 계산기</button>
+          <button class="tab" type="button" role="tab" data-tab="quiz" aria-selected="true" aria-controls="screen-quiz"><span class="t-ico" aria-hidden="true">✨</span>내 재테크 성향 테스트</button>
+        </div>
         <div class="res-head">
           <div class="res-kicker">Your Money Archetype</div>
           <div class="type-orb" aria-hidden="true"><span class="ring"></span><span class="emoji" id="resEmoji">🛡️</span></div>
           <h2 class="type-name" id="resName"></h2>
           <div class="type-tag" id="resTag"></div>
           <p class="type-line" id="resLine"></p>
+        </div>
+
+        <!-- ===== 연봉 미입력(기본값) 안내 ===== -->
+        <div class="salary-notice" id="salaryNotice" hidden>
+          <p class="sn-title"><span aria-hidden="true">💡</span>연봉 입력 시 1억 모으기 기간까지 계산!</p>
+          <p>아직 연봉을 안 넣어서 <b>기본값 연봉 4,000만 원</b> 기준으로 보여 드렸어요. 내 연봉을 넣으면 월 실수령액과 1억 모으기 기간이 <b>내 숫자</b>로 바뀝니다.</p>
+          <button class="btn ghost small" id="salaryNoticeBtn" type="button">내 연봉 입력하고 다시 보기 →</button>
         </div>
 
         <!-- ===== ④ 결과 상단 AD 자리 ===== -->
@@ -876,6 +966,7 @@
           <div class="prog-cap"><span>지금</span><span>3년 뒤</span><span>1억</span></div>
 
           <p class="sim-note" id="simNote"></p>
+          <button class="sim-salary-link" id="simSalaryLink" type="button" hidden>연봉 4,000만 원 기본값 기준 · 내 연봉으로 다시 계산하기 →</button>
         </div>
 
         <div class="panel">
@@ -1336,7 +1427,10 @@
     answers: [],
     typeKey: null,
     savingPct: 25,
-    result: null
+    result: null,
+    salaryTouched: false, /* 연봉·식대·부양가족을 한 번이라도 조작했는지 */
+    finished: false,      /* 지금 퀴즈 세션을 끝까지 마쳤는지(결과 화면용) */
+    tab: "calc"           /* calc | quiz */
   };
 
   /* ---------------- DOM ---------------- */
@@ -1363,6 +1457,12 @@
   var toastEl = $("toast");
   var saveRange = $("saveRange");
   var savePctLabel = $("savePctLabel");
+  var tabButtons = document.querySelectorAll(".tab[data-tab]");
+  var quizCtaBtn = $("quizCtaBtn");
+  var resultBackBtn = $("resultBackBtn");
+  var salaryNotice = $("salaryNotice");
+  var salaryNoticeBtn = $("salaryNoticeBtn");
+  var simSalaryLink = $("simSalaryLink");
 
   var qIndex = 0;
 
@@ -1413,6 +1513,89 @@
       screens[k].classList.toggle("on", k === name);
     });
     window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  /* ---------------- 상단 2탭 전환 : 계산기 ↔ 재테크 성향 테스트 ---------------- */
+  function setTabUI(tab) {
+    state.tab = tab;
+    for (var i = 0; i < tabButtons.length; i++) {
+      tabButtons[i].setAttribute("aria-selected", tabButtons[i].getAttribute("data-tab") === tab ? "true" : "false");
+    }
+  }
+
+  /* 탭 상태를 주소에 반영 (#quiz 로 바로 열 수 있는 딥링크와 동일한 형태) */
+  function syncUrl(tab) {
+    if (!/^https?:$/.test(location.protocol)) return;
+    try {
+      var url = new URL(location.href);
+      url.searchParams.delete("tab");
+      url.hash = tab === "quiz" ? "quiz" : "";
+      history.replaceState(null, "", url.pathname + url.search + url.hash);
+    } catch (e) { /* 주소를 바꿀 수 없는 환경에서는 화면 전환만 */ }
+  }
+
+  function hasProgress() {
+    for (var i = 0; i < state.answers.length; i++) {
+      if (state.answers[i] !== undefined && state.answers[i] !== null) return true;
+    }
+    return false;
+  }
+
+  /* 처음부터 5문항 시작 (연봉 입력 없이도 바로 가능) */
+  function startQuizFresh() {
+    clearTimeout(advanceTimer);
+    qIndex = 0;
+    state.answers = [];
+    state.finished = false;
+    renderQuestion();
+    show("quiz");
+    setTabUI("quiz");
+    syncUrl("quiz");
+  }
+
+  /* 연봉을 안 넣은 경우(기본값 4,000만 원 기준) 결과 화면에 안내를 보여 준다 */
+  function updateSalaryNotice() {
+    var showNotice = !state.salaryTouched;
+    if (salaryNotice) salaryNotice.hidden = !showNotice;
+    if (simSalaryLink) {
+      simSalaryLink.hidden = !showNotice;
+      simSalaryLink.textContent = "연봉 " + comma(state.salaryMan) + "만 원 기본값 기준 · 내 연봉으로 다시 계산하기 →";
+    }
+  }
+
+  /* 재테크 성향 탭 열기 : 방금 끝낸 결과가 있으면 결과로, 풀던 문제가 있으면 이어서, 아니면 Q1부터 */
+  function openQuizTab() {
+    if (state.typeKey && state.finished) {
+      refreshResult();
+      show("result");
+      setTabUI("quiz");
+      syncUrl("quiz");
+    } else if (hasProgress()) {
+      renderQuestion();
+      show("quiz");
+      setTabUI("quiz");
+      syncUrl("quiz");
+    } else {
+      startQuizFresh();
+    }
+  }
+
+  function openCalcTab(opts) {
+    renderCalc();
+    show("calc");
+    setTabUI("calc");
+    syncUrl("calc");
+    if (opts && opts.focusSalary) {
+      window.setTimeout(function () {
+        var box = document.querySelector(".calc");
+        if (box) {
+          var y = box.getBoundingClientRect().top + window.scrollY - 14;
+          window.scrollTo({ top: y, behavior: "smooth" });
+        }
+        salaryInput.focus();
+        salaryInput.select();
+      }, 60);
+    }
   }
 
   /* ---------------- 계산기 ---------------- */
@@ -1483,6 +1666,10 @@
     depLabel.textContent = "본인 포함 " + state.dependents + "인";
     depMinus.disabled = state.dependents <= 1;
     depPlus.disabled = state.dependents >= 5;
+
+    /* 재테크 성향 결과가 이미 있으면 계산기 화면에 '결과 다시 보기' 버튼 노출 */
+    if (resultBackBtn) resultBackBtn.hidden = !(state.typeKey && state.finished);
+    updateSalaryNotice();
   }
 
   function setSalary(man, from) {
@@ -1495,9 +1682,10 @@
     renderCalc();
   }
 
-  salaryRange.addEventListener("input", function () { setSalary(this.value, "range"); });
+  salaryRange.addEventListener("input", function () { state.salaryTouched = true; setSalary(this.value, "range"); });
 
   salaryInput.addEventListener("input", function () {
+    state.salaryTouched = true;
     var digits = this.value.replace(/[^\d]/g, "").slice(0, 6);
     var v = digits ? Number(digits) : 0;
     /* 타이핑 중에는 입력한 글자를 그대로 두고, 계산만 범위 안에서 처리 */
@@ -1517,6 +1705,7 @@
   var presetBtns = document.querySelectorAll(".preset");
   for (var p = 0; p < presetBtns.length; p++) {
     presetBtns[p].addEventListener("click", function () {
+      state.salaryTouched = true;
       setSalary(this.getAttribute("data-v"));
     });
   }
@@ -1524,6 +1713,7 @@
   mealSeg.addEventListener("click", function (e) {
     var btn = e.target.closest("button[data-meal]");
     if (!btn) return;
+    state.salaryTouched = true;
     state.meal = btn.getAttribute("data-meal") === "1";
     var all = mealSeg.querySelectorAll("button");
     for (var i = 0; i < all.length; i++) all[i].classList.toggle("on", all[i] === btn);
@@ -1531,10 +1721,10 @@
   });
 
   depMinus.addEventListener("click", function () {
-    if (state.dependents > 1) { state.dependents--; renderCalc(); }
+    if (state.dependents > 1) { state.salaryTouched = true; state.dependents--; renderCalc(); }
   });
   depPlus.addEventListener("click", function () {
-    if (state.dependents < 5) { state.dependents++; renderCalc(); }
+    if (state.dependents < 5) { state.salaryTouched = true; state.dependents++; renderCalc(); }
   });
 
   /* ---------------- 퀴즈 ---------------- */
@@ -1589,12 +1779,19 @@
     }
   });
 
-  $("startQuizBtn").addEventListener("click", function () {
-    qIndex = 0;
-    state.answers = [];
-    renderQuestion();
-    show("quiz");
-  });
+  $("startQuizBtn").addEventListener("click", function () { startQuizFresh(); });
+  if (quizCtaBtn) quizCtaBtn.addEventListener("click", function () { startQuizFresh(); });
+  if (resultBackBtn) resultBackBtn.addEventListener("click", function () { openQuizTab(); });
+  if (salaryNoticeBtn) salaryNoticeBtn.addEventListener("click", function () { openCalcTab({ focusSalary: true }); });
+  if (simSalaryLink) simSalaryLink.addEventListener("click", function () { openCalcTab({ focusSalary: true }); });
+  for (var tb = 0; tb < tabButtons.length; tb++) {
+    tabButtons[tb].addEventListener("click", function () {
+      var tab = this.getAttribute("data-tab");
+      if (tab === state.tab) return;
+      if (tab === "quiz") openQuizTab();
+      else openCalcTab();
+    });
+  }
 
   /* ---------------- 결과 산출 ---------------- */
   function pickType(answers) {
@@ -1659,6 +1856,7 @@
     $("goalBar").style.width = Math.max(barPct, 1.5).toFixed(2) + "%";
 
     var notes = [];
+    if (!state.salaryTouched) notes.push("아직 연봉을 입력하지 않아 <b>기본값 " + comma(state.salaryMan) + "만 원</b> 기준으로 계산했어요.");
     notes.push("월 실수령액 " + comma(r.net) + "원의 " + pctVal + "%를 매달 넣고, 시작 잔액은 0원이라고 가정했어요.");
     notes.push("수익률은 <b>연 " + ret.toFixed(1) + "%(세전)</b>로 잡았고, 물가상승·세금·수수료는 반영하지 않은 단순 계산이에요. 실제 수익은 시장 상황에 따라 달라질 수 있습니다.");
     if (months === -2) notes.push("현재 저축액으로는 100년 안에 1억에 닿기 어려워요. 저축률을 조금만 올려 보세요.");
@@ -1720,7 +1918,7 @@
     var t = TYPES[state.typeKey];
     var lines = [];
     lines.push("[2026 연봉 실수령액 & 재테크 성향]");
-    lines.push("연봉 " + comma(state.salaryMan) + "만 원 → 월 실수령 " + comma(r.net) + "원 (실효 공제율 " + pct(r.effectiveRate, 1) + ")");
+    lines.push("연봉 " + comma(state.salaryMan) + "만 원" + (state.salaryTouched ? "" : "(기본값)") + " → 월 실수령 " + comma(r.net) + "원 (실효 공제율 " + pct(r.effectiveRate, 1) + ")");
     lines.push("내 재테크 유형: " + t.emoji + " " + t.name);
     lines.push("월 저축 " + comma(monthlySaving) + "원 기준 · 1억까지 " + periodShort(months));
     lines.push("3년 뒤 예상 자산 " + wonShort(fv3) + " (연 " + ret.toFixed(1) + "% 가정)");
@@ -1736,7 +1934,19 @@
     var picked = pickType(state.answers);
     state.typeKey = picked.key;
     state.savingPct = savingFromAnswers(state.answers);
+    state.finished = true;
+
+    refreshResult();
+    show("result");
+    setTabUI("quiz");
+    syncUrl("quiz");
+  }
+
+  /* 결과 화면 전체를 현재 상태(유형·연봉·저축률)로 다시 그린다 */
+  function refreshResult() {
+    if (!state.typeKey) return;
     var t = TYPES[state.typeKey];
+    state.result = readCalc();
 
     $("resEmoji").textContent = t.emoji;
     $("resName").textContent = t.name;
@@ -1747,8 +1957,7 @@
     renderSim();
     renderTips();
     renderAlloc();
-
-    show("result");
+    updateSalaryNotice();
   }
 
   saveRange.addEventListener("input", function () {
@@ -1800,20 +2009,35 @@
   });
 
   $("recalcBtn").addEventListener("click", function () {
-    renderCalc();
-    show("calc");
+    openCalcTab();
   });
   $("retryBtn").addEventListener("click", function () {
-    qIndex = 0;
-    state.answers = [];
-    renderQuestion();
-    show("quiz");
+    startQuizFresh();
+  });
+
+  /* 주소창의 #quiz 변화에도 반응 (딥링크와 같은 규칙) */
+  window.addEventListener("hashchange", function () {
+    var h = (location.hash || "").replace(/^#/, "").toLowerCase();
+    if (h === "quiz" && state.tab !== "quiz") openQuizTab();
+    else if (h !== "quiz" && state.tab === "quiz") openCalcTab();
   });
 
   /* ---------------- 초기화 ---------------- */
   renderCalc();
   renderQuestion();
-  show("calc");
+  (function () {
+    var hash = (location.hash || "").replace(/^#/, "").toLowerCase();
+    var qtab = "";
+    try { qtab = (new URLSearchParams(location.search).get("tab") || "").toLowerCase(); } catch (e) { qtab = ""; }
+    if (hash === "quiz" || qtab === "quiz") {
+      openQuizTab();        /* 연봉 입력 없이 바로 5문항 재테크 성향 테스트 */
+    } else if (hash === "calc" || qtab === "calc") {
+      openCalcTab();
+    } else {
+      show("calc");
+      setTabUI("calc");
+    }
+  })();
 })();
 </script>
 </body>

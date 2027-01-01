@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F7FA">
+<title>모바일 젠더리빌 링크 만들기 · 풍선·스크래치·선물상자 성별 공개 | 코지 테스트 랩</title>
+<meta name="description" content="모바일 젠더리빌 링크 만들기. 아기 태명과 성별(공주님·왕자님·쌍둥이), 공개 연출(풍선 터뜨리기·손가락 스크래치·선물상자 열기)을 고르면 공유 링크가 바로 완성돼요. 받는 사람은 링크를 열고 직접 열어 성별을 확인하는 서프라이즈 초대장. 서버 저장 없이 브라우저 안에서만 동작해요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="코지 테스트 랩">
+<meta property="og:title" content="모바일 젠더리빌 링크 만들기 · 성별 공개 서프라이즈">
+<meta property="og:description" content="풍선 터뜨리기 · 손가락 스크래치 · 선물상자 열기 — 링크 하나로 전하는 우리 아기의 첫 서프라이즈.">
+<meta property="og:url" content="https://jrumj27.github.io/gender-reveal.html">
+<link rel="stylesheet" href="assets/cozy-v2.css">
+<style>
+  :root{
+    --bg:#F5F7FA; --card:#FFFFFF; --card-2:#F7F9FE; --card-3:#F1F4FB;
+    --ink:#181B22; --ink-2:#5E6776; --ink-3:#8B93A2;
+    --gold:#5B6CFF; --violet:#7A5CFF; --pink:#FF6FA5; --blue:#4F8DFF; --amber:#F59E0B;
+    --line:rgba(24,27,34,.10); --line-soft:rgba(24,27,34,.07);
+    --radius:24px;
+    --font-display:'Hahmlet','Nanum Myeongjo','AppleMyungjo','Apple SD Gothic Neo',Georgia,serif;
+    --font-body:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif,'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji';
+    --font-label:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace,'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji';
+    color-scheme:light;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  [hidden]{display:none !important;}
+  html,body{margin:0; padding:0;}
+  html{background:var(--bg);}
+  body{
+    position:relative; min-height:100dvh;
+    padding:calc(18px + env(safe-area-inset-top)) 14px calc(34px + env(safe-area-inset-bottom));
+    background-color:var(--bg);
+    background-image:radial-gradient(96% 34% at 50% 0%, #EEF1FF 0%, rgba(245,247,250,0) 72%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:16px; line-height:1.65; letter-spacing:-0.005em;
+    word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- 모드 전환 (만들기 ↔ 받는 사람) ---------- */
+  html.is-recv .maker-only{display:none !important;}
+  html:not(.is-recv) .recv-only{display:none !important;}
+
+  /* ---------- 공통 시트 ---------- */
+  .page{position:relative; z-index:1; max-width:560px; margin:0 auto;}
+  .sheet{
+    position:relative; border:1px solid var(--line); border-radius:var(--radius);
+    background:
+      linear-gradient(180deg, rgba(122,92,255,.06), rgba(122,92,255,0) 18%),
+      linear-gradient(180deg, #FFFFFF 0%, #F8F9FE 62%, #F3F2FB 100%);
+    box-shadow:0 18px 44px -30px rgba(24,27,34,.28), 0 1px 2px rgba(24,27,34,.04);
+    overflow:hidden;
+    transition:background .55s ease, border-color .5s ease;
+  }
+  .sheet::before{
+    content:""; position:absolute; inset:7px; border:1px solid rgba(91,108,255,.12);
+    border-radius:18px; pointer-events:none; z-index:2; transition:border-color .5s ease;
+  }
+  .sheet-fx{
+    position:absolute; top:0; left:0; right:0; height:3px; z-index:3; pointer-events:none;
+    background:linear-gradient(90deg, rgba(122,92,255,0) 0%, #7A5CFF 18%, #FF8FBD 42%, #FFD98A 58%, #8FC1FF 80%, rgba(143,193,255,0) 100%);
+    transition:background .5s ease;
+  }
+  .inner{padding:20px 20px 26px; position:relative; z-index:1;}
+
+  /* ---------- 상단 메뉴 ---------- */
+  .sitenav{
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+    padding-bottom:13px; margin-bottom:18px;
+    border-bottom:1px solid var(--line-soft);
+    font-family:var(--font-label); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--ink-2);
+  }
+  .sitenav a{color:var(--gold); text-decoration:none; white-space:nowrap;}
+  .sitenav a:hover{color:#181B22;}
+  .sitenav .brand{color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+
+  /* ---------- 만들기 · 히어로 ---------- */
+  .hero{text-align:center;}
+  .hero-art{display:block; width:min(222px, 62vw); height:auto; margin:0 auto 4px;}
+  .kicker{
+    font-family:var(--font-label); font-size:9.5px; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--violet); text-align:center; margin:0 0 8px;
+  }
+  .title{
+    font-family:var(--font-display); font-weight:700;
+    font-size:clamp(25px, 7vw, 32px); line-height:1.34; letter-spacing:-0.02em;
+    text-align:center; margin:0 0 10px; color:var(--ink);
+  }
+  .title em{
+    font-style:normal;
+    background:linear-gradient(100deg, #FF6FA5 0%, #B18CFF 48%, #4F8DFF 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .lead{
+    font-size:13.5px; line-height:1.72; color:var(--ink-2);
+    margin:0 auto 12px; max-width:27em; text-align:center;
+  }
+  .lead b{color:var(--ink); font-weight:700;}
+  .facts{display:flex; justify-content:center; flex-wrap:wrap; gap:6px; margin:0 0 16px;}
+  .facts span{
+    font-family:var(--font-label); font-size:10px; letter-spacing:.02em; color:var(--ink-2);
+    padding:4px 9px; border-radius:99px; background:rgba(122,92,255,.07);
+    border:1px solid rgba(122,92,255,.16); white-space:nowrap;
+  }
+
+  /* ---------- 폼 ---------- */
+  .form{margin:0;}
+  .fcard{
+    margin-top:12px; padding:15px 15px 15px;
+    border:1px solid var(--line-soft); border-radius:18px; background:#FFFFFF;
+    box-shadow:0 12px 30px -28px rgba(24,27,34,.30);
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .fcard.shake{border-color:#FF8FBD; box-shadow:0 0 0 3px rgba(255,111,165,.14); animation:shake .42s ease;}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+  .flabel{display:flex; align-items:center; gap:8px; margin-bottom:10px; font-size:13.5px; font-weight:700; color:var(--ink);}
+  .flabel-2{margin-top:15px;}
+  .fnum{
+    display:inline-grid; place-items:center; width:22px; height:22px; flex:0 0 auto;
+    border-radius:8px; background:#EEF1FF; color:#4C5FE0;
+    font-family:var(--font-label); font-size:10px; letter-spacing:0; font-weight:700;
+  }
+  .fnum-soft{background:#F1F3F9; color:#8B93A2;}
+  .fhint{margin-left:auto; font-weight:400; font-size:11px; color:var(--ink-3); letter-spacing:-.01em;}
+  .tin{
+    width:100%; padding:12px 13px; border-radius:12px;
+    border:1.5px solid var(--line); background:#FAFBFE;
+    font-family:var(--font-body); font-size:16px; line-height:1.4; color:var(--ink);
+    outline:none; transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;
+    -webkit-appearance:none; appearance:none;
+  }
+  .tin::placeholder{color:#A6AEBC;}
+  .tin:focus{border-color:#A99CFF; background:#FFFFFF; box-shadow:0 0 0 3px rgba(122,92,255,.13);}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px;}
+  .chip{
+    border:1px solid var(--line); background:#FFFFFF; border-radius:99px; padding:6px 11px;
+    font-family:var(--font-body); font-size:12px; color:var(--ink-2); cursor:pointer;
+    transition:border-color .15s ease, color .15s ease, background .15s ease;
+  }
+  .chip:hover{border-color:#B9A6FF; color:#4C5FE0; background:#F7F5FF;}
+  .fhintline{margin:8px 0 0; font-size:11.5px; color:var(--ink-3);}
+  .fhintline b{color:var(--ink-2); font-weight:600;}
+
+  /* 성별 5카드 */
+  .ggrid{display:grid; grid-template-columns:1fr 1fr; gap:9px;}
+  .ggrid-3{grid-column:1 / -1; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:7px;}
+  .sub-label{grid-column:1 / -1; margin:4px 0 -1px; font-size:11px; color:var(--ink-3); display:flex; align-items:center; gap:8px;}
+  .sub-label::before,.sub-label::after{content:""; flex:1; height:1px; background:var(--line-soft);}
+  .gcard{
+    position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+    padding:13px 8px 12px; border-radius:16px; cursor:pointer;
+    border:1.5px solid var(--line); background:#FFFFFF;
+    font-family:var(--font-body); color:var(--ink);
+    transition:border-color .16s ease, background .16s ease, box-shadow .16s ease, transform .16s ease;
+  }
+  .gcard:hover{border-color:#C9C2EE; transform:translateY(-1px);}
+  .gcard .gemoji{font-size:29px; line-height:1.15;}
+  .gcard .gname{font-size:14px; font-weight:800; letter-spacing:-.01em; line-height:1.35;}
+  .gcard .geng{font-family:var(--font-label); font-size:9px; letter-spacing:.04em; color:var(--ink-3);}
+  .gcard.twin{padding:10px 4px 9px; border-radius:14px;}
+  .gcard.twin .gemoji{font-size:16px; letter-spacing:-.02em;}
+  .gcard.twin .gname{font-size:11px; line-height:1.3;}
+  .gcard.twin .geng{font-size:7.5px;}
+  .gcard.on{padding-right:8px;}
+  .gcard.on::after{
+    content:"✓"; position:absolute; top:6px; right:7px; width:16px; height:16px;
+    display:grid; place-items:center; border-radius:50%; font-size:10px; font-weight:800; color:#fff;
+  }
+  .gcard.gc-girl.on, .gcard.gc-gg.on{border-color:#FF8FBD; background:linear-gradient(180deg,#FFF5FA,#FFEBF3); box-shadow:0 10px 22px -18px rgba(255,111,165,.8);}
+  .gcard.gc-girl.on .gname, .gcard.gc-gg.on .gname{color:#D93C7C;}
+  .gcard.gc-girl.on::after, .gcard.gc-gg.on::after{background:#FF6FA5;}
+  .gcard.gc-boy.on, .gcard.gc-bb.on{border-color:#7FB2FF; background:linear-gradient(180deg,#F4F9FF,#E9F2FF); box-shadow:0 10px 22px -18px rgba(79,141,255,.8);}
+  .gcard.gc-boy.on .gname, .gcard.gc-bb.on .gname{color:#2B6BE0;}
+  .gcard.gc-boy.on::after, .gcard.gc-bb.on::after{background:#4F8DFF;}
+  .gcard.gc-gb.on{border-color:#C0A6FF; background:linear-gradient(135deg,#FFF1F8 0%, #F1F4FF 100%); box-shadow:0 10px 22px -18px rgba(140,110,255,.8);}
+  .gcard.gc-gb.on .gname{color:#6B4FE0;}
+  .gcard.gc-gb.on::after{background:#9B7BFF;}
+
+  /* 공개 연출 3카드 */
+  .sgrid{display:grid; gap:8px;}
+  .scard{
+    display:flex; align-items:center; gap:11px; width:100%; text-align:left;
+    padding:11px 12px; border-radius:14px; cursor:pointer;
+    border:1.5px solid var(--line); background:#FFFFFF;
+    font-family:var(--font-body); color:var(--ink);
+    transition:border-color .16s ease, background .16s ease, box-shadow .16s ease;
+  }
+  .scard:hover{border-color:#C9C2EE;}
+  .scard .sico{
+    flex:0 0 40px; height:40px; display:grid; place-items:center; font-size:21px;
+    border-radius:12px; background:#F4F3FF; border:1px solid rgba(122,92,255,.14);
+  }
+  .scard .stxt{min-width:0; flex:1;}
+  .scard .stxt b{display:block; font-size:14px; font-weight:800; line-height:1.35; color:var(--ink);}
+  .scard .stxt small{display:block; font-size:11.5px; color:var(--ink-2); line-height:1.45; margin-top:1px; letter-spacing:-.01em;}
+  .scard .sdot{
+    flex:0 0 18px; width:18px; height:18px; border-radius:50%;
+    border:1.5px solid #C5CCDA; background:#fff; position:relative;
+  }
+  .scard.on{border-color:#A99CFF; background:linear-gradient(135deg,#F5F2FF 0%, #FFF4FA 100%); box-shadow:0 12px 24px -22px rgba(122,92,255,.9);}
+  .scard.on .sico{background:#EDEAFF; border-color:rgba(122,92,255,.3);}
+  .scard.on .sdot{border-color:#7A5CFF; background:#7A5CFF;}
+  .scard.on .sdot::after{content:""; position:absolute; inset:4.5px; border-radius:50%; background:#fff;}
+
+  /* CTA */
+  .btn-main{
+    display:block; width:100%; margin-top:16px; padding:17px 18px;
+    border:0; border-radius:16px; cursor:pointer; color:#fff;
+    font-family:var(--font-body); font-size:16.5px; font-weight:800; letter-spacing:.01em;
+    background:linear-gradient(135deg, #FF7EB6 0%, #B18CFF 52%, #6CA8FF 100%);
+    box-shadow:0 16px 34px -16px rgba(160,110,255,.9), inset 0 1px 0 rgba(255,255,255,.3);
+    transition:transform .15s ease, filter .15s ease;
+  }
+  .btn-main:hover{transform:translateY(-1px); filter:brightness(1.05);}
+  .btn-main:active{transform:scale(.985);}
+  .maker-note{margin:10px 0 0; font-size:11.5px; color:var(--ink-3); text-align:center; line-height:1.6;}
+
+  /* 결과 패널 */
+  .result{
+    margin-top:18px; padding:16px 15px 14px; border-radius:20px;
+    border:1px solid #DCD4FF; background:linear-gradient(180deg, #FFFFFF 0%, #F7F4FF 100%);
+    box-shadow:0 16px 36px -28px rgba(90,70,200,.45);
+    animation:rise .4s cubic-bezier(.2,.8,.3,1) both;
+  }
+  @keyframes rise{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+  .res-head{text-align:center; margin-bottom:10px;}
+  .rk{
+    display:inline-block; font-family:var(--font-label); font-size:9px; letter-spacing:.2em;
+    color:#4C5FE0; background:#EEF1FF; border:1px solid #D9E2FF; border-radius:99px;
+    padding:3px 9px 2px; margin-bottom:8px;
+  }
+  .res-head h2{font-family:var(--font-display); font-size:20px; font-weight:700; margin:0 0 4px; color:var(--ink); line-height:1.4;}
+  .res-head p{margin:0; font-size:12.5px; color:var(--ink-2);}
+  .linkout{
+    margin:10px 0 4px; padding:11px 12px; border-radius:12px; border:1px solid var(--line-soft);
+    background:#F3F5FB; color:#343A46; font-family:var(--font-label); font-size:11px; line-height:1.6;
+    word-break:break-all; max-height:106px; overflow:auto;
+    user-select:all; -webkit-user-select:all; cursor:text;
+  }
+  .linkout:focus{outline:2px solid rgba(122,92,255,.5); outline-offset:1px;}
+  .linkmeta{margin:0 0 12px; text-align:right; font-family:var(--font-label); font-size:10.5px; color:var(--ink-3); letter-spacing:0;}
+  .rbtns{display:grid; gap:8px;}
+  .rrow{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .btn{
+    display:flex; align-items:center; justify-content:center; gap:6px; width:100%;
+    padding:13px 14px; border-radius:14px; border:1px solid transparent; cursor:pointer;
+    font-family:var(--font-body); font-size:13.5px; font-weight:700; letter-spacing:.01em; line-height:1.3;
+    text-decoration:none; -webkit-appearance:none; appearance:none;
+    transition:transform .15s ease, filter .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:scale(.985);}
+  .btn.pri{
+    background:var(--rv-grad, linear-gradient(135deg, #6C7BFF 0%, #5B6CFF 55%, #4C5FE0 100%));
+    color:#fff; border-color:rgba(91,108,255,.4);
+    box-shadow:0 14px 28px -16px var(--rv, rgba(122,92,255,.9));
+  }
+  .btn.pri:hover{transform:translateY(-1px); filter:brightness(1.05);}
+  .btn.grad{
+    background:linear-gradient(135deg, #FF8FBD 0%, #B18CFF 52%, #6CA8FF 100%);
+    color:#fff; box-shadow:0 14px 28px -16px rgba(150,110,255,.85);
+  }
+  .btn.grad:hover{transform:translateY(-1px); filter:brightness(1.05);}
+  .btn.ghost{background:#FFFFFF; color:#343A46; border-color:var(--line);}
+  .btn.ghost:hover{border-color:#B9A6FF; color:#4C5FE0;}
+  .btn[disabled]{opacity:.55; cursor:default;}
+  .result .btn{font-size:12.8px; padding:12px 10px;}
+  .stalenote{
+    margin:10px 0 0; padding:7px 10px; border-radius:10px; text-align:center;
+    font-size:11.5px; color:#A8432A; background:#FFF3EE; border:1px solid #FFD9C9;
+  }
+  .res-note{margin:10px 0 0; font-size:11px; color:var(--ink-3); line-height:1.65; text-align:center;}
+
+  /* 함께 보면 좋은 콘텐츠 */
+  .recs{display:grid; gap:8px; margin-top:18px;}
+  .rec{
+    display:flex; align-items:center; gap:10px; padding:11px 13px; text-decoration:none;
+    border:1px solid var(--line-soft); border-radius:12px; background:rgba(24,27,34,.025);
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .rec:hover{border-color:rgba(91,108,255,.45); background:rgba(91,108,255,.07);}
+  .rec-ico{flex:0 0 28px; height:28px; display:grid; place-items:center; border-radius:9px; background:rgba(122,92,255,.14); font-size:14px;}
+  .rec-body{min-width:0;}
+  .rec-body b{display:block; font-size:12.5px; color:var(--ink); font-weight:700; line-height:1.4;}
+  .rec-body span{display:block; font-size:10.5px; color:var(--ink-3); line-height:1.4;}
+  .rec-arrow{margin-left:auto; color:#8FA0FF; font-size:13px;}
+
+  /* 공통 .gz 블록도 이모지가 컬러로 보이도록 폰트 스택 통일 */
+  .gz{font-family:var(--font-body);}
+
+  /* 광고 자리 (승인 전에는 cozy-v2.css가 조용히 비워 둠) */
+  .adslot{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+    margin:20px 0 4px; padding:14px 12px; min-height:72px;
+    border:1px dashed rgba(91,108,255,.26); border-radius:12px;
+    background:repeating-linear-gradient(45deg, rgba(122,92,255,.05) 0 6px, rgba(122,92,255,0) 6px 13px);
+    text-align:center;
+  }
+  .ad-tag{
+    font-family:var(--font-label); font-size:8.5px; letter-spacing:.2em; color:var(--violet);
+    border:1px solid rgba(91,108,255,.28); border-radius:4px; padding:1px 5px;
+  }
+  .ad-txt{font-size:10.5px; color:var(--ink-3); letter-spacing:.01em;}
+
+  /* 푸터 */
+  .foot{
+    margin:26px 0 0; padding-top:16px; border-top:1px solid var(--line-soft);
+    text-align:center; font-size:10.5px; line-height:1.9; color:var(--ink-3);
+  }
+  .foot b{color:var(--ink-2); font-weight:600;}
+  .foot a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid rgba(24,27,34,.3);}
+  .foot a:hover{color:var(--gold); border-color:#9FA9FF;}
+
+  /* ================= 받는 사람(수신) 모드 — 스포일러 0% 중립 ================= */
+  html.is-recv body{
+    background-image:radial-gradient(96% 40% at 50% 0%, #FBF6EC 0%, rgba(245,247,250,0) 72%);
+  }
+  html.is-recv .sheet{
+    background:
+      linear-gradient(180deg, rgba(217,181,102,.10), rgba(217,181,102,0) 16%),
+      linear-gradient(180deg, #FFFFFF 0%, #FCF9F2 46%, #F4F1FA 100%);
+    border-color:rgba(150,130,90,.18);
+  }
+  html.is-recv .sheet::before{border-color:rgba(180,150,90,.22);}
+  html.is-recv .sheet-fx{
+    background:linear-gradient(90deg, rgba(217,181,102,0) 0%, #E3C98E 20%, #C9B6FF 50%, #E3C98E 80%, rgba(217,181,102,0) 100%);
+  }
+  .rcv-bar{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    padding-bottom:12px; margin-bottom:16px;
+    border-bottom:1px solid rgba(150,125,70,.18);
+    font-family:var(--font-label); font-size:9.5px; letter-spacing:.18em; text-transform:uppercase;
+  }
+  .rcv-brand{color:#8C7A50; white-space:nowrap;}
+  .rcv-tag{color:#8F84B8; white-space:nowrap;}
+  .prev-exit{
+    font-family:var(--font-body); font-size:11.5px; letter-spacing:0; text-transform:none;
+    padding:5px 10px; border-radius:99px; border:1px solid var(--line); background:#fff;
+    color:var(--ink-2); cursor:pointer; white-space:nowrap;
+  }
+  .prev-exit:hover{border-color:#B9A6FF; color:#4C5FE0;}
+  body.is-preview .rcv-tag{display:none;}
+
+  .rcv-kicker{
+    font-family:var(--font-label); font-size:9.5px; letter-spacing:.22em; text-transform:uppercase;
+    color:#B08F52; text-align:center; margin:2px 0 8px;
+  }
+  .rcv-title{
+    font-family:var(--font-display); font-weight:700;
+    font-size:clamp(25px, 7.4vw, 33px); line-height:1.32; letter-spacing:-0.02em;
+    text-align:center; margin:0 0 8px; color:var(--ink);
+    overflow-wrap:anywhere;
+  }
+  .rcv-from{
+    display:table; margin:0 auto 9px; padding:4px 13px; border-radius:99px;
+    background:rgba(217,181,102,.16); border:1px solid rgba(200,165,95,.36);
+    color:#7D6326; font-size:11.5px; font-weight:700; letter-spacing:.01em;
+  }
+  .rcv-sub{font-size:13px; color:var(--ink-2); text-align:center; margin:0 auto; max-width:24em; line-height:1.65;}
+  .stage{margin:6px 0 0; text-align:center;}
+  .stg-hint{font-size:12.5px; color:var(--ink-2); margin:10px auto 0; text-align:center; max-width:26em;}
+  .stg-hint b{color:#7D6326; font-weight:700;}
+
+  /* 🎈 풍선 — 중립 골드·크림 */
+  .balloon{
+    position:relative; display:block; width:180px; height:252px; margin:12px auto 0; padding:0;
+    border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent;
+    filter:drop-shadow(0 18px 22px rgba(120,95,40,.14));
+  }
+  .balloon:focus-visible{outline:2px solid #C9B6FF; outline-offset:6px; border-radius:44px;}
+  .balloon[disabled]{cursor:default;}
+  .bl-body{
+    position:absolute; left:8px; top:0; width:164px; height:196px; display:block;
+    border-radius:50% 50% 48% 48% / 46% 46% 56% 56%;
+    background:radial-gradient(circle at 34% 26%, #FFFEF8 0%, #FBF0D2 26%, #F0D79E 58%, #DDB96C 86%, #CFA653 100%);
+    box-shadow:inset -12px -18px 28px rgba(150,110,40,.20), inset 8px 10px 18px rgba(255,255,255,.55);
+    transform-origin:50% 100%; will-change:transform;
+  }
+  .bl-shine{
+    position:absolute; left:30px; top:26px; width:26px; height:44px; border-radius:50%; display:block;
+    background:linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,255,255,.12));
+    transform:rotate(-24deg);
+  }
+  .bl-knot{
+    position:absolute; left:50%; top:192px; width:0; height:0; margin-left:-9px; display:block;
+    border-left:9px solid transparent; border-right:9px solid transparent; border-top:15px solid #D6B062;
+  }
+  .bl-string{
+    position:absolute; left:50%; top:205px; width:2px; height:46px; margin-left:-1px; display:block;
+    background:linear-gradient(180deg, #D6B062, rgba(214,176,98,0));
+    border-radius:2px; transform-origin:50% 0; transform:rotate(3deg);
+  }
+  .bl-ring{
+    position:absolute; left:50%; top:98px; width:70px; height:70px; margin:-35px 0 0 -35px;
+    border-radius:50%; border:3px solid rgba(217,181,102,.85); opacity:0; pointer-events:none;
+  }
+  .balloon.tap .bl-body{animation:blTap .42s ease;}
+  @keyframes blTap{
+    0%{transform:scale(1) rotate(0)} 35%{transform:scale(1.06,.94) rotate(-3deg)}
+    70%{transform:scale(.97,1.05) rotate(2deg)} 100%{transform:scale(1) rotate(0)}
+  }
+  .balloon.pop .bl-body{animation:blPop .34s cubic-bezier(.3,1.3,.5,1) forwards;}
+  @keyframes blPop{
+    0%{transform:scale(1)} 35%{transform:scale(1.22)} 100%{transform:scale(1.65); opacity:0}
+  }
+  .balloon.pop .bl-knot, .balloon.pop .bl-string{opacity:0; transition:opacity .12s ease;}
+  .balloon.pop .bl-ring{animation:blRing .5s ease-out forwards;}
+  @keyframes blRing{0%{opacity:.9; transform:scale(.4)} 100%{opacity:0; transform:scale(3.2)}}
+  .bl-meta{display:flex; align-items:center; justify-content:center; gap:10px; margin-top:2px; min-height:34px;}
+  .bl-count{font-family:var(--font-display); font-weight:700; font-size:30px; line-height:1; color:#B08F52; min-width:32px;}
+  .bl-count.pop{font-size:23px; color:#C9912E;}
+  .pips{display:flex; gap:5px;}
+  .pips i{width:8px; height:8px; border-radius:50%; background:rgba(180,150,90,.25); display:block; transition:background .2s ease, transform .2s ease;}
+  .pips i.on{background:#D9B566; transform:scale(1.15);}
+
+  /* 🪙 스크래치 카드 */
+  .scratch-wrap{
+    position:relative; width:100%; max-width:322px; margin:16px auto 12px; aspect-ratio:0.86;
+    border-radius:22px; overflow:hidden; border:1px solid rgba(190,165,110,.4);
+    box-shadow:0 16px 36px -24px rgba(60,50,30,.45), inset 0 0 0 4px rgba(255,255,255,.6);
+    background:#FBF6EA;
+  }
+  #scratchCanvas{
+    position:absolute; inset:0; width:100%; height:100%; display:block;
+    touch-action:none; cursor:crosshair; border-radius:22px;
+    transition:opacity .35s ease;
+  }
+  #scratchCanvas.fade{opacity:0; pointer-events:none;}
+  .scratch-under{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:18px 14px; gap:1px;
+  }
+  .scratch-under.tone-girl{background:radial-gradient(120% 90% at 50% 0%, #FFDDEB 0%, #FFF4F9 55%, #FFFFFF 100%); color:#D93C7C;}
+  .scratch-under.tone-boy{background:radial-gradient(120% 90% at 50% 0%, #D7E9FF 0%, #F1F8FF 55%, #FFFFFF 100%); color:#2B6BE0;}
+  .scratch-under.tone-mix{background:linear-gradient(135deg, #FFDDEB 0%, #F4EEFF 50%, #D7E9FF 100%); color:#6350E0;}
+  .su-emoji{font-size:58px; line-height:1.15;}
+  .su-title{font-family:var(--font-display); font-weight:700; font-size:25px; line-height:1.3; letter-spacing:-.02em;}
+  .su-eng{font-family:var(--font-label); font-size:10.5px; letter-spacing:.05em; opacity:.85; margin-top:2px; font-weight:600;}
+  .su-name{margin-top:10px; font-size:12.5px; font-weight:800; padding:4px 13px; border-radius:99px; background:rgba(255,255,255,.78); border:1px solid currentColor;}
+  .stg .btn{max-width:322px; margin:0 auto;}
+
+  /* 🎁 선물상자 — 중립 골드 박스 + 라벤더 리본 */
+  .gift{
+    position:relative; display:block; width:200px; height:222px; margin:16px auto 0; padding:0;
+    border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .gift:focus-visible{outline:2px solid #C9B6FF; outline-offset:6px; border-radius:26px;}
+  .gift[disabled]{cursor:default;}
+  .gf-glow{
+    position:absolute; left:50%; top:96px; width:240px; height:240px; margin:-120px 0 0 -120px;
+    border-radius:50%; background:radial-gradient(circle, rgba(255,231,166,.95) 0%, rgba(255,231,166,0) 62%);
+    opacity:0; transform:scale(.4); pointer-events:none;
+  }
+  .gf-box{
+    position:absolute; left:20px; bottom:8px; width:160px; height:108px; display:block; overflow:hidden;
+    border-radius:14px; border:1.5px solid rgba(180,140,70,.5);
+    background:linear-gradient(180deg, #FFF8E8 0%, #F6E2BB 55%, #E9C98F 100%);
+    box-shadow:inset 0 -10px 0 rgba(170,125,50,.10), inset 14px 0 0 rgba(255,255,255,.28), 0 18px 26px -18px rgba(120,90,40,.55);
+  }
+  .gf-rv{
+    position:absolute; left:50%; top:0; bottom:0; width:26px; margin-left:-13px; display:block;
+    background:linear-gradient(90deg, #C9B6FF, #A98EFF 50%, #C9B6FF);
+  }
+  .gf-lid{
+    position:absolute; left:8px; bottom:112px; width:184px; height:46px; display:block;
+    border-radius:14px; border:1.5px solid rgba(180,140,70,.5);
+    background:linear-gradient(180deg, #FFFBF1 0%, #F8E6C2 60%, #EBCF98 100%);
+    box-shadow:0 8px 12px -8px rgba(120,90,40,.4), inset 0 2px 0 rgba(255,255,255,.7);
+    transform-origin:20% 100%;
+    transition:transform .34s cubic-bezier(.25,.9,.3,1.1), opacity .34s ease .08s;
+  }
+  .gf-lid-r{
+    position:absolute; left:50%; top:0; bottom:0; width:26px; margin-left:-13px; display:block;
+    background:linear-gradient(90deg, #C9B6FF, #A98EFF 50%, #C9B6FF);
+  }
+  .gf-bow{position:absolute; left:50%; top:-30px; width:76px; height:36px; margin-left:-38px; display:block;}
+  .gf-bow::before, .gf-bow::after{
+    content:""; position:absolute; top:2px; width:35px; height:32px;
+    border-radius:70% 30% 62% 38% / 62% 58% 42% 38%;
+    background:linear-gradient(135deg, #D5C5FF 0%, #A98EFF 70%, #9176F5 100%);
+    box-shadow:inset 0 -4px 6px rgba(90,60,200,.25);
+  }
+  .gf-bow::before{left:0; transform:rotate(-16deg);}
+  .gf-bow::after{right:0; transform:rotate(16deg) scaleX(-1);}
+  .gf-bow i{
+    position:absolute; left:50%; top:11px; width:16px; height:16px; margin-left:-8px; display:block;
+    border-radius:50%; background:#BFA9FF; box-shadow:inset 0 -2px 3px rgba(90,60,200,.3); z-index:1;
+  }
+  .gf-spark{position:absolute; color:#DDB966; opacity:0; font-size:16px; pointer-events:none; line-height:1;}
+  .gf-spark.s1{left:4px; top:118px;}
+  .gf-spark.s2{right:4px; top:86px; font-size:13px;}
+  .gf-spark.s3{right:20px; top:40px; font-size:11px;}
+  .gift.tap .gf-lid{animation:gfNudge .32s ease;}
+  @keyframes gfNudge{0%{transform:translateY(0)} 50%{transform:translateY(-5px) rotate(-2deg)} 100%{transform:translateY(0)}}
+  .gift.open .gf-lid{transform:translateY(-88px) rotate(-14deg); opacity:0;}
+  .gift.open .gf-glow{animation:gfGlow .6s ease-out forwards;}
+  @keyframes gfGlow{0%{opacity:0; transform:scale(.4)} 40%{opacity:1} 100%{opacity:0; transform:scale(1.15)}}
+  .gift.open .gf-box{animation:gfBox .5s ease;}
+  @keyframes gfBox{0%{transform:scale(1)} 30%{transform:scale(1.04,.96)} 60%{transform:scale(.98,1.03)} 100%{transform:scale(1)}}
+  .gift.open .gf-spark{animation:gfSpark .6s ease-out forwards;}
+  .gift.open .gf-spark.s2{animation-delay:.06s;}
+  .gift.open .gf-spark.s3{animation-delay:.12s;}
+  @keyframes gfSpark{0%{opacity:0; transform:scale(.5) translateY(6px)} 40%{opacity:1} 100%{opacity:0; transform:scale(1.25) translateY(-14px)}}
+
+  /* ---------- 공개(리빌) 화면 — 여기서부터 성별 테마 ---------- */
+  body.rv-on[data-rv="girl"], body.rv-on[data-rv="gg"]{
+    --rv:#FF6FA5; --rv-deep:#D93C7C; --rv-soft:#FFF0F6; --rv-line:#FFC6DD; --rv-tint:#FFF6FA;
+    --rv-grad:linear-gradient(135deg, #FF9BC2 0%, #FF6FA5 100%);
+  }
+  body.rv-on[data-rv="boy"], body.rv-on[data-rv="bb"]{
+    --rv:#4F8DFF; --rv-deep:#2B6BE0; --rv-soft:#EEF5FF; --rv-line:#B8D5FF; --rv-tint:#F4F9FF;
+    --rv-grad:linear-gradient(135deg, #8BB9FF 0%, #4F8DFF 100%);
+  }
+  body.rv-on[data-rv="gb"]{
+    --rv:#8B7BFF; --rv-deep:#6350E0; --rv-soft:#F5F1FF; --rv-line:#D5C7FF; --rv-tint:#F8F6FF;
+    --rv-grad:linear-gradient(135deg, #FF8FBD 0%, #8B7BFF 50%, #5D9BFF 100%);
+  }
+  body.rv-on .sheet{
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.7), rgba(255,255,255,0) 20%),
+      linear-gradient(180deg, #FFFFFF 0%, var(--rv-tint, #FFF8FB) 66%, var(--rv-soft, #FFF0F6) 100%);
+    border-color:var(--rv-line, #FFC6DD);
+  }
+  body.rv-on .sheet::before{border-color:var(--rv-line, #FFC6DD);}
+  body.rv-on .sheet-fx{background:var(--rv-grad);}
+  body.rv-on .rcv-bar{border-color:var(--rv-line, #FFC6DD);}
+  body.rv-on .rcv-brand{color:var(--rv-deep);}
+  body.rv-on .rcv-tag{color:var(--rv);}
+
+  .reveal{text-align:center; padding:6px 0 4px; animation:rvIn .62s cubic-bezier(.2,.8,.25,1) both;}
+  @keyframes rvIn{0%{opacity:0; transform:translateY(14px) scale(.97)} 100%{opacity:1; transform:none}}
+  .rv-kicker{
+    font-family:var(--font-label); font-size:9.5px; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--rv-deep); margin:0 0 12px;
+  }
+  .rv-emoji{
+    font-size:80px; line-height:1; margin:0 0 12px;
+    animation:rvPop .6s cubic-bezier(.2,1.5,.4,1) both;
+    filter:drop-shadow(0 14px 18px rgba(0,0,0,.08));
+  }
+  body[data-rv="gg"] .rv-emoji, body[data-rv="bb"] .rv-emoji, body[data-rv="gb"] .rv-emoji{font-size:60px; letter-spacing:-.03em;}
+  @keyframes rvPop{0%{opacity:0; transform:scale(.4) rotate(-8deg)} 65%{opacity:1; transform:scale(1.12) rotate(3deg)} 100%{transform:scale(1) rotate(0)}}
+  .rv-title{
+    font-family:var(--font-display); font-weight:700;
+    font-size:clamp(29px, 8.2vw, 38px); line-height:1.28; letter-spacing:-.025em;
+    margin:0 0 6px; color:var(--rv-deep); overflow-wrap:anywhere;
+  }
+  body[data-rv="gg"] .rv-title, body[data-rv="bb"] .rv-title, body[data-rv="gb"] .rv-title{font-size:clamp(25px, 7vw, 33px);}
+  body[data-rv="gb"] .rv-title{
+    background:linear-gradient(92deg, #FF6FA5 0%, #B48CFF 48%, #4F8DFF 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .rv-eng{font-family:var(--font-label); font-size:12.5px; letter-spacing:.05em; color:var(--rv); margin:0 0 14px; font-weight:600;}
+  .rv-name{
+    display:inline-block; font-size:14px; font-weight:800; letter-spacing:.01em;
+    color:var(--rv-deep); background:var(--rv-soft); border:1px solid var(--rv-line);
+    border-radius:99px; padding:5px 16px; margin-bottom:12px;
+  }
+  .rv-msg{
+    margin:0 auto 10px; max-width:24em; font-family:var(--font-display); font-weight:700;
+    font-size:17.5px; line-height:1.55; color:var(--ink); overflow-wrap:anywhere;
+  }
+  .rv-due{margin:0 0 6px; font-size:12.5px; color:var(--ink-2); font-weight:700;}
+  .rv-from{margin:0 0 16px; font-size:12px; color:var(--ink-2); letter-spacing:.02em;}
+  .rv-actions{display:grid; gap:8px; margin:6px 0 12px;}
+  .rv-mini{margin:2px 0 0; font-size:12px;}
+  .rv-mini a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid rgba(24,27,34,.25); padding-bottom:1px;}
+  .rv-mini a:hover{color:var(--rv-deep); border-color:var(--rv-line);}
+
+  .rcv-foot{
+    margin:22px 0 0; padding-top:14px; border-top:1px dashed rgba(150,125,70,.28);
+    text-align:center; font-size:10.5px; line-height:1.9; color:var(--ink-3);
+  }
+  .rcv-foot b{color:var(--ink-2); font-weight:600;}
+  .rcv-foot a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid rgba(24,27,34,.25);}
+  .rcv-foot a:hover{color:#4C5FE0;}
+
+  /* ---------- 꽃가루 캔버스 · 토스트 ---------- */
+  #fx{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:900; display:none;}
+  .toast{
+    position:fixed; left:50%; bottom:26px; transform:translate(-50%, 20px);
+    padding:11px 20px; border-radius:99px; z-index:1200; pointer-events:none;
+    max-width:calc(100vw - 32px); text-align:center;
+    background:rgba(24,27,34,.95); border:1px solid rgba(91,108,255,.5); color:#FFFFFF;
+    font-size:12.5px; letter-spacing:.02em; line-height:1.45;
+    box-shadow:0 12px 32px -12px rgba(24,27,34,.3);
+    opacity:0; transition:opacity .25s ease, transform .25s ease;
+  }
+  .toast.on{opacity:1; transform:translate(-50%, 0);}
+
+  noscript p{text-align:center; color:#5E6776; font-size:13px; padding:0 14px 20px;}
+
+  @media (max-width:359px){
+    .inner{padding:16px 14px 22px;}
+    .title{font-size:23px;}
+    .gcard.twin .gname{font-size:10px;}
+    .rv-title{font-size:27px;}
+  }
+  @media (min-width:640px){
+    body{padding-top:32px; padding-bottom:46px;}
+    .page{max-width:600px;}
+    .inner{padding:26px 30px 32px;}
+    .title{font-size:33px;}
+    .rv-title{font-size:38px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001s !important; animation-iteration-count:1 !important; transition-duration:.001s !important;}
+  }
+</style>
+<meta name="google-adsense-account" content="ca-pub-4377727390374183">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4377727390374183" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BS2YC87NZ2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BS2YC87NZ2');
+</script>
+<link rel="canonical" href="https://jrumj27.github.io/gender-reveal.html">
+<script>if (/^#r=/.test(location.hash)) document.documentElement.classList.add('is-recv');</script>
+</head>
+<body>
+
+<div class="page">
+  <div class="sheet">
+    <div class="sheet-fx" aria-hidden="true"></div>
+    <div class="inner">
+
+      <!-- ===================== 만들기 모드 ===================== -->
+      <nav class="sitenav maker-only" aria-label="사이트 메뉴">
+        <a href="index.html">&larr; 전체 테스트 목록</a>
+        <span class="brand">COZY TEST LAB</span>
+      </nav>
+
+      <section id="maker" class="maker-only" aria-label="젠더리빌 링크 만들기">
+        <header class="hero">
+          <svg class="hero-art" viewBox="0 0 260 180" role="img" aria-label="리본으로 묶인 젠더리빌 초대장과 풍선 일러스트">
+            <defs>
+              <linearGradient id="grEnv" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1EEFF"/>
+              </linearGradient>
+              <linearGradient id="grRib" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#FFB3D0"/><stop offset=".5" stop-color="#B9A6FF"/><stop offset="1" stop-color="#9CC6FF"/>
+              </linearGradient>
+              <linearGradient id="grBal" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFF6DE"/><stop offset="1" stop-color="#E9C987"/>
+              </linearGradient>
+              <radialGradient id="grHalo" cx=".5" cy=".45" r=".55">
+                <stop offset="0" stop-color="#E9E4FF" stop-opacity=".9"/><stop offset="1" stop-color="#E9E4FF" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="130" cy="98" rx="112" ry="78" fill="url(#grHalo)"/>
+            <g>
+              <path d="M214 80 q10 16 -4 34" fill="none" stroke="#D9C08C" stroke-width="1.8" stroke-linecap="round"/>
+              <ellipse cx="212" cy="50" rx="24" ry="30" fill="url(#grBal)"/>
+              <path d="M212 79 l-5 9 h10 z" fill="#DDBE7C"/>
+              <ellipse cx="203" cy="39" rx="5.5" ry="9" fill="#fff" opacity=".6" transform="rotate(-22 203 39)"/>
+            </g>
+            <g>
+              <rect x="42" y="52" width="170" height="112" rx="20" fill="url(#grEnv)" stroke="#E1DBF7" stroke-width="2.2"/>
+              <path d="M46 76 L127 128 L208 76" fill="none" stroke="#D8D0F4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="117" y="52" width="20" height="112" fill="url(#grRib)" opacity=".92"/>
+              <path d="M127 60 C104 34 84 42 94 56 C100 64 116 64 127 60 Z" fill="url(#grRib)"/>
+              <path d="M127 60 C150 34 170 42 160 56 C154 64 138 64 127 60 Z" fill="url(#grRib)"/>
+              <circle cx="127" cy="60" r="7.5" fill="#fff" stroke="#C6B4FF" stroke-width="1.8"/>
+            </g>
+            <g fill="#E3BD6F">
+              <path d="M30 44 l2.4 6.2 6.2 2.4 -6.2 2.4 -2.4 6.2 -2.4 -6.2 -6.2 -2.4 6.2 -2.4z" opacity=".9"/>
+              <path d="M234 120 l1.8 4.6 4.6 1.8 -4.6 1.8 -1.8 4.6 -1.8 -4.6 -4.6 -1.8 4.6 -1.8z" opacity=".8"/>
+              <circle cx="36" cy="132" r="3" opacity=".55"/>
+              <circle cx="226" cy="142" r="2.4" opacity=".5"/>
+              <circle cx="66" cy="26" r="2.6" fill="#C7B6FF" opacity=".85"/>
+              <circle cx="178" cy="24" r="2.2" fill="#9CC6FF" opacity=".85"/>
+            </g>
+          </svg>
+          <p class="kicker">BABY REVEAL &middot; 모바일 젠더리빌</p>
+          <h1 class="title">링크 하나로 전하는<br><em>젠더리빌 서프라이즈</em></h1>
+          <p class="lead">태명과 성별, 공개 연출만 고르면 <b>공유 링크가 뚝딱</b>! 받는 사람은 풍선을 터뜨리거나 은박을 긁거나 선물상자를 열어 성별을 직접 확인해요.</p>
+          <div class="facts"><span>🎈 3가지 공개 연출</span><span>👶 공주·왕자·쌍둥이</span><span>🔒 서버 저장 0</span></div>
+        </header>
+
+        <form id="makerForm" class="form" novalidate autocomplete="off">
+          <!-- 01 태명 -->
+          <div class="fcard">
+            <div class="flabel"><span class="fnum">01</span>아기 태명<span class="fhint">선택 &middot; 비우면 ‘아기’</span></div>
+            <input class="tin" id="inName" type="text" maxlength="12" placeholder="예: 튼튼이" aria-label="아기 태명" enterkeyhint="next">
+            <div class="chips" aria-label="태명 예시">
+              <button type="button" class="chip" data-name="튼튼이">튼튼이</button>
+              <button type="button" class="chip" data-name="콩이">콩이</button>
+              <button type="button" class="chip" data-name="복덩이">복덩이</button>
+              <button type="button" class="chip" data-name="하늘이">하늘이</button>
+            </div>
+          </div>
+
+          <!-- 02 성별 -->
+          <div class="fcard" id="genderField">
+            <div class="flabel"><span class="fnum">02</span>성별<span class="fhint">하나를 골라 주세요</span></div>
+            <div class="ggrid" role="radiogroup" aria-label="아기 성별 선택">
+              <button type="button" class="gcard gc-girl" data-g="girl" role="radio" aria-checked="false">
+                <span class="gemoji" aria-hidden="true">💗</span><span class="gname">공주님</span><span class="geng">It's a Girl!</span>
+              </button>
+              <button type="button" class="gcard gc-boy" data-g="boy" role="radio" aria-checked="false">
+                <span class="gemoji" aria-hidden="true">💙</span><span class="gname">왕자님</span><span class="geng">It's a Boy!</span>
+              </button>
+              <p class="sub-label">쌍둥이라면?</p>
+              <div class="ggrid-3" role="presentation">
+                <button type="button" class="gcard twin gc-gg" data-g="gg" role="radio" aria-checked="false">
+                  <span class="gemoji" aria-hidden="true">💗💗</span><span class="gname">쌍둥이 공주님</span><span class="geng">Twin Girls</span>
+                </button>
+                <button type="button" class="gcard twin gc-bb" data-g="bb" role="radio" aria-checked="false">
+                  <span class="gemoji" aria-hidden="true">💙💙</span><span class="gname">쌍둥이 왕자님</span><span class="geng">Twin Boys</span>
+                </button>
+                <button type="button" class="gcard twin gc-gb" data-g="gb" role="radio" aria-checked="false">
+                  <span class="gemoji" aria-hidden="true">💗💙</span><span class="gname">남매 쌍둥이</span><span class="geng">Girl &amp; Boy</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03 공개 연출 -->
+          <div class="fcard">
+            <div class="flabel"><span class="fnum">03</span>공개 연출<span class="fhint">받는 사람이 여는 방법</span></div>
+            <div class="sgrid" role="radiogroup" aria-label="공개 연출 선택">
+              <button type="button" class="scard on" data-s="balloon" role="radio" aria-checked="true">
+                <span class="sico" aria-hidden="true">🎈</span>
+                <span class="stxt"><b>풍선 터뜨리기</b><small>3번 톡톡 누르면 팡! 컨페티가 터져요</small></span>
+                <span class="sdot" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="scard" data-s="scratch" role="radio" aria-checked="false">
+                <span class="sico" aria-hidden="true">🪙</span>
+                <span class="stxt"><b>손가락 스크래치</b><small>은박을 긁으면 성별이 짠! 하고 공개돼요</small></span>
+                <span class="sdot" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="scard" data-s="gift" role="radio" aria-checked="false">
+                <span class="sico" aria-hidden="true">🎁</span>
+                <span class="stxt"><b>선물상자 열기</b><small>리본 달린 상자를 톡! 뚜껑이 튕기며 팡!</small></span>
+                <span class="sdot" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 04 한마디 · 예정일 -->
+          <div class="fcard">
+            <div class="flabel"><span class="fnum">04</span>축하 한마디<span class="fhint">선택</span></div>
+            <input class="tin" id="inMsg" type="text" maxlength="60" placeholder="예: 2027년 9월에 만나요!" aria-label="축하 한마디">
+            <div class="flabel flabel-2"><span class="fnum fnum-soft">＋</span>출산 예정일<span class="fhint">선택</span></div>
+            <input class="tin" id="inDue" type="text" maxlength="24" placeholder="예: 2027년 9월 15일" aria-label="출산 예정일">
+          </div>
+
+          <!-- 05 보내는 사람 -->
+          <div class="fcard">
+            <div class="flabel"><span class="fnum">05</span>보내는 사람 이름<span class="fhint">선택</span></div>
+            <input class="tin" id="inFrom" type="text" maxlength="16" placeholder="예: 지민·민수" aria-label="보내는 사람 이름">
+            <p class="fhintline">초대장에 <b>From. 지민·민수</b> 처럼 표시돼요.</p>
+          </div>
+
+          <button type="submit" class="btn-main" id="makeBtn">💌 젠더리빌 링크 만들기</button>
+          <p class="maker-note">🔒 입력한 내용은 서버로 보내지 않고, 링크 주소 안에만 담겨요.</p>
+        </form>
+
+        <!-- 결과 패널 -->
+        <div class="result" id="result" hidden>
+          <div class="res-head">
+            <span class="rk">READY!</span>
+            <h2>젠더리빌 링크가 완성됐어요</h2>
+            <p>아래 링크를 복사해 카카오톡·문자로 보내 보세요.</p>
+          </div>
+          <div class="linkout" id="linkOut" tabindex="0" role="textbox" aria-readonly="true" aria-label="젠더리빌 공유 링크"></div>
+          <p class="linkmeta" id="linkMeta"></p>
+          <div class="rbtns">
+            <button type="button" class="btn pri" id="copyLink">🔗 공유 링크 복사</button>
+            <div class="rrow">
+              <button type="button" class="btn ghost" id="previewBtn">👀 미리보기</button>
+              <button type="button" class="btn ghost" id="copyMsg">💬 초대 멘트 복사</button>
+            </div>
+          </div>
+          <p class="stalenote" id="staleNote" hidden>입력 내용이 바뀌었어요. <b>링크를 다시 만들어</b> 주세요.</p>
+          <p class="res-note">이 링크는 서버에 저장되지 않아요. 페이지를 닫으면 사라지니 꼭 복사해 두세요!</p>
+        </div>
+
+        <!-- 함께 보면 좋은 콘텐츠 -->
+        <div class="recs" aria-label="함께 보면 좋은 콘텐츠">
+          <a class="rec" href="saju-baby-gender.html">
+            <span class="rec-ico" aria-hidden="true">🔮</span>
+            <span class="rec-body"><b>사주 아들일까 딸일까? 성별 예측</b><span>음양오행·청구표로 보는 아기 성별 기운</span></span>
+            <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a class="rec" href="saju-pregnancy.html">
+            <span class="rec-ico" aria-hidden="true">🧸</span>
+            <span class="rec-body"><b>사주 임신운 &amp; 아기천사 테스트</b><span>임신운과 태명 추천, 출산 시기 풀이</span></span>
+            <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <!-- 광고 자리 (승인 후 코드 삽입) -->
+        <div class="adslot maker-only" id="makerAd">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+          <!-- 애드센스 승인 후, 이 자리에 &lt;ins class="adsbygoogle" ...&gt; 광고 코드를 붙여넣으세요 -->
+        </div>
+      </section>
+
+      <!-- ===================== 받는 사람(수신) 모드 ===================== -->
+      <section id="receiver" class="recv-only" aria-label="젠더리빌 초대장">
+        <div class="rcv-bar">
+          <button type="button" class="prev-exit" id="exitPreview" hidden>&larr; 미리보기 종료</button>
+          <span class="rcv-brand">COZY TEST LAB</span>
+          <span class="rcv-tag">BABY REVEAL</span>
+        </div>
+
+        <div id="rcvLocked">
+          <p class="rcv-kicker">A LITTLE SURPRISE FOR YOU</p>
+          <h1 class="rcv-title" id="rcvTitle"></h1>
+          <p class="rcv-from" id="rcvFrom" hidden></p>
+          <p class="rcv-sub" id="rcvSub">우리 아기의 첫 서프라이즈를 함께 열어 주세요.</p>
+
+          <div class="stage">
+            <!-- 🎈 풍선 터뜨리기 -->
+            <div class="stg" id="stgBalloon" hidden>
+              <button type="button" class="balloon" id="balloonBtn" aria-label="풍선 터뜨리기">
+                <span class="bl-body"><i class="bl-shine"></i></span>
+                <span class="bl-knot"></span>
+                <span class="bl-string"></span>
+                <span class="bl-ring"></span>
+              </button>
+              <div class="bl-meta">
+                <div class="bl-count"><span id="blNum" aria-live="polite">3</span></div>
+                <div class="pips" id="blPips" aria-hidden="true"><i></i><i></i><i></i></div>
+              </div>
+              <p class="stg-hint">풍선을 <b>3번</b> 톡톡 터뜨려 보세요!</p>
+            </div>
+
+            <!-- 🪙 손가락 스크래치 -->
+            <div class="stg" id="stgScratch" hidden>
+              <div class="scratch-wrap" id="scratchWrap">
+                <div class="scratch-under" id="scratchUnder" aria-hidden="true"></div>
+                <canvas id="scratchCanvas" aria-label="은박 스크래치 카드"></canvas>
+              </div>
+              <button type="button" class="btn ghost" id="scratchSkip">✨ 그냥 바로 공개하기</button>
+              <p class="stg-hint">문질러서 <b>45% 이상</b> 긁으면 자동으로 짠! 하고 공개돼요.</p>
+            </div>
+
+            <!-- 🎁 선물상자 열기 -->
+            <div class="stg" id="stgGift" hidden>
+              <button type="button" class="gift" id="giftBtn" aria-label="선물상자 열기">
+                <span class="gf-glow"></span>
+                <span class="gf-box"><i class="gf-rv"></i></span>
+                <span class="gf-lid"><i class="gf-lid-r"></i><span class="gf-bow"><i></i></span></span>
+                <span class="gf-spark s1" aria-hidden="true">✦</span>
+                <span class="gf-spark s2" aria-hidden="true">✦</span>
+                <span class="gf-spark s3" aria-hidden="true">✧</span>
+              </button>
+              <p class="stg-hint">선물상자를 톡 눌러 <b>열어 보세요!</b></p>
+            </div>
+          </div>
+        </div>
+
+        <div id="rcvReveal" class="reveal" hidden aria-live="polite"></div>
+      </section>
+
+      <!-- ===== 안내 · 활용 팁 · FAQ (정적 콘텐츠 · 만들기 모드 전용) ===== -->
+      <section class="gz maker-only" aria-labelledby="gz-title">
+        <span class="gz-kicker">GUIDE &middot; 젠더리빌 사용 안내</span>
+        <h2 id="gz-title">모바일 젠더리빌 링크 만들기 — 이렇게 활용해요</h2>
+        <p><b>모바일 젠더리빌 링크 만들기</b>는 아기 태명과 성별, 공개 연출을 고른 뒤 링크 하나만 지인에게 보내면 되는 무료 도구예요. 받는 사람은 링크를 열고 <b>풍선 터뜨리기</b>, <b>손가락 스크래치</b>, <b>선물상자 열기</b> 세 가지 연출 중 하나를 직접 실행해야 성별을 확인할 수 있어요.</p>
+        <p>입력한 태명·성별·한마디·출산 예정일·보내는 사람 이름은 전부 링크 주소의 <b>#r=</b> 뒤에 담겨요. 서버에 저장하지 않기 때문에 회원가입도, 앱 설치도 필요 없고, 받는 사람의 브라우저 안에서만 초대장이 만들어져요. 그래서 링크를 잃어버리면 다시 찾을 수 없으니, 만든 직후 꼭 복사해서 카카오톡·문자로 보내 두세요.</p>
+        <h3>공개 연출 3가지</h3>
+        <ul>
+          <li><b>🎈 풍선 터뜨리기</b> — 중립 골드빛 풍선을 3번 톡톡 누르면 풍선이 팡! 하고 터지며 꽃가루와 함께 성별이 공개돼요. 가장 기본이고 누구나 쉽게 따라 할 수 있어요.</li>
+          <li><b>🪙 손가락 스크래치</b> — 은박 스크래치 카드를 마우스나 손가락으로 긁는 만큼 성별이 드러나요. 45% 이상 긁으면 자동으로 전체 공개되고, 긁기 귀찮으면 '그냥 바로 공개하기' 버튼도 있어요.</li>
+          <li><b>🎁 선물상자 열기</b> — 리본이 달린 선물상자를 톡 누르면 뚜껑이 튕겨 나가며 팡! 하고 열려요. 조부모님이나 친척에게 보내기 좋아요.</li>
+        </ul>
+        <h3>스포일러 없는 초대장</h3>
+        <ul>
+          <li>받는 사람이 링크를 처음 열면 페이지 어디에도 핑크·블루 편향 없이 크림·라벤더 중립 파스텔 초대장만 보여요. 성별은 연출을 직접 실행한 순간에만 나타나요.</li>
+          <li>상단 제목은 <b>‘튼튼이가 누구일까요?’</b>처럼 태명으로만 만들어지고, 보내는 사람 이름은 <b>From.</b> 표시로 붙어요.</li>
+          <li>쌍둥이는 <b>쌍둥이 공주님 💗💗</b>, <b>쌍둥이 왕자님 💙💙</b>, <b>남매 쌍둥이 💗💙</b> 세 가지 카드 중에서 고를 수 있어요.</li>
+          <li>축하 한마디와 출산 예정일을 넣으면 공개 화면에 예쁜 문장과 <b>🍼 출산 예정일</b> 배지로 함께 보여요.</li>
+        </ul>
+        <h3>이용 팁</h3>
+        <ul>
+          <li>만든 링크는 <b>‘공유 링크 복사’</b> 버튼으로 복사해 카카오톡·문자에 붙여넣으면 돼요. <b>‘초대 멘트 복사’</b> 버튼을 누르면 태명과 연출에 맞춘 카톡·문자용 인사말까지 함께 복사돼요.</li>
+          <li>보내기 전에 <b>‘미리보기’</b>로 받는 사람 화면을 그대로 확인해 볼 수 있어요.</li>
+          <li>링크 주소는 입력한 내용이 그대로 들어가서 조금 길어요. 태명과 한마디를 짧게 쓰면 링크가 더 짧아져요.</li>
+          <li>링크를 받은 사람은 ‘나도 젠더리빌 만들기’ 버튼으로 자기 아기 초대장을 바로 만들 수 있어요.</li>
+        </ul>
+        <h3>자주 묻는 질문 (FAQ)</h3>
+        <dl class="gz-faq">
+          <dt>받는 사람에게 성별이 미리 보이나요?</dt>
+          <dd>아니요. 링크를 열면 크림·라벤더빛 중립 초대장만 보이고, 풍선을 터뜨리거나 은박을 긁거나 선물상자를 열어야 성별이 공개돼요.</dd>
+          <dt>쌍둥이도 만들 수 있나요?</dt>
+          <dd>네. 쌍둥이 공주님(💗💗), 쌍둥이 왕자님(💙💙), 남매 쌍둥이(💗💙) 세 가지를 지원해요.</dd>
+          <dt>앱을 설치해야 하나요?</dt>
+          <dd>아니요. 카카오톡·문자로 받은 링크를 휴대폰이나 PC 브라우저에서 열면 바로 동작해요.</dd>
+          <dt>링크 주소가 너무 길어요.</dt>
+          <dd>태명·한마디·예정일 같은 내용이 주소 안에 그대로 담기기 때문이에요. 짧게 입력하면 링크도 짧아지고, 카카오톡에서 길게 눌러 복사해 보내면 그대로 열려요.</dd>
+          <dt>입력한 정보가 저장되거나 전송되나요?</dt>
+          <dd>아니요. 입력한 내용은 링크 주소에만 담기고 서버로 보내지 않아요. 링크를 아는 사람이면 누구나 열어 볼 수 있으니, 공개하고 싶은 분에게만 보내 주세요.</dd>
+          <dt>링크가 만료되거나 삭제되나요?</dt>
+          <dd>서버에 저장하지 않기 때문에 만료는 없어요. 다만 링크를 잃어버리면 복구할 수 없으니 꼭 저장해 두세요.</dd>
+        </dl>
+        <div class="gz-links">
+          <a href="saju-baby-gender.html">🔮 사주 아기 성별 예측 해보기 <span>아들일까 딸일까</span></a>
+          <a href="saju-pregnancy.html">🧸 사주 임신운 &amp; 아기천사 <span>임신운 보기</span></a>
+          <a href="index.html">✦ 전체 테스트 목록 <span>목록 가기</span></a>
+        </div>
+        <p class="gz-note">이 도구는 재미와 축하를 위한 콘텐츠이며, 링크에 담긴 내용은 브라우저 안에서만 처리됩니다.</p>
+      </section>
+
+      <p class="foot maker-only">
+        <b>코지 테스트 랩</b> &middot; 모바일 젠더리빌 링크 만들기 &middot; 입력한 내용은 서버에 저장되지 않아요<br>
+        <a href="index.html">전체 테스트</a> &middot; <a href="about.html">사이트 소개</a> &middot; <a href="privacy.html">개인정보처리방침</a> &middot; <a href="guides/index.html">가이드</a> &middot; <a href="terms.html">이용약관</a>
+      </p>
+
+      <p class="rcv-foot recv-only"><b>코지 테스트 랩</b> &middot; 모바일 젠더리빌 &middot; <a href="about.html">소개</a> &middot; <a href="privacy.html">개인정보처리방침</a></p>
+
+    </div>
+  </div>
+</div>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <p>이 페이지는 자바스크립트가 켜져 있어야 동작합니다. 브라우저 설정에서 자바스크립트를 허용해 주세요.</p>
+</noscript>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var MAKER_TITLE = document.title;
+
+  /* =========================================================
+     데이터 정의
+     ========================================================= */
+  var GENDERS = {
+    girl: { key: "girl", emoji: "💗",   title: "공주님이에요!",      eng: "It's a Girl!",       tone: "girl" },
+    boy:  { key: "boy",  emoji: "💙",   title: "왕자님이에요!",      eng: "It's a Boy!",        tone: "boy"  },
+    gg:   { key: "gg",   emoji: "💗💗", title: "쌍둥이 공주님이에요!", eng: "It's Twin Girls!",  tone: "girl" },
+    bb:   { key: "bb",   emoji: "💙💙", title: "쌍둥이 왕자님이에요!", eng: "It's Twin Boys!",   tone: "boy"  },
+    gb:   { key: "gb",   emoji: "💗💙", title: "공주님 & 왕자님이에요!", eng: "It's a Girl & a Boy!", tone: "mix" }
+  };
+  var STYLES = {
+    balloon: { verb: "링크를 열고 풍선을 톡톡 터뜨려 확인해 주세요! 👀" },
+    scratch: { verb: "링크를 열고 은박을 손가락으로 긁어 확인해 주세요! 👀" },
+    gift:    { verb: "링크를 열고 선물상자를 열어 확인해 주세요! 👀" }
+  };
+
+  var state = {
+    payload: null,       // 수신 모드에서 표시 중인 초대장 데이터
+    preview: false,      // 만들기 화면에서 연 미리보기인지
+    revealed: false,     // 성별 공개 완료 여부
+    taps: 0,             // 풍선 탭 횟수
+    scratchDone: false,
+    scratchPct: 0,
+    makerScroll: 0,
+    lastPayload: null,   // 만들기에서 마지막으로 만든 payload
+    lastUrl: ""
+  };
+
+  /* =========================================================
+     유틸
+     ========================================================= */
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $("toast");
+    el.textContent = msg;
+    el.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("on"); }, 2200);
+  }
+
+  function copyText(text, okMsg) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.left = "0";
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      toast(ok ? okMsg : "복사가 안 됐어요. 길게 눌러 직접 복사해 주세요.");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function makeEl(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  /* 받침에 따라 조사 선택: withParticle("튼튼이","이","가") → "튼튼이" + "가" */
+  function withParticle(word, withB, noB) {
+    var s = String(word || "").trim();
+    if (!s) return "";
+    var c = s.charCodeAt(s.length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return s + noB;
+    return s + (((c - 0xAC00) % 28) ? withB : noB);
+  }
+
+  /* ---------- 한글 100% 안전 base64 (UTF-8) ---------- */
+  function encodePayload(obj) {
+    var json = JSON.stringify(obj);
+    var bytes = new TextEncoder().encode(json);
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function decodePayload(b64) {
+    var s = String(b64).replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return JSON.parse(new TextDecoder("utf-8").decode(bytes));
+  }
+
+  function normStr(v, max) {
+    var s = String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f]/g, " ").trim();
+    return Array.from(s).slice(0, max).join("");
+  }
+  function normalizePayload(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    var g = String(raw.g || "");
+    if (!GENDERS[g]) return null;
+    var s = STYLES[raw.s] ? raw.s : "balloon";
+    return {
+      v: 1, g: g, s: s,
+      n: normStr(raw.n, 12),
+      m: normStr(raw.m, 60),
+      d: normStr(raw.d, 24),
+      f: normStr(raw.f, 16)
+    };
+  }
+  function parseHash() {
+    var h = location.hash || "";
+    if (h.indexOf("#r=") !== 0) return { payload: null, broken: false };
+    var raw = h.slice(3);
+    if (!raw) return { payload: null, broken: true };
+    try {
+      var dec = decodeURIComponent(raw);
+      var p = normalizePayload(decodePayload(dec));
+      if (p) return { payload: p, broken: false };
+    } catch (e) {}
+    return { payload: null, broken: true };
+  }
+
+  /* =========================================================
+     꽃가루(컨페티) 캔버스
+     ========================================================= */
+  var fx = $("fx"), fxCtx = fx.getContext("2d");
+  var fxParts = [], fxRaf = 0, fxLastT = 0, fxW = 0, fxH = 0, fxDpr = 1;
+  var FX_COLORS = {
+    girl: ["#FF6FA5", "#FF9EC4", "#FFC7DE", "#FFD98F", "#FFFFFF", "#C7B6FF", "#FF88B8"],
+    boy:  ["#4F8DFF", "#7FB2FF", "#A9CCFF", "#FFD98A", "#FFFFFF", "#8FA7FF", "#5FD0FF"],
+    mix:  ["#FF6FA5", "#FF9EC4", "#4F8DFF", "#7FB2FF", "#FFFFFF", "#FFD98A", "#C7B6FF"]
+  };
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  function fxSetup() {
+    fxDpr = Math.min(window.devicePixelRatio || 1, 2);
+    fxW = window.innerWidth; fxH = window.innerHeight;
+    fx.width = Math.max(1, Math.round(fxW * fxDpr));
+    fx.height = Math.max(1, Math.round(fxH * fxDpr));
+    fxCtx.setTransform(fxDpr, 0, 0, fxDpr, 0, 0);
+  }
+  function stopFx() {
+    if (fxRaf) cancelAnimationFrame(fxRaf);
+    fxRaf = 0; fxParts = [];
+    if (fxW && fxH) fxCtx.clearRect(0, 0, fxW, fxH);
+    fx.style.display = "none";
+  }
+  function makePart(x, y, vx, vy, palette) {
+    var shapes = ["rect", "rect", "circle", "ribbon"];
+    return {
+      x: x, y: y, vx: vx, vy: vy,
+      w: rand(5, 10), h: rand(7, 14),
+      rot: rand(0, Math.PI * 2), vr: rand(-7, 7),
+      shape: shapes[Math.floor(Math.random() * shapes.length)],
+      color: palette[Math.floor(Math.random() * palette.length)],
+      life: rand(1.9, 3.1), age: 0,
+      sway: rand(0.6, 1.8), phase: rand(0, 6.28), flip: rand(0.5, 1.6)
+    };
+  }
+  function burst(key) {
+    var g = GENDERS[key] || GENDERS.girl;
+    var palette = FX_COLORS[g.tone] || FX_COLORS.mix;
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    fxSetup();
+    fx.style.display = "block";
+    var count = reduced ? 28 : 150;
+    function cannon(x, y, angle, spread, n, spMin, spMax) {
+      for (var i = 0; i < n; i++) {
+        var a = angle + rand(-spread, spread), sp = rand(spMin, spMax);
+        fxParts.push(makePart(x, y, Math.cos(a) * sp, Math.sin(a) * sp, palette));
+      }
+    }
+    cannon(fxW * 0.06, fxH * 0.92, -Math.PI * 0.36, 0.30, Math.round(count * 0.36), 520, 1080);
+    cannon(fxW * 0.94, fxH * 0.92, -Math.PI * 0.64, 0.30, Math.round(count * 0.36), 520, 1080);
+    cannon(fxW * 0.50, fxH * 0.30, -Math.PI / 2, 1.05, Math.round(count * 0.28), 180, 560);
+    if (!fxRaf) {
+      fxLastT = performance.now();
+      fxRaf = requestAnimationFrame(fxTick);
+    }
+  }
+  function fxTick(now) {
+    fxRaf = 0;
+    var dt = (now - fxLastT) / 1000; fxLastT = now;
+    if (!(dt > 0)) dt = 0.016;
+    if (dt > 0.034) dt = 0.034;
+    fxCtx.clearRect(0, 0, fxW, fxH);
+    var alive = 0;
+    for (var i = 0; i < fxParts.length; i++) {
+      var p = fxParts[i];
+      p.age += dt;
+      if (p.age >= p.life) continue;
+      p.vy += 980 * dt;
+      p.vx *= (1 - 0.55 * dt);
+      p.vy *= (1 - 0.18 * dt);
+      p.x += (p.vx + Math.sin(p.age * p.sway * 4 + p.phase) * 42) * dt;
+      p.y += p.vy * dt;
+      p.rot += p.vr * dt;
+      if (p.y > fxH + 30 || p.x < -40 || p.x > fxW + 40) continue;
+      alive++;
+      var alpha = p.age > p.life - 0.45 ? Math.max(0, (p.life - p.age) / 0.45) : 1;
+      fxCtx.save();
+      fxCtx.globalAlpha = alpha;
+      fxCtx.translate(p.x, p.y);
+      fxCtx.rotate(p.rot);
+      fxCtx.fillStyle = p.color;
+      if (p.shape === "circle") {
+        fxCtx.beginPath();
+        fxCtx.arc(0, 0, p.w * 0.42, 0, 6.283);
+        fxCtx.fill();
+      } else if (p.shape === "ribbon") {
+        var fl = Math.max(0.25, Math.abs(Math.cos(p.age * 9 * p.flip)));
+        fxCtx.fillRect(-p.w * 0.7, -p.h * 0.35, p.w * 1.4, p.h * 0.7 * fl);
+      } else {
+        var sq = Math.cos(p.age * 7 * p.flip);
+        fxCtx.fillRect(-p.w * sq, -p.h / 2, p.w * 2 * Math.abs(sq) + 0.5, p.h);
+      }
+      fxCtx.restore();
+    }
+    if (alive > 0) {
+      fxParts = fxParts.filter(function (p) {
+        return p.age < p.life && p.y <= fxH + 30 && p.x > -40 && p.x < fxW + 40;
+      });
+      fxRaf = requestAnimationFrame(fxTick);
+    } else {
+      fxParts = [];
+      fxCtx.clearRect(0, 0, fxW, fxH);
+      fx.style.display = "none";
+    }
+  }
+
+  /* =========================================================
+     만들기 모드
+     ========================================================= */
+  var pick = { g: null, s: "balloon" };
+  var gBtns = [].slice.call(document.querySelectorAll(".gcard"));
+  var sBtns = [].slice.call(document.querySelectorAll(".scard"));
+
+  function setGender(g) {
+    pick.g = g;
+    gBtns.forEach(function (b) {
+      var on = b.getAttribute("data-g") === g;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-checked", on ? "true" : "false");
+    });
+    $("genderField").classList.remove("shake");
+    markStale();
+  }
+  function setStyle(s) {
+    pick.s = s;
+    sBtns.forEach(function (b) {
+      var on = b.getAttribute("data-s") === s;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-checked", on ? "true" : "false");
+    });
+    markStale();
+  }
+  function markStale() {
+    if (!$("result").hidden) $("staleNote").hidden = false;
+  }
+
+  gBtns.forEach(function (b) {
+    b.addEventListener("click", function () { setGender(b.getAttribute("data-g")); });
+  });
+  sBtns.forEach(function (b) {
+    b.addEventListener("click", function () { setStyle(b.getAttribute("data-s")); });
+  });
+
+  [].slice.call(document.querySelectorAll(".chip")).forEach(function (c) {
+    c.addEventListener("click", function () {
+      $("inName").value = c.getAttribute("data-name");
+      markStale();
+      $("inName").focus();
+    });
+  });
+
+  ["inName", "inMsg", "inDue", "inFrom"].forEach(function (id) {
+    $(id).addEventListener("input", markStale);
+  });
+
+  function linkBase() {
+    /* http(s)에서는 origin+pathname, file:// 로컬 테스트에서도 그대로 동작하도록 href 기준 */
+    return location.href.split("#")[0];
+  }
+
+  function buildInvite(p, url) {
+    var name = (p.n || "아기");
+    var lines = [];
+    lines.push("💌 깜짝 젠더리빌이 도착했어요!");
+    lines.push("");
+    lines.push((p.f ? p.f + "님이 보낸 " : "") + name + "의 젠더리빌 초대장 ✨");
+    lines.push(STYLES[p.s] ? STYLES[p.s].verb : STYLES.balloon.verb);
+    lines.push("");
+    lines.push(url);
+    return lines.join("\n");
+  }
+
+  function makeLink() {
+    if (!pick.g) {
+      var fg = $("genderField");
+      fg.classList.remove("shake"); void fg.offsetWidth; fg.classList.add("shake");
+      toast("공주님·왕자님 중 하나를 먼저 골라 주세요!");
+      fg.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    var payload = {
+      v: 1,
+      n: normStr($("inName").value, 12),
+      g: pick.g,
+      s: pick.s,
+      m: normStr($("inMsg").value, 60),
+      d: normStr($("inDue").value, 24),
+      f: normStr($("inFrom").value, 16)
+    };
+    var enc = encodePayload(payload);
+    var url = linkBase() + "#r=" + encodeURIComponent(enc);
+    state.lastPayload = payload;
+    state.lastUrl = url;
+    $("linkOut").textContent = url;
+    $("linkMeta").textContent = "링크 길이 " + url.length + "자 · 서버 저장 없이 주소 안에 담겼어요";
+    $("staleNote").hidden = true;
+    $("result").hidden = false;
+    toast("젠더리빌 링크를 만들었어요! 🎉");
+    setTimeout(function () {
+      $("result").scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 60);
+  }
+
+  $("makerForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    makeLink();
+  });
+  $("makeBtn").addEventListener("click", function (e) {
+    /* 폼 submit이 처리하지만, 혹시 버튼 기본 동작이 막힌 환경을 위해 직접 연결 */
+    if (e.defaultPrevented) return;
+  });
+
+  $("copyLink").addEventListener("click", function () {
+    if (!state.lastUrl) return;
+    copyText(state.lastUrl, "공유 링크를 복사했어요!");
+  });
+  $("copyMsg").addEventListener("click", function () {
+    if (!state.lastUrl || !state.lastPayload) return;
+    copyText(buildInvite(state.lastPayload, state.lastUrl), "카톡·문자용 초대 멘트를 복사했어요!");
+  });
+  $("previewBtn").addEventListener("click", function () {
+    if (!state.lastPayload) return;
+    state.makerScroll = window.scrollY;
+    renderReceiver(state.lastPayload, true);
+  });
+  $("exitPreview").addEventListener("click", exitPreview);
+
+  /* =========================================================
+     수신(공개) 모드
+     ========================================================= */
+  function initBalloon() {
+    var btn = $("balloonBtn");
+    btn.classList.remove("tap", "pop");
+    btn.disabled = false;
+    $("blNum").textContent = "3";
+    $("blNum").classList.remove("pop");
+    var pips = $("blPips").children;
+    for (var i = 0; i < pips.length; i++) pips[i].classList.remove("on");
+  }
+  function initGift() {
+    var btn = $("giftBtn");
+    btn.classList.remove("open", "tap");
+    btn.disabled = false;
+  }
+
+  $("balloonBtn").addEventListener("click", function () {
+    if (!state.payload || state.payload.s !== "balloon" || state.revealed) return;
+    if (state.taps >= 3) return;
+    var btn = this;
+    state.taps++;
+    var remain = 3 - state.taps;
+    var pips = $("blPips").children;
+    for (var i = 0; i < pips.length; i++) pips[i].classList.toggle("on", i < state.taps);
+    btn.classList.remove("tap", "pop");
+    void btn.offsetWidth;
+    if (remain > 0) {
+      btn.classList.add("tap");
+      $("blNum").textContent = String(remain);
+    } else {
+      $("blNum").textContent = "팡!";
+      $("blNum").classList.add("pop");
+      btn.classList.add("pop");
+      btn.disabled = true;
+      setTimeout(function () { doReveal(); }, 300);
+    }
+  });
+
+  $("giftBtn").addEventListener("click", function () {
+    if (!state.payload || state.payload.s !== "gift" || state.revealed) return;
+    var btn = this;
+    if (btn.classList.contains("open")) return;
+    btn.classList.add("open");
+    btn.disabled = true;
+    setTimeout(function () { doReveal(); }, 320);
+  });
+
+  /* ---------- 스크래치 카드 ---------- */
+  var scCanvas = $("scratchCanvas");
+  var scCtx = null, scDpr = 1, scW = 0, scH = 0;
+  var scDown = false, scLast = null, scLastCheck = 0;
+
+  function roundRect(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+
+  function drawFoil(w, h) {
+    var c = scCtx;
+    c.globalCompositeOperation = "source-over";
+    c.clearRect(0, 0, w, h);
+    var g = c.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, "#F8F5EC");
+    g.addColorStop(0.28, "#ECE7F6");
+    g.addColorStop(0.5, "#FBF4E2");
+    g.addColorStop(0.74, "#E7E3F4");
+    g.addColorStop(1, "#F5EFE0");
+    c.fillStyle = g;
+    c.fillRect(0, 0, w, h);
+    /* 은박 대각선 광택 */
+    c.save();
+    c.globalAlpha = 0.55;
+    for (var i = -h; i < w + h; i += 26) {
+      c.fillStyle = (Math.floor(i / 26) % 2) ? "rgba(255,255,255,.38)" : "rgba(185,175,220,.13)";
+      c.beginPath();
+      c.moveTo(i, 0); c.lineTo(i + 13, 0); c.lineTo(i + 13 - h, h); c.lineTo(i - h, h);
+      c.closePath(); c.fill();
+    }
+    c.restore();
+    /* 도트 패턴 */
+    c.fillStyle = "rgba(190,175,120,.34)";
+    for (var y = 12; y < h; y += 18) {
+      for (var x = 12; x < w; x += 18) {
+        c.beginPath(); c.arc(x, y, 1.1, 0, 6.283); c.fill();
+      }
+    }
+    /* 점선 테두리 */
+    c.strokeStyle = "rgba(200,170,100,.55)";
+    c.lineWidth = 3;
+    c.setLineDash([7, 6]);
+    roundRect(c, 9, 9, w - 18, h - 18, 18);
+    c.stroke();
+    c.setLineDash([]);
+    /* 안내 문구 */
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.font = '40px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    c.fillText("🪙", w / 2, h * 0.33);
+    c.fillStyle = "#5E5679";
+    c.font = '700 18px Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+    c.fillText("손가락으로 은박을 긁어 보세요", w / 2, h * 0.50);
+    c.fillStyle = "#8B84A3";
+    c.font = '500 12.5px Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+    c.fillText("45% 이상 긁으면 자동으로 공개돼요!", w / 2, h * 0.585);
+    c.fillStyle = "#A79B6A";
+    c.font = "14px sans-serif";
+    c.fillText("↓   ↓   ↓", w / 2, h * 0.67);
+  }
+
+  function setupScratchCanvas() {
+    var wrap = $("scratchWrap");
+    var w = wrap.clientWidth, h = wrap.clientHeight;
+    if (!w || !h) { requestAnimationFrame(setupScratchCanvas); return; }
+    scDpr = Math.min(window.devicePixelRatio || 1, 2);
+    scW = w; scH = h;
+    scCanvas.width = Math.round(w * scDpr);
+    scCanvas.height = Math.round(h * scDpr);
+    scCtx = scCanvas.getContext("2d");
+    scCtx.setTransform(scDpr, 0, 0, scDpr, 0, 0);
+    drawFoil(w, h);
+    scDown = false; scLast = null;
+    state.scratchDone = false; state.scratchPct = 0;
+    $("scratchSkip").disabled = false;
+    scCanvas.classList.remove("fade");
+  }
+
+  function initScratch() {
+    var under = $("scratchUnder");
+    var g = GENDERS[state.payload.g];
+    under.className = "scratch-under tone-" + g.tone;
+    under.setAttribute("aria-hidden", "true");
+    under.innerHTML = "";
+    under.appendChild(makeEl("div", "su-emoji", g.emoji));
+    under.appendChild(makeEl("div", "su-title", g.title));
+    under.appendChild(makeEl("div", "su-eng", g.eng));
+    under.appendChild(makeEl("div", "su-name", state.payload.n || "아기"));
+    state.scratchDone = false; state.scratchPct = 0;
+    scCtx = null;
+    $("scratchSkip").disabled = false;
+    scCanvas.classList.remove("fade");
+    requestAnimationFrame(function () { requestAnimationFrame(setupScratchCanvas); });
+  }
+
+  function scratchActive() {
+    return !!(state.payload && state.payload.s === "scratch" && !state.revealed && !state.scratchDone && scCtx);
+  }
+  function scratchDot(x, y) {
+    if (!scCtx) return;
+    scCtx.globalCompositeOperation = "destination-out";
+    scCtx.beginPath();
+    scCtx.arc(x, y, 20, 0, 6.283);
+    scCtx.fill();
+  }
+  function scratchLine(x0, y0, x1, y1) {
+    if (!scCtx) return;
+    scCtx.globalCompositeOperation = "destination-out";
+    scCtx.lineWidth = 40; scCtx.lineCap = "round"; scCtx.lineJoin = "round";
+    scCtx.beginPath();
+    scCtx.moveTo(x0, y0); scCtx.lineTo(x1, y1);
+    scCtx.stroke();
+  }
+  function strokeStart(x, y) {
+    scDown = true; scLast = { x: x, y: y };
+    scratchDot(x, y);
+    checkScratchThrottled();
+  }
+  function strokeMove(x, y) {
+    if (!scDown) return;
+    var l = scLast || { x: x, y: y };
+    scratchLine(l.x, l.y, x, y);
+    scLast = { x: x, y: y };
+    checkScratchThrottled();
+  }
+  function strokeEnd() {
+    if (!scDown) return;
+    scDown = false; scLast = null;
+    if (scratchActive()) checkScratch();
+  }
+  function checkScratchThrottled() {
+    var now = Date.now();
+    if (now - scLastCheck > 140) checkScratch();
+  }
+  function checkScratch() {
+    if (!scratchActive()) return;
+    scLastCheck = Date.now();
+    var w = scCanvas.width, h = scCanvas.height;
+    var data;
+    try { data = scCtx.getImageData(0, 0, w, h).data; } catch (e) { return; }
+    var total = 0, clear = 0;
+    var step = Math.max(6, Math.round(14 * scDpr));
+    for (var y = 0; y < h; y += step) {
+      for (var x = 0; x < w; x += step) {
+        total++;
+        if (data[(y * w + x) * 4 + 3] < 60) clear++;
+      }
+    }
+    state.scratchPct = total ? clear / total : 0;
+    if (state.scratchPct >= 0.45) finishScratch();
+  }
+  function finishScratch() {
+    if (state.scratchDone || state.revealed) return;
+    state.scratchDone = true;
+    scDown = false; scLast = null;
+    scCanvas.classList.add("fade");
+    $("scratchSkip").disabled = true;
+    setTimeout(function () { doReveal(); }, 260);
+  }
+  $("scratchSkip").addEventListener("click", finishScratch);
+
+  (function bindScratch() {
+    function pos(e) {
+      var r = scCanvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+    if (window.PointerEvent) {
+      scCanvas.addEventListener("pointerdown", function (e) {
+        if (!scratchActive()) return;
+        e.preventDefault();
+        try { scCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+        var p = pos(e);
+        strokeStart(p.x, p.y);
+      });
+      scCanvas.addEventListener("pointermove", function (e) {
+        if (!scDown || !scratchActive()) return;
+        e.preventDefault();
+        var p = pos(e);
+        strokeMove(p.x, p.y);
+      });
+      scCanvas.addEventListener("pointerup", function () { strokeEnd(); });
+      scCanvas.addEventListener("pointercancel", function () { strokeEnd(); });
+    } else {
+      scCanvas.addEventListener("touchstart", function (e) {
+        if (!scratchActive()) return;
+        e.preventDefault();
+        var t = e.changedTouches[0], r = scCanvas.getBoundingClientRect();
+        strokeStart(t.clientX - r.left, t.clientY - r.top);
+      }, { passive: false });
+      scCanvas.addEventListener("touchmove", function (e) {
+        if (!scratchActive()) return;
+        e.preventDefault();
+        var t = e.changedTouches[0], r = scCanvas.getBoundingClientRect();
+        strokeMove(t.clientX - r.left, t.clientY - r.top);
+      }, { passive: false });
+      scCanvas.addEventListener("touchend", function () { strokeEnd(); });
+      scCanvas.addEventListener("touchcancel", function () { strokeEnd(); });
+      scCanvas.addEventListener("mousedown", function (e) {
+        if (!scratchActive()) return;
+        e.preventDefault();
+        var r = scCanvas.getBoundingClientRect();
+        strokeStart(e.clientX - r.left, e.clientY - r.top);
+      });
+      scCanvas.addEventListener("mousemove", function (e) {
+        if (!scDown || !scratchActive()) return;
+        var r = scCanvas.getBoundingClientRect();
+        strokeMove(e.clientX - r.left, e.clientY - r.top);
+      });
+      window.addEventListener("mouseup", function () { strokeEnd(); });
+    }
+  })();
+
+  /* ---------- 수신 화면 렌더 ---------- */
+  function renderReceiver(payload, preview) {
+    var p = normalizePayload(payload);
+    if (!p) return;
+    state.payload = p;
+    state.preview = !!preview;
+    state.revealed = false;
+    state.taps = 0;
+    state.scratchDone = false;
+    state.scratchPct = 0;
+
+    stopFx();
+    document.documentElement.classList.add("is-recv");
+    document.body.classList.toggle("is-preview", state.preview);
+    document.body.classList.remove("rv-on");
+    document.body.removeAttribute("data-rv");
+
+    var box = $("rcvReveal");
+    box.hidden = true;
+    box.innerHTML = "";
+    $("rcvLocked").hidden = false;
+    $("exitPreview").hidden = !state.preview;
+
+    var name = p.n || "아기";
+    $("rcvTitle").textContent = withParticle(name, "이", "가") + " 누구일까요?";
+    var fromEl = $("rcvFrom");
+    if (p.f) { fromEl.textContent = "From. " + p.f; fromEl.hidden = false; }
+    else { fromEl.hidden = true; fromEl.textContent = ""; }
+    $("rcvSub").textContent = "우리 아기의 첫 서프라이즈를 함께 열어 주세요.";
+    document.title = name + "의 젠더리빌 💌";
+
+    $("stgBalloon").hidden = p.s !== "balloon";
+    $("stgScratch").hidden = p.s !== "scratch";
+    $("stgGift").hidden = p.s !== "gift";
+
+    if (p.s === "balloon") initBalloon();
+    else if (p.s === "scratch") initScratch();
+    else initGift();
+
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- 공개! ---------- */
+  function doReveal() {
+    if (state.revealed || !state.payload) return;
+    var p = state.payload;
+    var g = GENDERS[p.g];
+    if (!g) return;
+    state.revealed = true;
+
+    document.body.setAttribute("data-rv", p.g);
+    document.body.classList.add("rv-on");
+
+    var box = $("rcvReveal");
+    box.innerHTML = "";
+    box.appendChild(makeEl("p", "rv-kicker", "TA-DA! · IT'S REVEALED"));
+    var em = makeEl("div", "rv-emoji", g.emoji);
+    em.setAttribute("aria-hidden", "true");
+    box.appendChild(em);
+    box.appendChild(makeEl("h2", "rv-title", g.title));
+    box.appendChild(makeEl("p", "rv-eng", g.eng));
+    box.appendChild(makeEl("div", "rv-name", p.n || "아기"));
+    if (p.m) box.appendChild(makeEl("blockquote", "rv-msg", "\u201C" + p.m + "\u201D"));
+    if (p.d) box.appendChild(makeEl("p", "rv-due", "🍼 출산 예정일 · " + p.d));
+    if (p.f) box.appendChild(makeEl("p", "rv-from", "From. " + p.f));
+
+    var acts = makeEl("div", "rv-actions");
+    var again = makeEl("button", "btn pri", "🎉 축하 꽃가루 한 번 더!");
+    again.type = "button";
+    again.id = "againConfetti";
+    again.addEventListener("click", function () { burst(p.g); });
+    acts.appendChild(again);
+
+    var own = makeEl("a", "btn grad", "💌 나도 젠더리빌 만들기 →");
+    own.href = "gender-reveal.html";
+    own.id = "makeOwn";
+    own.addEventListener("click", function (e) {
+      if (state.preview) { e.preventDefault(); exitPreview(); }
+    });
+    acts.appendChild(own);
+
+    var saju = makeEl("a", "btn ghost", "🔮 사주 아기 성별 예측 해보기 →");
+    saju.href = "saju-baby-gender.html";
+    saju.id = "goSajuGender";
+    acts.appendChild(saju);
+    box.appendChild(acts);
+
+    var mini = makeEl("p", "rv-mini");
+    var a2 = makeEl("a", "", "🧸 임신운 · 아기천사 사주 보기 →");
+    a2.href = "saju-pregnancy.html";
+    mini.appendChild(a2);
+    box.appendChild(mini);
+
+    $("rcvLocked").hidden = true;
+    box.hidden = false;
+    window.scrollTo(0, 0);
+    document.title = (p.n || "아기") + " · " + g.title + " 💌";
+    burst(p.g);
+  }
+
+  function showMaker() {
+    document.documentElement.classList.remove("is-recv");
+    document.body.classList.remove("rv-on", "is-preview");
+    document.body.removeAttribute("data-rv");
+    state.preview = false;
+    state.revealed = false;
+    state.payload = null;
+    state.taps = 0;
+    state.scratchDone = false;
+    stopFx();
+    $("rcvReveal").hidden = true;
+    $("rcvReveal").innerHTML = "";
+    $("rcvLocked").hidden = false;
+    $("exitPreview").hidden = true;
+    document.title = MAKER_TITLE;
+  }
+
+  function exitPreview() {
+    showMaker();
+    window.scrollTo(0, state.makerScroll || 0);
+  }
+
+  /* ---------- 라우팅 ---------- */
+  function route(initial) {
+    var parsed = parseHash();
+    if (parsed.payload) {
+      renderReceiver(parsed.payload, false);
+      return;
+    }
+    if (parsed.broken) {
+      if (initial) {
+        showMaker();
+        toast("초대 링크가 손상되어 만들기 화면으로 열었어요.");
+        try { history.replaceState(null, "", location.href.split("#")[0]); } catch (e) { try { location.hash = ""; } catch (e2) {} }
+      }
+      return;
+    }
+    if (!state.preview) showMaker();
+  }
+
+  window.addEventListener("hashchange", function () { route(false); });
+  window.addEventListener("resize", function () {
+    clearTimeout(window.__grResizeT);
+    window.__grResizeT = setTimeout(function () {
+      if (fx.style.display !== "none") fxSetup();
+      if (document.documentElement.classList.contains("is-recv") && scratchActive()) {
+        setupScratchCanvas();
+      }
+    }, 200);
+  });
+
+  route(true);
+
+  /* QA · 디버그용 읽기 전용 훅 */
+  window.__gr = {
+    encodePayload: encodePayload,
+    decodePayload: decodePayload,
+    getState: function () {
+      return {
+        mode: document.documentElement.classList.contains("is-recv") ? "recv" : "maker",
+        preview: state.preview,
+        revealed: state.revealed,
+        taps: state.taps,
+        scratchPct: state.scratchPct,
+        fxCount: fxParts.length,
+        payload: state.payload,
+        url: state.lastUrl
+      };
+    },
+    fxCount: function () { return fxParts.length; }
+  };
+})();
+</script>
+</body>
+</html>

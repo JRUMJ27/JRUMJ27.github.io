@@ -459,6 +459,9 @@
     box-shadow:inset 0 1px 2px rgba(24,27,34,.04);
   }
   .saju-input:focus{outline:none; border-color:rgba(91,108,255,.72); box-shadow:0 0 0 3px rgba(91,108,255,.14);}
+  .saju-input::placeholder{color:#A3A9B8; font-weight:600; letter-spacing:.04em;}
+  .saju-live{margin:7px 2px 0; font-size:11.5px; font-weight:700; color:#4352C9; line-height:1.5;}
+  .saju-live::before{content:"✓ "; color:#4352C9;}
   .saju-go{margin-top:11px; font-size:14.5px; padding:14px 16px;}
   .saju-err{margin:8px 2px 0; font-size:11.5px; font-weight:700; color:#B03A63; line-height:1.5;}
   .saju-hint{margin:9px 2px 0; font-size:10.5px; color:var(--ink-3); line-height:1.6; text-align:center;}
@@ -598,12 +601,13 @@
         <div class="saju-panel" id="sajuPanel" hidden>
           <p class="saju-lead">양력 생년월일만 넣으면 <b>타고난 일간</b>과 <b>오늘의 일진(60갑자)</b>이 만나 오늘의 사주를 풀어 드려요.</p>
           <label class="saju-field" for="sajuBirth">
-            <span class="saju-fl">생년월일 · 양력</span>
-            <input class="saju-input" id="sajuBirth" type="date" min="1900-01-01" aria-describedby="sajuHint" autocomplete="bday">
+            <span class="saju-fl">생년월일 · 양력 (숫자 8자리)</span>
+            <input class="saju-input" id="sajuBirth" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="예: 19971022" autocomplete="bday" enterkeyhint="go" spellcheck="false" autocapitalize="off" autocorrect="off" aria-describedby="sajuHint sajuLive">
           </label>
+          <p class="saju-live" id="sajuLive" aria-live="polite" hidden></p>
           <button class="btn saju-go" id="sajuGo" type="button">오늘의 사주 보기</button>
           <p class="saju-err" id="sajuErr" role="alert" hidden></p>
-          <p class="saju-hint" id="sajuHint">생년월일은 이 기기에만 저장돼요. 다음에 다시 열면 저장된 생일로 오늘의 사주가 바로 열려요.</p>
+          <p class="saju-hint" id="sajuHint">숫자만 8자리(예: 19971022) 넣고 버튼을 누르면 열려요. 생년월일은 이 기기에만 저장돼요.</p>
         </div>
 
         <!-- ===== AD 1 ===== -->
@@ -1404,6 +1408,48 @@
     return { y: y, m: mo, d: d, ymd: str };
   }
 
+  /* =======================================================================
+     SAJU 생년월일 텍스트 입력 (숫자 키패드 · 오클릭 방지)
+     - 19971022 / 1997-10-22 / 1997.10.22 / 1997/10/22 → 모두 "19971022" 숫자로 읽는다
+     - 입력 중에는 절대 결과 화면으로 넘어가지 않고, 버튼·Enter 때만 검증·계산
+     ======================================================================= */
+  function normalizeBirth(str) {
+    var digits = String(str == null ? "" : str).replace(/\D/g, "");
+    var today = dayStart(new Date());
+    var thisYear = today.getFullYear();
+    if (!digits) return { ok: false, msg: "생년월일 8자리 숫자를 먼저 넣어 주세요. 예) 19971022" };
+    if (digits.length !== 8) return { ok: false, msg: "생년월일은 숫자 8자리로 넣어 주세요. 예) 19971022" };
+    var y = +digits.slice(0, 4), mo = +digits.slice(4, 6), d = +digits.slice(6, 8);
+    if (y < 1900) return { ok: false, msg: "1900년 이후 생년월일만 볼 수 있어요." };
+    if (y > thisYear) return { ok: false, msg: "아직 오지 않은 날짜예요. " + thisYear + "년 이하 생년월일을 넣어 주세요." };
+    if (mo < 1 || mo > 12) return { ok: false, msg: "달은 1~12월만 있어요. 생년월일을 다시 확인해 주세요." };
+    var dt = new Date(y, mo - 1, d);
+    if (d < 1 || dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) {
+      return { ok: false, msg: "달력에 없는 날짜예요. 생년월일을 다시 확인해 주세요." };
+    }
+    if (dt.getTime() > today.getTime()) return { ok: false, msg: "아직 오지 않은 날짜예요. 오늘 이전 생년월일을 넣어 주세요." };
+    return { ok: true, ymd: y + "-" + pad2(mo) + "-" + pad2(d), y: y, m: mo, d: d, dt: dt };
+  }
+
+  function birthDigitsFmt(digits) {
+    if (digits.length <= 4) return digits;
+    if (digits.length <= 6) return digits.slice(0, 4) + "." + digits.slice(4);
+    return digits.slice(0, 4) + "." + digits.slice(4, 6) + "." + digits.slice(6, 8);
+  }
+
+  /* 포맷된 문자열에서 k번째 숫자 바로 뒤의 커서 위치 */
+  function birthCaretFor(formatted, k) {
+    if (k <= 0) return 0;
+    var seen = 0;
+    for (var i = 0; i < formatted.length; i++) {
+      if (formatted.charAt(i) >= "0" && formatted.charAt(i) <= "9") {
+        seen++;
+        if (seen === k) return i + 1;
+      }
+    }
+    return formatted.length;
+  }
+
   function dayStemOf(b) { return iljinIndex(b.y, b.m, b.d) % 10; }
 
   /* 십신: 내 일간(dayStem)과 상대 천간(targetStem)의 오행 생극 관계 + 음양 */
@@ -1683,6 +1729,7 @@
     sajuBirth: document.getElementById("sajuBirth"),
     sajuGo: document.getElementById("sajuGo"),
     sajuErr: document.getElementById("sajuErr"),
+    sajuLive: document.getElementById("sajuLive"),
 
     resIco: document.getElementById("resIco"),
     resName: document.getElementById("resName"),
@@ -1758,10 +1805,12 @@
     el.signGrid.hidden = isSaju;
     el.sajuPanel.hidden = !isSaju;
     if (isSaju) {
-      el.sajuBirth.max = todayKey();
       var d = readStore();
-      if (d.type === "saju" && parseBirth(d.sign)) el.sajuBirth.value = d.sign;
+      var savedBirth = (d.type === "saju") ? parseBirth(d.sign) : null;
+      if (savedBirth) el.sajuBirth.value = savedBirth.y + "." + pad2(savedBirth.m) + "." + pad2(savedBirth.d);
+      birthDigitsPrev = el.sajuBirth.value.replace(/\D/g, "");
       el.sajuErr.hidden = true;
+      renderSajuPreview(birthDigitsPrev);
       el.pickHint.textContent = "생년월일을 넣으면 오늘 일진과 내 일간을 맞춰 오늘의 사주를 바로 열어 드려요.";
       return;
     }
@@ -1859,21 +1908,69 @@
     renderStart();
   });
 
+  function renderSajuPreview(digits) {
+    if (!el.sajuLive) return;
+    if (digits.length !== 8) { el.sajuLive.hidden = true; el.sajuLive.textContent = ""; return; }
+    var res = normalizeBirth(digits);
+    if (!res.ok) { el.sajuLive.hidden = true; el.sajuLive.textContent = ""; return; }
+    el.sajuLive.hidden = false;
+    el.sajuLive.textContent = res.y + "년 " + res.m + "월 " + res.d + "일 (" + WEEK_DAYS[res.dt.getDay()] + ")생으로 볼게요";
+  }
+
+  /* 입력 마스크: 숫자만 남겨 1997.10.22 모양으로. Backspace가 점(.)을 지우면 점 옆 숫자까지 같이 지운다 */
+  var birthDigitsPrev = "";
+  function onSajuBirthInput(e) {
+    var inp = el.sajuBirth;
+    var raw = inp.value;
+    var caret = (typeof inp.selectionStart === "number") ? inp.selectionStart : raw.length;
+    var digits = raw.replace(/\D/g, "");
+    var k = raw.slice(0, caret).replace(/\D/g, "").length;
+    var it = (e && e.inputType) ? String(e.inputType) : "";
+
+    if (it.indexOf("delete") === 0 && digits.length === birthDigitsPrev.length && digits.length > 0) {
+      if (it === "deleteContentForward") {
+        if (k < digits.length) digits = digits.slice(0, k) + digits.slice(k + 1);
+      } else if (k > 0) {
+        digits = digits.slice(0, k - 1) + digits.slice(k);
+        k = k - 1;
+      }
+    }
+    if (digits.length > 8) digits = digits.slice(0, 8);
+    if (k > digits.length) k = digits.length;
+
+    var formatted = birthDigitsFmt(digits);
+    if (formatted !== raw) inp.value = formatted;
+    if (document.activeElement === inp) {
+      var pos = birthCaretFor(formatted, k);
+      try { inp.setSelectionRange(pos, pos); } catch (err) { /* ignore */ }
+    }
+    birthDigitsPrev = digits;
+
+    /* input/change 중에는 절대 결과 화면으로 넘어가지 않는다 — 안내문만 정리 */
+    el.sajuErr.hidden = true;
+    renderSajuPreview(digits);
+  }
+
   function trySajuOpen() {
-    var v = el.sajuBirth.value;
-    var b = parseBirth(v);
-    if (!b) {
+    var res = normalizeBirth(el.sajuBirth.value);
+    if (!res.ok) {
       el.sajuErr.hidden = false;
-      el.sajuErr.textContent = v
-        ? "생년월일을 다시 확인해 주세요. 아직 오지 않은 날짜는 볼 수 없어요."
-        : "생년월일을 먼저 선택해 주세요.";
+      el.sajuErr.textContent = res.msg;
       return;
     }
     el.sajuErr.hidden = true;
-    choose("saju", b.ymd);
+    el.sajuBirth.value = res.y + "." + pad2(res.m) + "." + pad2(res.d);
+    birthDigitsPrev = res.y + pad2(res.m) + pad2(res.d);
+    choose("saju", res.ymd);
   }
 
-  el.sajuBirth.addEventListener("change", trySajuOpen);
+  el.sajuBirth.addEventListener("input", onSajuBirthInput);
+  el.sajuBirth.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.keyCode === 13) {
+      e.preventDefault();
+      trySajuOpen();
+    }
+  });
   el.sajuGo.addEventListener("click", trySajuOpen);
 
   el.myGo.addEventListener("click", function () {
