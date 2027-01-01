@@ -138,16 +138,16 @@
 
   /* ---------------- 행성 · 별자리 기본 데이터 ---------------- */
   var PLANETS = [
-    { key: "sun", ko: "태양", en: "Sun", glyph: "☉", what: "나를 드러내는 중심 빛과 타고난 성격" },
-    { key: "moon", ko: "달", en: "Moon", glyph: "☽", what: "마음이 반응하고 감정을 품는 방식" },
-    { key: "mercury", ko: "수성", en: "Mercury", glyph: "☿", what: "생각하고 말하고 배우는 방식" },
-    { key: "venus", ko: "금성", en: "Venus", glyph: "♀", what: "사랑하고 좋아하고 즐기는 방식" },
-    { key: "mars", ko: "화성", en: "Mars", glyph: "♂", what: "행동하고 밀어붙이는 방식" },
-    { key: "jupiter", ko: "목성", en: "Jupiter", glyph: "♃", what: "기회를 넓히고 믿음을 키우는 쪽" },
-    { key: "saturn", ko: "토성", en: "Saturn", glyph: "♄", what: "책임지고 단단히 다지는 쪽" },
-    { key: "uranus", ko: "천왕성", en: "Uranus", glyph: "♅", what: "틀을 깨고 새롭게 바꾸는 힘" },
-    { key: "neptune", ko: "해왕성", en: "Neptune", glyph: "♆", what: "꿈과 감성으로 스며드는 힘" },
-    { key: "pluto", ko: "명왕성", en: "Pluto", glyph: "♇", what: "깊이 파고들어 완전히 바꾸는 힘" }
+    { key: "sun", ko: "태양", en: "Sun", glyph: "☉\uFE0E", what: "나를 드러내는 중심 빛과 타고난 성격" },
+    { key: "moon", ko: "달", en: "Moon", glyph: "☽\uFE0E", what: "마음이 반응하고 감정을 품는 방식" },
+    { key: "mercury", ko: "수성", en: "Mercury", glyph: "☿\uFE0E", what: "생각하고 말하고 배우는 방식" },
+    { key: "venus", ko: "금성", en: "Venus", glyph: "♀\uFE0E", what: "사랑하고 좋아하고 즐기는 방식" },
+    { key: "mars", ko: "화성", en: "Mars", glyph: "♂\uFE0E", what: "행동하고 밀어붙이는 방식" },
+    { key: "jupiter", ko: "목성", en: "Jupiter", glyph: "♃\uFE0E", what: "기회를 넓히고 믿음을 키우는 쪽" },
+    { key: "saturn", ko: "토성", en: "Saturn", glyph: "♄\uFE0E", what: "책임지고 단단히 다지는 쪽" },
+    { key: "uranus", ko: "천왕성", en: "Uranus", glyph: "♅\uFE0E", what: "틀을 깨고 새롭게 바꾸는 힘" },
+    { key: "neptune", ko: "해왕성", en: "Neptune", glyph: "♆\uFE0E", what: "꿈과 감성으로 스며드는 힘" },
+    { key: "pluto", ko: "명왕성", en: "Pluto", glyph: "♇\uFE0E", what: "깊이 파고들어 완전히 바꾸는 힘" }
   ];
 
   /* 별자리별 한 줄 어법 (행성 × 별자리 해석 문장에 결합) */
@@ -167,6 +167,598 @@
   ];
 
   var HOUSE_MEANING = ["나·첫인상", "돈·가치", "소통·배움", "집·뿌리", "연애·창작", "일상·건강", "관계·파트너", "변화·깊이", "여행·철학", "일·명예", "친구·꿈", "무의식·휴식"];
+
+  /* =====================================================================
+     v5 업그레이드 — ① 별자리 기호 이모지 박멸(SVG 벡터) + 한글 별칭
+                      ② 초보자용 종합 리포트·기호 쉬운 풀이
+                      ③ 행성·어스펙트 풍부한 한글 풀이
+     ===================================================================== */
+
+  /* 별자리 한글 별칭 (휠 바깥 고리·중심 라벨용) */
+  var SIGN_SHORT = ["양", "황소", "쌍둥이", "게", "사자", "처녀", "천칭", "전갈", "사수", "염소", "물병", "물고기"];
+
+  /* 별자리 기호 SVG 경로 — Lucide zodiac 아이콘(ISC License)의 경로를 그대로 써서
+     ♈~♓ 문자가 Windows·Android·iOS에서 컬러 이모지로 치환되는 문제를 원천 차단합니다. */
+  var ZICON = [
+    /* 양자리 */ '<path d="M12 7.5a4.5 4.5 0 1 1 5 4.5"/><path d="M7 12a4.5 4.5 0 1 1 5-4.5V21"/>',
+    /* 황소자리 */ '<circle cx="12" cy="15" r="6"/><path d="M18 3A6 6 0 0 1 6 3"/>',
+    /* 쌍둥이자리 */ '<path d="M16 4.525v14.948"/><path d="M20 3A17 17 0 0 1 4 3"/><path d="M4 21a17 17 0 0 1 16 0"/><path d="M8 4.525v14.948"/>',
+    /* 게자리 */ '<path d="M21 14.5A9 6.5 0 0 1 5.5 19"/><path d="M3 9.5A9 6.5 0 0 1 18.5 5"/><circle cx="17.5" cy="14.5" r="3.5"/><circle cx="6.5" cy="9.5" r="3.5"/>',
+    /* 사자자리 */ '<path d="M10 16c0-4-3-4.5-3-8a5 5 0 0 1 10 0c0 3.466-3 6.196-3 10a3 3 0 0 0 6 0"/><circle cx="7" cy="16" r="3"/>',
+    /* 처녀자리 */ '<path d="M11 5.5a1 1 0 0 1 5 0V16a5 5 0 0 0 5 5"/><path d="M16 11.5a1 1 0 0 1 5 0V16a5 5 0 0 1-5 5"/><path d="M6 19V6a3 3 0 0 0-3-3"/><path d="M6 5.5a1 1 0 0 1 5 0V19"/>',
+    /* 천칭자리 */ '<path d="M3 16h6.857c.162-.012.19-.323.038-.38a6 6 0 1 1 4.212 0c-.153.057-.125.368.038.38H21"/><path d="M3 20h18"/>',
+    /* 전갈자리 */ '<path d="M10 19V5.5a1 1 0 0 1 5 0V17a2 2 0 0 0 2 2h5l-3-3"/><path d="m22 19-3 3"/><path d="M5 19V5.5a1 1 0 0 1 5 0"/><path d="M5 5.5A2.5 2.5 0 0 0 2.5 3"/>',
+    /* 사수자리 */ '<path d="M15 3h6v6"/><path d="M21 3 3 21"/><path d="m9 9 6 6"/>',
+    /* 염소자리 */ '<path d="M11 21a3 3 0 0 0 3-3V6.5a1 1 0 0 0-7 0"/><path d="M7 19V6a3 3 0 0 0-3-3"/><circle cx="17" cy="17" r="3"/>',
+    /* 물병자리 */ '<path d="m2 10 2.456-3.684a.7.7 0 0 1 1.106-.013l2.39 3.413a.7.7 0 0 0 1.096-.001l2.402-3.432a.7.7 0 0 1 1.098 0l2.402 3.432a.7.7 0 0 0 1.098 0l2.389-3.413a.7.7 0 0 1 1.106.013L22 10"/><path d="m2 18.002 2.456-3.684a.7.7 0 0 1 1.106-.013l2.39 3.413a.7.7 0 0 0 1.097 0l2.402-3.432a.7.7 0 0 1 1.098 0l2.402 3.432a.7.7 0 0 0 1.098 0l2.389-3.413a.7.7 0 0 1 1.106.013L22 18.002"/>',
+    /* 물고기자리 */ '<path d="M19 21a15 15 0 0 1 0-18"/><path d="M20 12H4"/><path d="M5 3a15 15 0 0 1 0 18"/>'
+  ];
+
+  /* HTML 안에 넣는 별자리 기호 아이콘 (currentColor 사용) */
+  function zodiacIcon(idx, opt) {
+    opt = opt || {};
+    var sw = opt.sw || 2;
+    return '<svg class="zic' + (opt.cls ? ' ' + opt.cls : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + ZICON[idx] + '</svg>';
+  }
+  /* 휠 SVG(viewBox 460) 안에 직접 그리는 별자리 기호 */
+  function wheelZIcon(idx, cx, cy, size, color, sw) {
+    var k = size / 24;
+    return '<g transform="translate(' + (cx - size / 2).toFixed(2) + ' ' + (cy - size / 2).toFixed(2) + ') scale(' + k.toFixed(4) + ')" fill="none" stroke="' + color + '" stroke-width="' + (sw || 2) + '" stroke-linecap="round" stroke-linejoin="round">' + ZICON[idx] + '</g>';
+  }
+  /* 휠 중심 메달의 태양·달 아이콘 (☉ ☽ 문자 대신 벡터) */
+  function wheelSunIcon(cx, cy, size, color) {
+    var k = size / 24;
+    return '<g transform="translate(' + (cx - size / 2).toFixed(2) + ' ' + (cy - size / 2).toFixed(2) + ') scale(' + k.toFixed(4) + ')"><circle cx="12" cy="12" r="7.2" fill="none" stroke="' + color + '" stroke-width="2.1"/><circle cx="12" cy="12" r="1.9" fill="' + color + '"/></g>';
+  }
+  function wheelMoonIcon(cx, cy, size, color) {
+    var k = size / 24;
+    return '<g transform="translate(' + (cx - size / 2).toFixed(2) + ' ' + (cy - size / 2).toFixed(2) + ') scale(' + k.toFixed(4) + ')"><path d="M20.4 14.2A8.8 8.8 0 1 1 9.8 3.6a7.2 7.2 0 0 0 10.6 10.6Z" fill="' + color + '"/></g>';
+  }
+
+  /* 한국어 조사 고르기 (받침 유무) */
+  function hasBatchim(word) {
+    var s = String(word).replace(/[\s\]\)\}]+$/, "");
+    if (!s) return false;
+    var c = s.charCodeAt(s.length - 1);
+    return (c >= 0xAC00 && c <= 0xD7A3) ? ((c - 0xAC00) % 28 !== 0) : false;
+  }
+  function jP(word, withB, withoutB) { return hasBatchim(word) ? withB : withoutB; }
+
+  /* ---------- ① 상승궁 첫인상 ---------- */
+  var RISING = [
+    "처음 보는 사람에게는 솔직하고 기운 넘치는 인상이 먼저 비쳐요. 말보다 표정과 몸짓이 빠르고, ‘먼저 가 보자’는 추진력이 눈에 띄어요.",
+    "처음에는 차분하고 안정된 인상을 줘요. 급하게 굴지 않고 천천히 살펴보는 태도라, 주변에서 믿음이 가는 사람으로 비쳐요.",
+    "첫인상은 밝고 말이 잘 통하는 사람이에요. 눈이 반짝이고 질문이 많은 모습이라, 대화가 생각보다 빨리 트여요.",
+    "처음에는 부드럽고 다정한 인상으로 다가가요. 낯선 사람에게는 조금 조심스럽지만, 한번 마음을 열면 누구보다 따뜻하게 보여요.",
+    "들어서는 순간의 존재감이 또렷해요. 당당한 태도와 밝은 표정으로 시선을 끌고, 어느새 분위기의 중심에 서게 돼요.",
+    "처음에는 단정하고 깔끔한 인상을 줘요. 말투가 차분하고 디테일을 챙기는 모습이라, ‘일 잘하는 사람’처럼 비쳐요.",
+    "첫인상은 세련되고 부드러워요. 표정과 말투에 예의가 배어 있어, 함께 있으면 편안하고 품위 있는 사람처럼 보여요.",
+    "처음에는 조용하고 신비로운 인상이에요. 말수는 적지만 눈빛이 또렷해, 무슨 생각을 하는지 궁금하게 만들어요.",
+    "첫인상은 밝고 자유분방해요. 웃음이 크고 말이 유쾌해서, 함께 있으면 금세 기분이 풀려요.",
+    "처음에는 차분하고 어른스러운 인상이에요. 시간 약속과 말을 지키는 모습이라, 신뢰가 먼저 쌓여요.",
+    "첫인상은 쿨하고 개성이 있어요. 어디서 본 적 없는 시선으로 이야기해서, ‘특이한 사람’이라는 인상이 오래 남아요.",
+    "처음에는 부드럽고 몽글몽글한 인상이에요. 눈빛이 순하고 공감을 잘 해 줘서, 어느새 마음을 놓고 이야기하게 돼요."
+  ];
+
+  /* ---------- ② 태양 중심 성향 · 매력 ---------- */
+  var SUN_CORE = [
+    "타고난 중심에는 먼저 나서서 길을 여는 양자리의 기운이 흘러요. 계획이 길어지기 전에 몸이 먼저 움직이고, 한번 마음먹으면 끝까지 밀고 나가요.",
+    "타고난 중심에는 봄처럼 천천히 자라나는 황소자리의 기운이 흘러요. 급하지 않게, 확실한 것을 오래 지키며 자기 것으로 만들어요.",
+    "타고난 중심에는 호기심과 말로 세상을 채우는 쌍둥이자리의 기운이 흘러요. 궁금한 것을 찾고 나누는 사이에 에너지가 살아나요.",
+    "타고난 중심에는 사람과 공간을 따뜻하게 품는 게자리의 기운이 흘러요. 가까운 사람을 챙기고, 그 안에서 안정을 얻어요.",
+    "타고난 중심에는 무대 위의 태양처럼 빛나는 사자자리의 기운이 흘러요. 당당하게 나서 보여 주고, 인정받을 때 가장 큰 힘을 내요.",
+    "타고난 중심에는 섬세하게 정리하고 완성하는 처녀자리의 기운이 흘러요. 작은 디테일을 챙기고 쓸모 있게 다듬는 데 재능이 있어요.",
+    "타고난 중심에는 사람과 균형을 맞추는 천칭자리의 기운이 흘러요. 예의와 공정함, 아름다움을 살피며 어울림 속에서 에너지를 얻어요.",
+    "타고난 중심에는 겉보다 깊은 곳에서 타오르는 전갈자리의 기운이 흘러요. 한번 마음을 정하면 끝까지 파고들고, 남이 모르는 진심을 품어요.",
+    "타고난 중심에는 활을 멀리 쏘는 사수자리처럼 더 넓은 세계를 향하는 기운이 흘러요. 배움과 여행, 새로운 경험에서 살아 있음을 느껴요.",
+    "타고난 중심에는 산을 한 걸음씩 오르는 염소자리의 기운이 흘러요. 목표를 세우면 오래 참고 단단하게 해내는 성실함이 있어요.",
+    "타고난 중심에는 남들과 다른 시선으로 보는 물병자리의 기운이 흘러요. 새로운 아이디어와 자유, 친구 같은 관계를 소중히 여겨요.",
+    "타고난 중심에는 깊은 바다처럼 감성과 상상이 흐르는 물고기자리의 기운이 흘러요. 사람 마음을 잘 느끼고, 예술과 이야기에서 빛나요."
+  ];
+  var SUN_GIFT = [
+    "그래서 시작해야 할 때 주저 없이 첫발을 떼는 모습이 주변의 등불이 돼요.",
+    "그래서 한번 맡은 일을 끝까지 해내는 믿음직함이 가장 큰 매력이에요.",
+    "그래서 낯선 사람에게도 말을 잘 걸고 분위기를 밝히는 게 무기예요.",
+    "그래서 곁에 있는 사람을 알아서 챙기는 다정함이 사람을 끌어모아요.",
+    "그래서 자신감 있게 표현할 때 주변 사람들까지 기운을 받아요.",
+    "그래서 남들이 놓친 부분을 꼼꼼하게 채워 주는 것이 강점이에요.",
+    "그래서 어느 편도 들지 않고 분위기를 부드럽게 만드는 힘이 있어요.",
+    "그래서 사람과 일의 속뜻을 꿰뚫는 통찰력이 큰 무기예요.",
+    "그래서 낙관과 유머로 어려운 순간도 가볍게 넘기는 것이 강점이에요.",
+    "그래서 책임감 있게 오래 준비해 마침내 결과로 보여 주는 사람이에요.",
+    "그래서 남들이 생각하지 못한 방법으로 문제를 푸는 것이 매력이에요.",
+    "그래서 상상력과 공감으로 사람의 마음을 위로하는 게 큰 재능이에요."
+  ];
+  /* ---------- ③ 달의 충전법 ---------- */
+  var MOON_NEED = [
+    "마음이 답답할 땐 몸을 움직여 땀을 흘려 주는 게 가장 빠른 충전법이에요. 산책이나 운동으로 에너지를 뿜어 내면 금방 밝아져요.",
+    "기분이 가라앉을 땐 좋아하는 음식과 편안한 집, 익숙한 향기로 오감을 채워 주면 금방 안정돼요.",
+    "믿을 수 있는 사람과 수다를 떨거나 짧게라도 글로 적어 보세요. 머릿속이 복잡할수록 말과 글로 꺼내는 게 특효약이에요.",
+    "기분이 상하면 혼자 삭이지 말고 믿는 사람에게 솔직하게 나눠 보세요. 나만의 아늑한 공간을 가꾸는 데 시간을 써도 좋아요.",
+    "무시당했다고 느끼면 크게 상처받으니, 그럴 땐 ‘나 잘하고 있어’라고 스스로에게 말해 주세요. 나를 위한 작은 무대를 만들어 보는 것도 좋아요.",
+    "주변이 어질러지면 마음도 어질러지니, 책상과 가방부터 정리해 보세요. 오늘 할 일 세 가지만 적어 두면 마음이 놓여요.",
+    "혼자 조용히 숨 쉴 공간을 먼저 챙기고, 마음이 기울 땐 믿는 사람과 이야기하며 균형을 잡아 보세요.",
+    "속에 담아 두는 마음이 많으니, 날카로운 의심보다 신뢰를 선택해 보세요. 일기나 글쓰기로 마음을 꺼내 두면 한결 가벼워져요.",
+    "새로운 곳으로의 짧은 여행이나 낯선 배움으로 마음을 환기해 주세요. 가끔은 혼자만의 자유 시간을 꼭 지켜 주세요.",
+    "바쁠수록 믿는 사람에게 마음을 조금씩 열어 보세요. ‘오늘은 좀 힘들었어’ 한마디면 충분해요.",
+    "마음이 이상할 때는 ‘지금 진짜 기분은 한 단어로 무엇인지’ 적어 보세요. 친구와 어울려도 좋지만, 혼자만의 시간도 꼭 필요해요.",
+    "분위기로 상대 마음을 읽다 쉽게 지치니, 하루에 몇 분이라도 혼자만의 조용한 시간을 꼭 남겨 두세요."
+  ];
+
+  var EL_PERSON = { fire: "힘차고 솔직한", earth: "차분하고 안정된", air: "밝고 대화가 통하는", water: "부드럽고 감정이 깊은" };
+  var EL_INNER = { fire: "열정과 즉각적인 반응이", earth: "현실적인 감각과 안정 욕구가", air: "생각과 말이", water: "감성과 깊은 감정이" };
+
+  /* ---------- ② 4원소 · 3양식 풀이 ---------- */
+  var EL_STRONG = {
+    fire: "불 기운이 많다는 건 열정이 먼저 움직인다는 뜻이에요. 하고 싶은 일에 힘이 솟고, 분위기를 밝히는 추진력이 타고났어요.",
+    earth: "흙 기운이 많다는 건 현실감각과 안정감이 삶의 바탕이라는 뜻이에요. 눈앞의 일을 하나씩 해내고, 시간이 갈수록 결과가 차곡차곡 쌓여요.",
+    air: "공기 기운이 많다는 건 생각과 말, 사람 사이의 흐름이 활발하다는 뜻이에요. 대화로 배우고 아이디어로 길을 열어요.",
+    water: "물 기운이 많다는 건 감성과 공감이 삶의 바탕이라는 뜻이에요. 사람 마음을 잘 읽고, 직관으로 방향을 잡아요."
+  };
+  var EL_WEAK = {
+    fire: "불 기운이 적으면 시작이 느리거나 의욕이 오르기까지 시간이 걸릴 수 있어요. 5분 산책, 첫 문장 쓰기처럼 아주 작은 행동으로 불을 붙이면 금방 탄력이 생겨요.",
+    earth: "흙 기운이 적으면 아이디어가 현실로 옮겨지지 못하고 떠다닐 수 있어요. 해야 할 일을 종이 한 장에 적어 하나씩 지우는 루틴이 약이 돼요.",
+    air: "공기 기운이 적으면 생각을 말이나 글로 꺼내기 전에 속이 답답해질 수 있어요. 하루 한 줄이라도 기록하거나 누군가와 이야기하며 정리해 보세요.",
+    water: "물 기운이 적으면 감정이 없어서가 아니라, 겉으로 표시하지 않아 마음이 건조해질 수 있어요. 하루 끝에 ‘오늘 내 마음은 어땠나’ 한 문장만 적어 보세요."
+  };
+  var EL_PACE = {
+    fire: "불 기운은 확 타올랐다가 쉽게 꺼지니, 25분 집중·5분 휴식처럼 짧게 끊어 달리면 꾸준함이 붙어요.",
+    earth: "천천히 가는 만큼 중간중간 ‘해낸 것’을 눈으로 확인해 주면, 지치지 않고 오래 갈 수 있어요.",
+    air: "머리가 바쁠수록 몸이 멈추기 쉬우니, 하루 한 가지씩 ‘손끝으로 끝내는’ 작은 결과물을 남겨 보세요.",
+    water: "기분의 파도를 타기 쉬우니, 기분과 상관없이 해내는 아주 작은 루틴 하나를 정해 두면 마음이 흔들려도 길을 잃지 않아요."
+  };
+  var MOD_PACE = {
+    cardinal: "활동 양식은 먼저 시작하고 이끄는 기운이라 벌여 놓는 일이 많고, 마무리가 다음 숙제가 돼요. 시작 전에 ‘끝내는 날’을 정해 두면 좋아요.",
+    fixed: "고정 양식은 지키고 완성하는 기운이라 한번 잡은 방향을 끝까지 밀어붙여요. 대신 계획이 바뀔 때 유연하게 받아들이는 연습이 필요해요.",
+    mutable: "변통 양식은 적응하고 변화하는 기운이라 흐름을 잘 타고 여러 일을 동시에 해내요. 다만 시작한 일이 흐지부지되지 않도록 마무리 날짜를 정해 두세요."
+  };
+
+  var SIGN_CAREER = [
+    "먼저 나서서 이끄는 이미지", "믿음직하고 꾸준한 이미지", "말과 재치가 통하는 이미지", "다정하고 잘 돌보는 이미지",
+    "당당하고 빛나는 이미지", "꼼꼼하고 믿음직한 이미지", "세련되고 균형 잡힌 이미지", "조용하지만 강렬한 이미지",
+    "자유롭고 스케일이 큰 이미지", "책임감 있고 어른스러운 이미지", "독창적이고 쿨한 이미지", "부드럽고 감성적인 이미지"
+  ];
+
+  /* ---------- ③ 하우스(삶의 무대) 풀이 ---------- */
+  var HOUSE_TEXT = [
+    "1하우스는 ‘나’를 보여 주는 첫 번째 무대로, 에너지가 자기 자신에게 집중돼요. 첫인상과 개성이 또렷하고, 하고 싶은 일은 직접 나서서 여는 편이에요. 다만 내 이야기만 길어지면 상대가 지칠 수 있으니, 질문을 한 번 더 곁들이면 좋아요.",
+    "2하우스는 돈과 내가 ‘가치 있다고 여기는 것’이 모이는 무대예요. 무엇을 소유하고 싶은지, 어떤 대가를 받고 일하고 싶은지가 일찍부터 또렷해요. 씀씀이와 저축 기준을 한 번 정해 두면 안정감이 오래가요.",
+    "3하우스는 말·글·배움·가까운 이동의 무대예요. 옆 사람과의 대화, 짧은 글쓰기, 자격 공부처럼 손 닿는 곳에서 기회가 열려요. 정보를 모으는 데서 멈추지 말고 하나를 글로 남기면 성과가 돼요.",
+    "4하우스는 집과 가족, 마음의 뿌리가 모이는 무대예요. 어떤 공간에서 편안함을 느끼는지가 삶의 만족도를 크게 좌우해요. 가족과의 경험이 에너지의 바탕이 되니, 내 공간을 가꾸는 데 투자해 보세요.",
+    "5하우스는 연애·취미·창작처럼 ‘나를 즐겁게 보여 주는’ 무대예요. 좋아하는 일을 공연히 해 보고 표현할 때 능력이 빛나요. 즐거움에만 빠지지 않도록, 만든 결과물을 한 번씩 세상에 공개해 보세요.",
+    "6하우스는 매일의 루틴·일·건강이 모이는 무대예요. 작은 습관을 다지는 데 강하고, 남들이 귀찮아하는 반복 업무도 잘 해내요. 일에 지쳐 몸이 신호를 보내기 전에, 규칙적인 휴식과 식사를 먼저 챙기세요.",
+    "7하우스는 연인·동업자·계약처럼 ‘나 아닌 다른 사람’이 들어오는 무대예요. 관계 속에서 성장하고, 좋은 파트너를 만날 때 능력이 두 배로 커져요. 상대에게 맞추다 내 의견을 잃지 않도록 ‘나는 이렇게 생각해’를 자주 말해 보세요.",
+    "8하우스는 깊은 신뢰·공동의 돈·변화가 모이는 무대예요. 사람과 돈의 속뜻을 꿰뚫는 감각이 있고, 위기 속에서도 침착하게 중심을 잡아요. 비밀을 혼자 안고 있으면 지치니, 믿을 사람 한 명에게는 털어놓으세요.",
+    "9하우스는 여행·유학·배움·가치관이 넓어지는 무대예요. 멀리 보고 배우는 일에서 인생의 방향이 열려요. 생각을 크게 벌이는 만큼, 배운 것을 현실에 옮기는 작은 실천을 함께 해 보세요.",
+    "10하우스는 일과 사회적 명예가 모이는 무대라, 커리어에서 존재감이 또렷해요. 책임 있는 자리를 맡거나 사람들 앞에 서는 일에서 빛나요. 성과에만 치우치지 말고, 그 자리를 함께 만든 사람들의 공도 챙기면 오래가요.",
+    "11하우스는 친구·모임·미래의 꿈이 모이는 무대예요. 사람과 사람을 잇는 자리, 공동체 속에서 기회가 생겨요. 모임에만 에너지를 다 쓰지 말고, 내가 이루고 싶은 목표를 하나 정해 사람들에게 나눠 보세요.",
+    "12하우스는 혼자만의 시간·무의식·쉼이 모이는 무대예요. 남들은 잘 모르는 내면세계가 깊고, 직관과 상상력이 풍부해요. 혼자 삭이기보다 영감을 기록으로 남기면, 조용한 힘이 결과물로 드러나요."
+  ];
+  var HOUSE_WHERE = [
+    "나다운 첫인상과 자기표현에서", "돈과 내가 소중히 여기는 가치에서", "말·글·배움의 대화에서", "집과 가족, 마음의 뿌리에서",
+    "연애·취미·창작의 즐거움에서", "매일의 일과 건강한 루틴에서", "연인·친구·동업자 같은 관계에서", "깊은 신뢰와 변화의 순간에서",
+    "여행·배움·넓은 세계를 향할 때", "일과 사회적 명예를 향하는 자리에서", "친구·모임과 미래의 꿈에서", "혼자만의 시간과 마음 깊은 곳에서"
+  ];
+
+  /* ---------- ④ 행성별 풀이: 별자리 결 + 원소별 장점·주의 ---------- */
+  var SIGN_STYLE_LONG = [
+    "빠르고 직선적으로, 망설임 없이 밀고 나가요. 생각이 길어지기 전에 몸이 먼저 움직이는 방식이에요.",
+    "천천히, 꾸준히, 오감으로 확인하며 움직여요. 급하게 서두르기보다 확실한 것부터 차근차근 해내요.",
+    "재치 있게, 말과 호기심으로 빠르게 오가요. 궁금한 것이 생기면 바로 찾아보고 물어보며 생각을 넓혀요.",
+    "조심스럽고 다정하게, 마음과 안식을 먼저 살펴요. 가까운 사람과 익숙한 공간에서 힘을 얻어요.",
+    "당당하고 따뜻하게, 있는 힘껏 빛나 보여요. 앞에 서서 사람들을 이끌고 칭찬에 힘을 내요.",
+    "꼼꼼하고 현실적으로, 하나씩 정리하며 완성해요. 작은 디테일까지 챙기고 쓸모를 따져요.",
+    "우아하고 균형 있게, 조화와 관계를 살펴요. 둘 사이에서 어느 쪽도 상하지 않게 저울을 맞춰요.",
+    "깊고 집요하게, 진심을 끝까지 파고들어요. 겉으로 잘 드러내지 않지만 한번 정하면 깊이 몰입해요.",
+    "자유롭고 유쾌하게, 더 넓은 세계로 활짝 열려 있어요. 새로운 배움과 여행에서 에너지를 얻어요.",
+    "차분하고 현실적으로, 목표를 향해 단계를 쌓아요. 오래 참고 성실하게 올라가 마침내 해내요.",
+    "독창적이고 쿨하게, 틀 밖에서 새로움을 그려요. 혼자만의 공간과 자유가 꼭 필요해요.",
+    "부드럽고 감성적으로, 직관과 상상의 결로 스며들어요. 분위기와 마음을 먼저 느껴 행동이 차분해요."
+  ];
+
+  var PL_GOOD = {
+    sun: {
+      fire: "하고 싶은 일이 생기면 먼저 나서서 분위기를 끌고 가는 추진력이 있어요.",
+      earth: "말보다 꾸준한 행동으로 신뢰를 쌓아, 시간이 갈수록 존재감이 단단해져요.",
+      air: "사람들과 생각을 나누고 분위기를 밝히는 소통의 매력이 있어요.",
+      water: "분위기와 사람 마음을 부드럽게 읽어, 곁에 있으면 마음이 놓이는 사람이에요."
+    },
+    moon: {
+      fire: "기분이 좋고 나쁨이 솔직하게 드러나 감정을 빨리 풀어요.",
+      earth: "익숙한 공간·음식·사람에게서 확실한 안정을 얻어요.",
+      air: "감정을 말과 글로 정리할 때 속이 시원해져요.",
+      water: "상대의 기분을 잘 읽고 깊이 공감하는 다정함이 있어요."
+    },
+    mercury: {
+      fire: "생각이 떠오르면 바로 말하고 행동으로 옮기는 빠른 재치가 있어요.",
+      earth: "현실적이고 꼼꼼하게 따져, 맡은 일을 정확하게 처리해요.",
+      air: "정보를 빠르게 모으고 재치 있게 말하며 대화를 유쾌하게 만들어요.",
+      water: "말투가 부드럽고 상대 마음을 읽어 알아서 챙겨요."
+    },
+    venus: {
+      fire: "좋아하는 마음이 생기면 먼저 다가가는 적극성과 설렘을 잘 살려요.",
+      earth: "좋은 것에 대한 감각이 확실하고, 한번 마음에 들면 오래 아껴요.",
+      air: "대화가 통하고 함께 있으면 재미있는 관계를 잘 만들어요.",
+      water: "깊고 다정하게 상대에게 몰입해, 곁에 있어 주는 것만으로 마음을 줘요."
+    },
+    mars: {
+      fire: "행동이 빠르고 밀어붙이는 힘이 있어 어려운 일도 돌파해요.",
+      earth: "천천히라도 끝까지 해내는 끈기와 성실함이 무기예요.",
+      air: "말과 아이디어로 상대를 움직이고, 대화로 문제를 푸는 데 강해요.",
+      water: "마음을 읽고 부드럽게 움직여, 사람의 마음을 얻는 방식으로 밀고 나가요."
+    },
+    jupiter: {
+      fire: "큰 도전과 새로운 시작에서 운이 열리는 낙관적인 힘이 있어요.",
+      earth: "꾸준히 실력과 자산을 키워 주는 현실적인 복을 받아요.",
+      air: "사람과 정보가 넘치는 기회를 불러와, 배울수록 길이 넓어져요.",
+      water: "사람 마음을 편하게 해 주는 너그러움으로 귀인의 도움을 받아요."
+    },
+    saturn: {
+      fire: "책임을 맡으면 끝까지 해내는 뚝심이 있어요.",
+      earth: "성실함과 현실감각으로 오래 쌓아 단단한 결과를 만들어요.",
+      air: "생각을 차분히 구조화해, 복잡한 문제도 정리해 내요.",
+      water: "감정의 기복을 조용히 견디며 깊이를 만들어요."
+    },
+    uranus: {
+      fire: "갑자기 뜨거운 아이디어로 판을 바꾸는 과감함이 있어요.",
+      earth: "익숙한 것을 새로운 방식으로 바꾸는 현실적인 혁신가예요.",
+      air: "남들과 다른 시선과 정보로 새로운 흐름을 읽어요.",
+      water: "직관과 감성으로 남들이 못 본 가능성을 느껴요."
+    },
+    neptune: {
+      fire: "꿈을 열정으로 불태워, 예술이나 활동에서 빛나요.",
+      earth: "상상력을 현실로 옮기는 감각이 있어, 취미가 수익으로 이어지기 쉬워요.",
+      air: "이야기와 영상으로 감성을 나누는 소통에 재능이 있어요.",
+      water: "상상력과 공감이 깊어, 사람을 위로하는 힘이 있어요."
+    },
+    pluto: {
+      fire: "한번 불붙으면 끝까지 밀어붙이는 강한 집중력이 있어요.",
+      earth: "오래 묵은 문제를 끝까지 파고들어 현실로 바꿔 놓아요.",
+      air: "남들이 피한 복잡한 문제를 끝까지 파고들어 답을 찾아요.",
+      water: "마음의 깊은 곳을 느끼고 사람을 근본부터 바꾸는 힘이 있어요."
+    }
+  };
+  var PL_WATCH = {
+    sun: {
+      fire: "속도가 너무 빠르면 주변을 놓치기 쉬우니, 시작 전에 한 번만 주변을 돌아보세요.",
+      earth: "익숙한 방식만 고집하면 변화의 기회를 놓칠 수 있으니, 작은 새로움을 일부러 섞어 보세요.",
+      air: "머리로만 생각하다 결정이 늦어질 수 있으니, 마음이 끌리는 쪽을 먼저 적어 보세요.",
+      water: "기분에 따라 자기 평가가 흔들리지 않도록, 컨디션이 아닌 해낸 일을 적어 보세요."
+    },
+    moon: {
+      fire: "화가 났을 때 바로 말하면 뒤에 후회할 수 있으니, 10분만 걸었다가 이야기하세요.",
+      earth: "변화가 생기면 마음이 먼저 움츠러드니, 계획이 바뀔 때 ‘괜찮아질 방법’을 하나 적어 두세요.",
+      air: "머리로만 감정을 재다 보면 진짜 마음을 놓치니, ‘지금 기분은 한 단어로?’ 자문해 보세요.",
+      water: "남의 감정을 내 것처럼 흡수하기 쉬우니, 혼자 조용히 충전하는 시간을 꼭 남겨 두세요."
+    },
+    mercury: {
+      fire: "말이 앞서 상대를 다치게 할 수 있으니, 중요한 이야기는 한 박자 쉬었다 꺼내세요.",
+      earth: "디테일에 매달려 속도가 느려질 수 있으니, ‘80%면 충분’ 기준을 정해 두세요.",
+      air: "관심사가 바뀌면 금방 식으니, 하나를 끝까지 밀어붙이는 연습이 필요해요.",
+      water: "생각을 정리하지 않고 삼키면 오해가 쌓이니, 느낌을 글이나 말로 꺼내 보세요."
+    },
+    venus: {
+      fire: "설렘이 식으면 금방 지루해질 수 있으니, 한 가지 좋아함을 오래 키워 보세요.",
+      earth: "예쁜 물건과 편안함에 지출이 늘기 쉬우니, 취미 예산을 정해 두세요.",
+      air: "분위기와 이상에 치우쳐 진짜 감정을 놓치지 않도록, ‘내가 원하는 것’을 적어 보세요.",
+      water: "상대 기분에 맞추다 지치지 않도록, 같은 마음을 돌려받고 있는지도 살펴보세요."
+    },
+    mars: {
+      fire: "급하게 나가다 부딪히기 쉬우니, 시작 전에 목표를 한 줄로 적어 두세요.",
+      earth: "속도가 답답해 보일 수 있으니, 중간 결과를 자주 보여 주면 신뢰가 커져요.",
+      air: "말만 앞서고 실행이 뒤로 밀리지 않게, 작은 첫 행동을 바로 해 보세요.",
+      water: "기분이 상하면 행동이 멈추기 쉬우니, 감정과 할 일을 따로 적어 보세요."
+    },
+    jupiter: {
+      fire: "의욕이 앞서 벌여 놓은 일이 많아지니, 하나를 접고 시작하세요.",
+      earth: "안정만 고집하면 더 큰 기회를 놓칠 수 있으니, 1년에 한 번은 새로운 문을 두드려 보세요.",
+      air: "재미있는 일에만 지출과 관심이 쏠리니, 예산과 공부 주제를 하나로 좁혀 보세요.",
+      water: "남의 부탁을 다 들어주다 지치니, ‘할 수 있는 만큼’을 먼저 말해 두세요."
+    },
+    saturn: {
+      fire: "혼자 다 감당하려 하지 말고, 힘들 때를 미리 주변에 알려 두세요.",
+      earth: "자신을 너무 몰아붙이지 말고, 잘한 일도 가계부처럼 적어 보세요.",
+      air: "머릿속 기준이 너무 높으면 시작이 늦어지니, 첫 단계만 가볍게 정하세요.",
+      water: "혼자 삭이기보다, 믿을 수 있는 한 사람에게 마음을 꺼내 보세요."
+    },
+    uranus: {
+      fire: "충동적인 결심이 커지지 않도록, 큰 결정은 하루 뒤에 다시 보세요.",
+      earth: "변화를 줄 때 주변과 미리 공유해 충격을 줄이세요.",
+      air: "생각이 자주 바뀌어 주변이 어리둥절하니, 핵심 원칙 두 가지는 지켜 두세요.",
+      water: "감정이 갑자기 출렁일 때는 큰 결정을 미루고, 진정된 뒤 다시 보세요."
+    },
+    neptune: {
+      fire: "현실 점검을 빠뜨리면 허무해지니, 구체적인 계획표를 함께 써 보세요.",
+      earth: "누군가에게 지나치게 잘해 주다 손해를 보지 않도록, 선을 그어 두세요.",
+      air: "정보를 다 믿기 전에 사실인지 한 번 더 확인하세요.",
+      water: "남의 감정에 젖어 들지 않도록, 혼자만의 조용한 시간으로 경계를 지켜요."
+    },
+    pluto: {
+      fire: "고집이 세져 주변이 힘들 수 있으니, 결과보다 과정의 소통을 챙기세요.",
+      earth: "변화가 느려 답답할 수 있으니, 작은 개선도 눈에 보이게 기록하세요.",
+      air: "생각이 깊어지면 말문이 닫히니, 결론부터 짧게 말하는 연습을 해 보세요.",
+      water: "집착이 올라오면 한 발 물러서서 그 마음의 이유를 적어 보세요."
+    }
+  };
+
+  /* ---------- ④ 행성 역할 · 행성 쌍 주제 ---------- */
+  var P_ROLE = {
+    sun: "겉으로 드러나는 나", moon: "감정과 속마음", mercury: "생각과 말", venus: "사랑과 좋아하는 것", mars: "행동과 추진력",
+    jupiter: "넓어지는 기회", saturn: "책임과 버팀", uranus: "새로움과 변화", neptune: "꿈과 감성", pluto: "깊이 바꾸는 힘"
+  };
+  var PAIR_THEME = {
+    "sun|moon": "겉으로 보이는 나와 속마음", "sun|mercury": "나다움과 생각·말", "sun|venus": "나다움과 좋아하는 것", "sun|mars": "나다움과 추진력",
+    "sun|jupiter": "나다움과 넓어지는 기회", "sun|saturn": "나다움과 책임·버팀", "sun|uranus": "나다움과 새로움", "sun|neptune": "나다움과 꿈·감성",
+    "sun|pluto": "나다움과 깊은 변화", "moon|mercury": "감정과 생각·말", "moon|venus": "감정과 사랑·좋아함", "moon|mars": "감정과 행동",
+    "moon|jupiter": "감정과 넉넉함·믿음", "moon|saturn": "감정과 책임·참음", "moon|uranus": "감정과 자유·변화", "moon|neptune": "감정과 꿈·감수성",
+    "moon|pluto": "감정의 깊이와 집착", "mercury|venus": "생각과 좋아함·표현", "mercury|mars": "생각과 행동·말투", "mercury|jupiter": "생각과 넓어지는 배움",
+    "mercury|saturn": "생각과 현실·집중", "mercury|uranus": "생각과 번뜩이는 새로움", "mercury|neptune": "생각과 상상·직관", "mercury|pluto": "생각과 깊이 파고드는 통찰",
+    "venus|mars": "사랑·매력과 행동·열정", "venus|jupiter": "좋아함과 넉넉한 즐거움", "venus|saturn": "사랑·미감과 책임·헌신", "venus|uranus": "좋아함과 새로운 자극",
+    "venus|neptune": "사랑과 낭만·이상", "venus|pluto": "사랑과 깊은 집중", "mars|jupiter": "행동력과 넓어지는 기회", "mars|saturn": "추진력과 브레이크·책임",
+    "mars|uranus": "행동과 갑작스러운 변화", "mars|neptune": "행동과 상상·열정의 방향", "mars|pluto": "행동과 강한 집중력", "jupiter|saturn": "넓힘과 다짐·균형",
+    "jupiter|uranus": "기회와 새로운 시도", "jupiter|neptune": "넓은 꿈과 감성", "jupiter|pluto": "기회와 깊은 변화·성장", "saturn|uranus": "틀을 지키는 힘과 깨는 힘",
+    "saturn|neptune": "현실과 꿈 사이의 균형", "saturn|pluto": "책임과 깊은 변화·재구성", "uranus|neptune": "새로움과 감성의 흐름", "uranus|pluto": "변화와 깊은 변혁",
+    "neptune|pluto": "꿈과 깊은 변화의 흐름"
+  };
+
+  /* 행성 쌍별 실전 팁 — 같은 유형의 각이 여러 개여도 문장이 겹치지 않게 한 쌍마다 다른 조언을 붙입니다. */
+  var PAIR_TIP = {
+    "sun|moon": "기분이 오르내릴 때 큰 결정을 미루고, 컨디션이 좋은 날 중요한 약속을 잡으면 훨씬 수월해요.",
+    "sun|mercury": "생각을 말로 꺼내기 전에 한 번만 정리하면 말의 설득력이 확 올라가요.",
+    "sun|venus": "좋아하는 것을 일이나 취미에 연결하면 즐기면서 성과도 내는 타입이에요.",
+    "sun|mars": "에너지가 넘칠 때 시작한 일은 끝까지 밀고 나가는 힘이 되니, 첫발만 빨리 떼 보세요.",
+    "sun|jupiter": "새로운 배움이나 기회가 눈앞에 오면 고민보다 ‘한 번 해 보기’를 택할 때 운이 열려요.",
+    "sun|saturn": "책임이 무겁게 느껴질수록 혼자 짊어지지 말고, 기한을 잘게 쪼개 하나씩 끝내세요.",
+    "sun|uranus": "남다른 개성이 분명하니 남과 비교하기보다, 내 방식의 장점을 보여 주는 자리로 가요.",
+    "sun|neptune": "꿈꾸는 목표에 작은 숫자(이번 주 1회)를 붙이면 이상이 현실로 내려와요.",
+    "sun|pluto": "목표를 정하면 무섭게 몰입하는 만큼, 중간중간 쉬는 날을 정해 두면 오래가요.",
+    "moon|mercury": "느낌을 말로 정확히 남기는 연습을 하면 마음이 정리되고 관계도 편해져요.",
+    "moon|venus": "마음을 담아 챙겨 주는 것이 사랑이니, 나를 위한 선물과 휴식도 아끼지 마세요.",
+    "moon|mars": "화가 나면 바로 부딪히기보다, 왜 서운했는지 한 문장으로 정리해서 말해 보세요.",
+    "moon|jupiter": "기분이 가라앉을 때 맛있는 음식과 산책처럼 오감을 편하게 하는 게 좋은 보약이에요.",
+    "moon|saturn": "서운함을 꾹 담아 두지 말고, 날카로운 말 대신 담담하게 ‘이게 힘들어요’를 꺼내세요.",
+    "moon|uranus": "갑자기 마음이 식거나 멀어질 때는 조금 쉬었다가 관계를 다시 보면 대부분 괜찮아요.",
+    "moon|neptune": "보고 싶은 꿈이나 영상, 일기를 마음의 배출구로 삼으면 감정이 훨씬 가벼워져요.",
+    "moon|pluto": "집착이 올라올 땐 상대를 탓하기보다 ‘내가 가장 두려운 게 뭘까’를 적어 보세요.",
+    "mercury|venus": "문장을 예쁘게 다듬는 감각이 있으니 글·디자인·제안서 같은 표현 일에서 빛나요.",
+    "mercury|mars": "말이 빨리 튀어나가니, 중요한 대화에서는 ‘어떻게 들릴지’ 한 번 생각하고 꺼내세요.",
+    "mercury|jupiter": "배운 것을 한 가지 더 넓혀 볼 때마다 기회가 따라오니, 강의·자격 같은 배움을 꾸준히 쌓으세요.",
+    "mercury|saturn": "복잡한 일은 하나씩 쪼개서 적는 순간 머리가 맑아지고 성과가 따라와요.",
+    "mercury|uranus": "평소와 다른 방식으로 문제를 풀 때 번뜩이는 아이디어가 나오니, 바로 메모해 두세요.",
+    "mercury|neptune": "감성적인 이야기·그림·음악에 재능이 있으니, 느낌을 기록으로 남기면 좋아요.",
+    "mercury|pluto": "의심이 많아질 땐 혼자 추측하지 말고 직접 물어서 확인하는 습관이 약이 돼요.",
+    "venus|mars": "좋아하면 바로 표현하는 것이 장점이니, 상대의 속도도 함께 살피면 더 오래가요.",
+    "venus|jupiter": "함께 맛있는 것, 여행, 예쁜 것을 누리면 행운이 더 커져요.",
+    "venus|saturn": "마음을 오래 지키는 편이라, 가끔은 아끼지 말고 표현해 주면 관계가 단단해져요.",
+    "venus|uranus": "평소와 다른 데이트나 취미를 시도하면 설렘이 오래 유지돼요.",
+    "venus|neptune": "멋진 이상을 사랑에 겹쳐 놓기보다, 그 사람의 현실적인 모습까지 좋아해 보세요.",
+    "venus|pluto": "사랑에 몰입하는 만큼, 내 시간과 공간을 지키는 것도 잊지 마세요.",
+    "mars|jupiter": "시작하는 힘이 넘치니, 마감과 중간 점검을 정해 두면 도전이 성과로 남아요.",
+    "mars|saturn": "추진력과 브레이크를 함께 쥔 타입이라, 계획을 세우면 누구보다 꾸준히 해내요.",
+    "mars|uranus": "갑자기 해 보고 싶은 일은 작게라도 바로 시도해 보면 활력이 채워져요.",
+    "mars|neptune": "열정이 어디로 갈지 흐릿할 땐, 하고 싶은 일을 종이에 세 개만 적어 보세요.",
+    "mars|pluto": "한번 불붙으면 끝까지 가는 만큼, 목표가 다 맞을 필요는 없다는 것도 기억하세요.",
+    "jupiter|saturn": "꿈을 키우면서 현실적인 발판도 챙기는 편이라, 장기 계획에 강해요.",
+    "jupiter|uranus": "예상 밖의 기회가 왔을 때 ‘해 볼 수 있을 것 같은데?’ 하는 쪽을 택해 보세요.",
+    "jupiter|neptune": "상상 속 아이디어를 기록해 두면 적당한 때 키워질 씨앗이 돼요.",
+    "jupiter|pluto": "한 번의 고비를 넘기면 크게 성장하는 편이라, 힘든 시기를 포기하지 말고 공부로 버텨 보세요.",
+    "saturn|uranus": "지킬 것은 지키고 바꿀 것은 바꾸는 분별력이 강점이에요.",
+    "saturn|neptune": "꿈에 현실적인 마감과 계획을 붙이면, 오래 하고 싶었던 일이 현실로 와요.",
+    "saturn|pluto": "큰 변화 앞에서는 서두르지 말고, 해야 할 일을 하루 단위로 작게 쪼개 보세요.",
+    "uranus|neptune": "시대와 함께 움직이는 감각이 있어, 흐름을 읽는 데 재능이 있어요.",
+    "uranus|pluto": "오래된 방식을 과감히 바꾸는 힘이 있으니, 한 번에 다 바꾸지 말고 하나씩 시도하세요.",
+    "neptune|pluto": "시대의 큰 흐름을 감지하는 편이라, 사회 이슈나 트렌드에서 영감을 주워 보세요."
+  };
+
+  /* ---------- ④ 어스펙트 풀이: 성격(긴장/시너지) + 일상에서 드러나는 모습 ---------- */
+  var ASPECT_LONG = {
+    conjunction: {
+      nature: "두 기운이 한자리에 겹쳐 하나로 뭉친 ‘융합’의 각이에요. 같은 방향을 가리켜 개성이 또렷하고 결정이 빨라요.",
+      daily: "평소에는 두 성향이 한꺼번에 튀어나와 장점이 선명하게 보여요. 다만 한쪽이 과열되면 균형이 무너지니, 중요한 결정 전에 한 번 쉬어 가면 훨씬 매끄러워요."
+    },
+    sextile: {
+      nature: "서로 다른 두 기운이 부드럽게 손을 내밀어 기회를 여는 ‘느슨한 시너지’의 각이에요. 굳이 애쓰지 않아도 도움을 주고받아요.",
+      daily: "평소에는 잘 드러나지 않다가 새로운 기회가 생겼을 때 자연스럽게 힘이 돼요. ‘해 볼까?’ 싶을 때 바로 작게라도 시작하는 사람에게 이 각이 크게 열려요."
+    },
+    square: {
+      nature: "서로 다른 두 기운이 팽팽하게 부딪혀 성장을 밀어내는 ‘긴장’의 각이에요. 편하게 흐르는 각은 아니지만, 이 긴장 덕분에 의식적으로 노력하게 돼요.",
+      daily: "일상에서는 ‘이렇게 하고 싶은데 왜 이렇게 안 되지’ 하는 답답함이나 갈등으로 느껴질 수 있어요. 그 에너지를 운동·공부·목표로 풀어내면 누구보다 강한 추진력이 돼요."
+    },
+    trine: {
+      nature: "같은 원소의 기운이 자연스럽게 이어져 타고난 재능처럼 흐르는 ‘시너지’의 각이에요. 노력하지 않아도 술술 풀리는 편안한 힘이에요.",
+      daily: "평소에는 너무 자연스러워서 장점인 줄 모르고 지나치기 쉬워요. ‘나 이게 왜 이렇게 쉽지?’ 싶은 일을 일부러 더 써먹어 보세요 — 거기서 재능이 성과로 이어져요."
+    },
+    opposition: {
+      nature: "정반대 자리에 선 두 기운이 서로를 당기며 균형을 찾게 하는 ‘대립과 조화’의 각이에요. 두 마음 사이에서 왔다 갔다 하다 보니 시야가 넓어져요.",
+      daily: "관계나 선택 앞에서 ‘A도 좋고 B도 좋은데…’ 하며 오래 고민하는 모습으로 나타나요. 상대의 입장을 잘 읽는 힘이 되니, 결정할 때는 기준을 하나 정해 두면 흔들림이 줄어요."
+    }
+  };
+
+  /* =====================================================================
+     v5 생성 함수들
+     ===================================================================== */
+  function elCompatible(a, b) { return (a === "fire" && b === "air") || (a === "air" && b === "fire") || (a === "earth" && b === "water") || (a === "water" && b === "earth"); }
+
+  function elRelText(sa, sb) {
+    var ea = EL_LABEL[sa.element].ko, eb = EL_LABEL[sb.element].ko;
+    if (sa.element === sb.element) return sa.ko === sb.ko ? ("둘 다 " + ea + " 기운에 나란히 자리한 " + sa.ko + "라, 같은 언어로 잘 통해요.") : ("둘 다 " + ea + " 기운(" + sa.ko + "·" + sb.ko + ")이라 같은 언어로 잘 통해요.");
+    if (elCompatible(sa.element, sb.element)) return sa.ko + "의 " + ea + " 기운과 " + sb.ko + "의 " + eb + " 기운은 서로를 돕는 짝이라, 부딪혀도 금방 풀려요.";
+    return sa.ko + "의 " + ea + " 기운과 " + sb.ko + "의 " + eb + " 기운은 성질이 달라, 서로 맞춰 가는 한 박자의 여유가 필요해요.";
+  }
+
+  function planetReading(p) {
+    return {
+      style: SIGN_STYLE_LONG[p.sign],
+      where: "이 기운은 " + HOUSE_WHERE[p.house - 1] + " 주로 드러나요.",
+      good: PL_GOOD[p.key][p.element],
+      watch: PL_WATCH[p.key][p.element],
+      retro: p.retro ? "역행 중이라 겉으로 드러나기보다 안쪽에서 깊게 무르익는 편이에요. 표현이 조금 느려 보여도 생각은 더 깊어요." : ""
+    };
+  }
+
+  function aspectReading(a, comp, opt) {
+    var Z = window.CozyWest.ZODIAC;
+    var A = comp.points[a.a], B = comp.points[a.b];
+    var sa = Z[A.sign], sb = Z[B.sign];
+    var L = ASPECT_LONG[a.key];
+    var pk = A.key + "|" + B.key;
+    var theme = PAIR_THEME[pk] || (P_ROLE[A.key] + "와 " + P_ROLE[B.key]);
+    var tail = " 이 각도가 다루는 주제는 ‘" + theme + "’" + jP(theme, "이에요.", "예요.");
+    var lead = (opt && opt.narrative)
+      ? (A.ko + "(" + P_ROLE[A.key] + ")과 " + B.ko + "(" + P_ROLE[B.key] + ")의 만남이에요." + tail)
+      : (A.ko + "(" + P_ROLE[A.key] + ")과 " + B.ko + "(" + P_ROLE[B.key] + ")이 " + a.ko + " " + a.angle + "°로 만났어요." + tail);
+    var tip = PAIR_TIP[pk] ? " 실전 팁 — " + PAIR_TIP[pk] : "";
+    var body = elRelText(sa, sb) + " " + L.nature + " " + L.daily + tip;
+    return { lead: lead, body: body, html: "<b>" + lead + "</b> " + body, text: lead + " " + body };
+  }
+
+  function narrative(comp) {
+    var Z = window.CozyWest.ZODIAC;
+    var s = comp.sunSign, m = comp.moonSign, r = comp.risingSign;
+    var zs = Z[s], zm = Z[m], zr = Z[r];
+    function B(x) { return "<b>" + x + "</b>"; }
+    var blocks = [];
+
+    /* ① 첫인상과 진짜 나 */
+    var p1 = [];
+    if (comp.timeKnown) {
+      p1.push("처음 만나는 사람에게 가장 먼저 비치는 건 " + B("상승궁 " + zr.ko) + "의 공기예요. " + RISING[r]);
+    } else {
+      p1.push("태어난 시간을 몰라 상승궁은 태양 자리로 대신한 솔라 차트 기준이에요. 그래서 첫인상과 타고난 중심이 " + B(zr.ko) + "로 겹쳐 나타나요. " + RISING[r]);
+    }
+    p1.push("조금 더 가까워지면 상승궁 뒤에 숨은 " + B("태양 " + zs.ko) + "가 드러나요. " + SUN_CORE[s] + " " + SUN_GIFT[s]);
+    p1.push("그리고 혼자 있을 때 진짜 마음을 움직이는 건 " + B("달 " + zm.ko) + "예요. " + zm.moon + " " + MOON_NEED[m]);
+    p1.push("정리하면 사람들에게는 " + B(EL_PERSON[zr.element]) + " 사람으로 비치고, 마음속에는 " + B(EL_INNER[zm.element]) + " 자리해요.");
+    blocks.push({
+      no: "01", accent: "#b0791f", title: "첫인상과 진짜 나",
+      tags: ["상승궁 " + zr.ko + (comp.timeKnown ? "" : " (솔라 기준)"), "태양 " + zs.ko, "달 " + zm.ko],
+      html: p1.join(" ")
+    });
+
+    /* ② 에너지의 방향 */
+    var elOrder = ["fire", "earth", "air", "water"];
+    var maxE = -1, minE = 99, maxKs = [], minKs = [];
+    elOrder.forEach(function (k) {
+      var v = comp.elements[k];
+      if (v > maxE) { maxE = v; maxKs = [k]; } else if (v === maxE) maxKs.push(k);
+      if (v < minE) { minE = v; minKs = [k]; } else if (v === minE) minKs.push(k);
+    });
+    var maxName = maxKs.map(function (k) { return EL_LABEL[k].ko; }).join("·");
+    var minName = minKs.map(function (k) { return EL_LABEL[k].ko; }).join("·");
+    var p2 = [];
+    p2.push("10개 행성의 별자리를 세어 보면 " + B(maxName + " 기운") + "이 " + maxE + "개로 가장 많아요. " + maxKs.map(function (k) { return EL_STRONG[k]; }).join(" "));
+    var mdOrder = ["cardinal", "fixed", "mutable"];
+    var mdMax = -1, mdKs = [];
+    mdOrder.forEach(function (k) { var v = comp.modalities[k]; if (v > mdMax) { mdMax = v; mdKs = [k]; } else if (v === mdMax) mdKs.push(k); });
+    var mdNames = mdKs.map(function (k) { return MOD_LABEL[k].ko; }).join("·");
+    var mdTotal = comp.modalities.cardinal + comp.modalities.fixed + comp.modalities.mutable;
+    var mdPc = Math.round(mdMax / mdTotal * 100);
+    p2.push("3양식에서는 " + B(mdNames + " 양식") + "이 " + mdMax + "개(" + mdPc + "%)로 앞서요. " + mdKs.map(function (k) { return MOD_PACE[k]; }).join(" "));
+    p2.push("반대로 " + B(minName + " 기운") + "은 " + minE + "개" + (minE === 0 ? "로 이 차트에는 하나도 없어요. " : "로 가장 적어요. ") + minKs.map(function (k) { return EL_WEAK[k]; }).join(" "));
+    p2.push("실전 페이스 조절 팁 — " + maxKs.map(function (k) { return EL_PACE[k]; }).join(" "));
+    blocks.push({
+      no: "02", accent: EL_COLORS[maxKs[0]].deep, title: "에너지의 방향",
+      tags: ["가장 강한 원소 " + maxName + " " + maxE + "개", "가장 적은 원소 " + minName + " " + minE + "개", mdNames + " 양식 " + mdPc + "%"],
+      html: p2.join(" ")
+    });
+
+    /* ③ 일·관계·성향이 몰린 무대 */
+    var hCount = [];
+    for (var hi = 0; hi < 12; hi++) hCount.push(0);
+    comp.points.forEach(function (p) { hCount[p.house - 1]++; });
+    var hMax = 0;
+    hCount.forEach(function (v) { if (v > hMax) hMax = v; });
+    var topHs = [];
+    hCount.forEach(function (v, i) { if (v === hMax && v > 0) topHs.push(i + 1); });
+    function namesIn(h) { return comp.points.filter(function (p) { return p.house === h; }).map(function (p) { return p.ko; }).join(" · "); }
+    var p3 = [];
+    if (topHs.length === 1) {
+      var th = topHs[0];
+      p3.push("10개 행성을 하우스별로 나눠 보면 가장 많은 " + hMax + "개의 행성이 " + B(th + "하우스(" + HOUSE_MEANING[th - 1] + ")") + "에 모여 있어요. 여기에 모인 행성은 " + namesIn(th) + ", 총 " + hMax + "개예요. 여기가 이 사람이 에너지를 가장 많이 쓰는 삶의 무대예요.");
+      p3.push(HOUSE_TEXT[th - 1]);
+    } else {
+      p3.push("10개 행성을 하우스별로 나눠 보면 " + topHs.map(function (h) { return B(h + "하우스(" + HOUSE_MEANING[h - 1] + ")"); }).join(", ") + "에 각각 " + hMax + "개씩 가장 많이 모여 있어요. " + topHs.map(function (h) { return h + "하우스에는 " + namesIn(h); }).join(", ") + "이 자리해요.");
+      p3.push(HOUSE_TEXT[topHs[0] - 1]);
+      if (topHs.length > 1) p3.push("에너지가 " + HOUSE_MEANING[topHs[0] - 1] + jP(HOUSE_MEANING[topHs[0] - 1], "과", "와") + " " + HOUSE_MEANING[topHs[1] - 1] + " 두 무대에 나뉘어 있어, 한쪽에만 몰두하기보다 둘의 균형을 맞출 때 가장 편안해요.");
+    }
+    if (comp.timeKnown && comp.mc !== null) {
+      var mcSign = Math.floor(comp.mc / 30), zmc = Z[mcSign];
+      var in10 = comp.points.filter(function (p) { return p.house === 10; });
+      var mcTxt = "하늘 꼭대기를 가리키는 MC는 " + B(zmc.ko) + " 자리에 있어요. 사회에서 보여 주는 이미지와 커리어는 " + B(SIGN_CAREER[mcSign]) + "로 드러나요.";
+      if (in10.length) {
+        if (topHs.indexOf(10) !== -1) mcTxt += " 게다가 10하우스(일·명예)가 가장 붐비는 무대라, 일과 사회 활동에서 내 이름이 오래 남아요.";
+        else mcTxt += " 10하우스(일·명예)에는 " + in10.map(function (p) { return p.ko; }).join(" · ") + ", 총 " + in10.length + "개 행성이 자리해 일과 사회 활동에서 존재감이 또렷해요.";
+      } else mcTxt += " 10하우스(일·명예)에는 행성이 없어서, MC가 가리키는 결을 살릴 때 일과 명예가 차분히 쌓여요.";
+      p3.push(mcTxt);
+    } else {
+      p3.push("태어난 시간을 몰라 하우스는 정오 기준 솔라 차트(1하우스 = 태양 자리)로 계산했어요. 실제 태어난 시각을 알면 삶의 무대가 달라질 수 있어요.");
+    }
+    blocks.push({
+      no: "03", accent: "#4f46b8", title: "일·관계·성향이 몰린 무대",
+      tags: ["가장 많은 무대 " + topHs.map(function (h) { return h + "하우스"; }).join("·") + " " + hMax + "개", (comp.timeKnown && comp.mc !== null) ? "MC " + Z[Math.floor(comp.mc / 30)].ko : "솔라 차트 기준"],
+      html: p3.join(" ")
+    });
+
+    /* ④ 내 안의 핵심 시너지와 긴장 */
+    var p4 = [];
+    var aspList = comp.aspects || [];
+    var tenseKeys = { square: 1, opposition: 1 }, softKeys = { trine: 1, sextile: 1 };
+    if (!aspList.length) {
+      p4.push("이번 차트에는 기준 오차 안에 드는 주요 각도가 없어요. 행성들이 각자 자기 자리에 독립적으로 흩어져 움직이는 비교적 편안한 배치예요. 한 가지에 얽매이지 않고 유연하게 가는 대신, 스스로 목표와 마감을 만들어 주면 성장이 빨라져요.");
+    } else {
+      var t1 = aspList[0];
+      var A1 = comp.points[t1.a], B1 = comp.points[t1.b];
+      p4.push("가장 또렷하게 작용하는 각도는 오차 " + t1.orb.toFixed(1) + "°의 " + B(A1.ko + "–" + B1.ko + " " + t1.ko + " " + t1.angle + "°") + "예요. " + aspectReading(t1, comp, { narrative: true }).html);
+      if (aspList.length > 1) {
+        var t2 = aspList[1];
+        var A2 = comp.points[t2.a], B2 = comp.points[t2.b];
+        p4.push("두 번째로 또렷한 건 오차 " + t2.orb.toFixed(1) + "°의 " + B(A2.ko + "–" + B2.ko + " " + t2.ko + " " + t2.angle + "°") + "예요. " + aspectReading(t2, comp, { narrative: true }).html);
+      }
+      var nTense = aspList.filter(function (x) { return tenseKeys[x.key]; }).length;
+      var nSoft = aspList.filter(function (x) { return softKeys[x.key]; }).length;
+      var nConj = aspList.filter(function (x) { return x.key === "conjunction"; }).length;
+      if (nTense && nSoft) {
+        p4.push("부드럽게 흐르는 시너지 " + nSoft + "개와 긴장을 밀어 주는 각도 " + nTense + "개가 함께 있어요. 재능만으로 편하게 가기보다, 긴장이 주는 답답함을 운동·공부·새로운 시도로 풀어낼 때 성장의 속도가 붙어요.");
+      } else if (nSoft || nConj) {
+        p4.push("이번 차트는 부드럽게 이어지는 각이 중심이에요. 타고난 재능이 자연스럽게 흐르니, 편한 곳에 머물지 않도록 스스로 작은 목표와 마감을 만들어 보세요.");
+      } else {
+        p4.push("이번 차트에는 팽팽한 긴장의 각이 중심이에요. 처음에는 답답하게 느껴질 수 있지만, 이 긴장을 목표나 취미로 풀어내면 누구보다 단단한 추진력이 돼요.");
+      }
+    }
+    var tag4 = aspList.length ? [comp.points[aspList[0].a].ko + "–" + comp.points[aspList[0].b].ko + " " + aspList[0].ko + " " + aspList[0].angle + "°", "오차 " + aspList[0].orb.toFixed(1) + "°"] : ["기준 오차 안에 드는 각도 없음"];
+    blocks.push({
+      no: "04", accent: aspList.length ? aspList[0].color : "#8b93a2", title: "내 안의 핵심 시너지와 긴장",
+      tags: tag4,
+      html: p4.join(" ")
+    });
+
+    blocks.forEach(function (b) { b.text = b.html.replace(/<\/?b>/g, ""); });
+    return { title: "한눈에 읽는 내 출생 차트 종합 리포트", blocks: blocks };
+  }
+
+  function narrativeHTML(comp) {
+    var n = narrative(comp);
+    var blocks = n.blocks.map(function (b) {
+      return '<article class="rd-block">' +
+        '<div class="rd-top"><span class="rd-idx" style="background:' + b.accent + '">' + b.no + '</span><h5 class="rd-title">' + b.title + '</h5></div>' +
+        '<div class="rd-tags">' + b.tags.map(function (t, i) { return '<span' + (i === 0 ? ' class="hi"' : '') + '>' + t + '</span>'; }).join("") + '</div>' +
+        '<p class="rd-p">' + b.html + '</p>' +
+      '</article>';
+    }).join("");
+    return '<div class="reading" aria-labelledby="rd-h">' +
+      '<div class="rd-head">' +
+        '<span class="rd-kicker">READING · 초보자용 종합 리포트</span>' +
+        '<h4 id="rd-h">한눈에 읽는 내 출생 차트 <em>종합 리포트</em></h4>' +
+        '<p class="rd-lede">휠만 보고는 알기 어려운 이야기를 실제로 계산된 별자리·원소·하우스·각도를 조합해 네 문단으로 풀어 드려요. 점성술을 처음 봐도 위에서부터 차례로 읽으면 돼요.</p>' +
+      '</div>' +
+      blocks +
+    '</div>';
+  }
+
+  function narrativeText(comp) {
+    var n = narrative(comp);
+    return n.blocks.map(function (b) { return "【" + b.no + " " + b.title + "】 " + b.text; }).join("\n");
+  }
 
   var EL_COLORS = {
     fire: { bg: "#FDECE4", soft: "#FFF7F3", line: "#E7957A", deep: "#C26A4B", ink: "#8A452E" },
@@ -189,11 +781,16 @@
   };
 
   var ASPECT_DEFS = [
-    { key: "conjunction", ko: "합", en: "Conjunction", sym: "☌", angle: 0, orb: 8, color: "#D9A441", tone: "융합", text: "두 기운이 한데 뭉쳐 한 방향으로 강하게 드러나는 각이에요." },
-    { key: "sextile", ko: "육합", en: "Sextile", sym: "⚹", angle: 60, orb: 5, color: "#3E9E8C", tone: "기회", text: "서로 도와 기회를 여는 부드러운 각이에요." },
-    { key: "square", ko: "사각", en: "Square", sym: "□", angle: 90, orb: 7, color: "#DB7A63", tone: "긴장", text: "부딪히며 성장을 밀어내는 긴장의 각이에요." },
-    { key: "trine", ko: "삼각", en: "Trine", sym: "△", angle: 120, orb: 7, color: "#5C7BE0", tone: "재능", text: "타고난 재능처럼 자연스럽게 흐르는 각이에요." },
-    { key: "opposition", ko: "충", en: "Opposition", sym: "☍", angle: 180, orb: 8, color: "#C76B99", tone: "균형", text: "양쪽 사이에서 균형을 찾게 하는 마주보는 각이에요." }
+    { key: "conjunction", ko: "합", en: "Conjunction", sym: "\u260C", angle: 0, orb: 8, color: "#D9A441", tone: "\uC735\uD569",
+      text: "\uB450 \uAE30\uC6B4\uC774 \uD55C\uC790\uB9AC\uC5D0 \uACB9\uCCD0 \uD558\uB098\uB85C \uBB49\uCE5C \u2018\uC735\uD569\u2019\uC758 \uAC01\uC774\uC5D0\uC694. \uAC19\uC740 \uBC29\uD5A5\uC744 \uAC00\uB9AC\uCF1C \uAC1C\uC131\uC774 \uB69C\uB837\uD558\uACE0 \uACB0\uC815\uC774 \uBE60\uB77C\uC694." },
+    { key: "sextile", ko: "\uC721\uD569", en: "Sextile", sym: "\u26B9", angle: 60, orb: 5, color: "#3E9E8C", tone: "\uAE30\uD68C",
+      text: "\uC11C\uB85C \uB2E4\uB978 \uB450 \uAE30\uC6B4\uC774 \uBD80\uB4DC\uB7FD\uAC8C \uC190\uC744 \uB0B4\uBC00\uC5B4 \uAE30\uD68C\uB97C \uC5EC\uB294 \u2018\uB2C8\uC2A4\uD55C \uC2DC\uB108\uC9C0\u2019\uC758 \uAC01\uC774\uC5D0\uC694. \uAD73\uC774 \uC560\uC4F0\uC9C0 \uC54A\uC544\uB3C4 \uB3C4\uC6C0\uC744 \uC8FC\uACE0\uBC1B\uC544\uC694." },
+    { key: "square", ko: "\uC0AC\uAC01", en: "Square", sym: "\u25A1", angle: 90, orb: 7, color: "#DB7A63", tone: "\uAE34\uC7A5",
+      text: "\uC11C\uB85C \uB2E4\uB978 \uB450 \uAE30\uC6B4\uC774 \uD321\uD321\uD558\uAC8C \uBD80\uB52A\uD600 \uC131\uC7A5\uC744 \uBC00\uC5B4\uB0B4\uB294 \u2018\uAE34\uC7A5\u2019\uC758 \uAC01\uC774\uC5D0\uC694. \uD3B8\uD558\uAC8C \uD750\uB974\uB294 \uAC01\uC740 \uC544\uB2C8\uC9C0\uB9CC, \uC774 \uAE34\uC7A5 \uB355\uBD84\uC5D0 \uC758\uC2DD\uC801\uC73C\uB85C \uB178\uB825\uD558\uAC8C \uB418\uC5B4\uC694." },
+    { key: "trine", ko: "\uC0BC\uAC01", en: "Trine", sym: "\u25B3", angle: 120, orb: 7, color: "#5C7BE0", tone: "\uC7AC\uB2A5",
+      text: "\uAC19\uC740 \uC6D0\uC18C\uC758 \uAE30\uC6B4\uC774 \uC790\uC5F0\uC2A4\uB7FD\uAC8C \uC774\uC5B4\uC838 \uD0C0\uACE0\uB09C \uC7AC\uB2A5\uCC98\uB7FC \uD750\uB974\uB294 \u2018\uC2DC\uB108\uC9C0\u2019\uC758 \uAC01\uC774\uC5D0\uC694. \uB178\uB825\uD558\uC9C0 \uC54A\uC544\uB3C4 \uC220\uC220 \uD480\uB9AC\uB294 \uD3B8\uC548\uD55C \uD798\uC774\uC5D0\uC694." },
+    { key: "opposition", ko: "\uCDA9", en: "Opposition", sym: "\u260D", angle: 180, orb: 8, color: "#C76B99", tone: "\uADE0\uD615",
+      text: "\uC815\uBC18\uB300 \uC790\uB9AC\uC5D0 \uC120 \uB450 \uAE30\uC6B4\uC774 \uC11C\uB85C\uB97C \uB2F9\uAE30\uBA70 \uADE0\uD615\uC744 \uCC3E\uAC8C \uD558\uB294 \u2018\uB300\uB9BD\uACFC \uC870\uD654\u2019\uC758 \uAC01\uC774\uC5D0\uC694. \uB450 \uB9C8\uC74C \uC0AC\uC774\uC5D0\uC11C \uC654\uB2E4 \uAC14\uB2E4 \uD558\uB2E4 \uBCF4\uB2C8 \uC2DC\uC57C\uAC00 \uB113\uC5B4\uC838\uC694." }
   ];
 
   /* ---------------- 별자리 연결선 (실제 별자리 모양 기반 좌표, 0~100 상자) ---------------- */
@@ -325,7 +922,7 @@
     var glyphBadge = "";
     if (opt.badge !== false) {
       glyphBadge = '<g transform="translate(6 94)"><circle cx="10" cy="10" r="10" fill="#ffffff" stroke="' + c.line + '" stroke-width="1" opacity="0.95"/>' +
-        '<text x="10" y="11" text-anchor="middle" dominant-baseline="central" font-size="12" fill="' + c.deep + '" font-family="\'Hahmlet\',\'Noto Serif CJK KR\',serif">' + Z.glyph + '</text></g>';
+        '<g transform="translate(4 4) scale(0.5)" fill="none" stroke="' + c.deep + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + ZICON[idx] + '</g></g>';
     }
     return '<svg class="cst-svg" viewBox="' + vb + '" role="img" aria-label="' + escapeAttr(Z.ko + " 별자리 연결선 일러스트") + '" xmlns="http://www.w3.org/2000/svg">' +
       '<defs>' +
@@ -345,10 +942,10 @@
     '</svg>';
   }
 
-  /* ---------------- 네이탈 휠 차트 SVG ---------------- */
+  /* ---------------- 네이탈 휠 차트 SVG (v5: SVG 별자리 기호 + 한글 별칭 + 한글 중심 라벨) ---------------- */
   function wheelSVG(comp) {
     var S = 460, C = 230;
-    var R_OUT = 214, R_SIGN_IN = 178, R_GLYPH = 142, R_ASPECT = 104;
+    var R_OUT = 224, R_SIGN_IN = 174, R_GLYPH = 141, R_ASPECT = 102;
     var asc = comp.asc;
     var ZODIAC = window.CozyWest.ZODIAC;
 
@@ -358,17 +955,16 @@
     function sector(l1, l2, r1, r2) {
       return "M " + pt(r1, l1) + " L " + pt(r2, l1) + " A " + r2 + " " + r2 + " 0 0 0 " + pt(r2, l2) + " L " + pt(r1, l2) + " A " + r1 + " " + r1 + " 0 0 1 " + pt(r1, l1) + " Z";
     }
-    function polar(r, a) { return [C + r * Math.cos(a * RAD), C + r * Math.sin(a * RAD)]; }
 
     var s = "";
-    s += '<svg class="wheel-svg" viewBox="0 0 460 460" role="img" aria-label="출생 순간의 별자리 12궁·행성 위치·각도가 그려진 원형 출생 차트" xmlns="http://www.w3.org/2000/svg">';
+    s += '<svg class="wheel-svg" viewBox="0 0 460 460" role="img" aria-label="출생 순간의 별자리 12궁·행성 위치·각도가 그려진 원형 출생 차트. 바깥 고리에 별자리 기호와 한글 이름이 함께 표시됩니다." xmlns="http://www.w3.org/2000/svg">';
     s += '<defs>' +
       '<radialGradient id="whBg" cx="50%" cy="44%" r="66%"><stop offset="0%" stop-color="#ffffff"/><stop offset="70%" stop-color="#f8f9fe"/><stop offset="100%" stop-color="#eef1fa"/></radialGradient>' +
       '<radialGradient id="whCore" cx="42%" cy="34%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#eef0fb"/></radialGradient>' +
       '</defs>';
     s += '<circle cx="' + C + '" cy="' + C + '" r="' + R_OUT + '" fill="url(#whBg)"/>';
 
-    /* 12별자리 세그먼트 */
+    /* 12별자리 세그먼트 + SVG 기호 + 한글 별칭 */
     for (var i = 0; i < 12; i++) {
       var Z = ZODIAC[i];
       var col = EL_COLORS[Z.element];
@@ -376,12 +972,15 @@
       s += '<path d="' + sector(l1, l2, R_SIGN_IN, R_OUT) + '" fill="' + col.bg + '" stroke="' + col.bg + '" stroke-width="0.4"/>';
       /* 5° · 10° 눈금 */
       for (var t = 0; t < 30; t += 5) {
-        var llen = (t % 10 === 0) ? 6.5 : 3.4;
-        var p1 = xy(R_OUT - 0.5, l1 + t), p2 = xy(R_OUT - 0.5 - llen, l1 + t);
-        s += '<line x1="' + p1[0].toFixed(2) + '" y1="' + p1[1].toFixed(2) + '" x2="' + p2[0].toFixed(2) + '" y2="' + p2[1].toFixed(2) + '" stroke="' + col.deep + '" stroke-width="' + (t % 10 === 0 ? 1 : 0.7) + '" opacity="' + (t % 10 === 0 ? 0.42 : 0.28) + '"/>';
+        var llen = (t % 10 === 0) ? 5.2 : 2.6;
+        var p1 = xy(R_OUT - 0.6, l1 + t), p2 = xy(R_OUT - 0.6 - llen, l1 + t);
+        s += '<line x1="' + p1[0].toFixed(2) + '" y1="' + p1[1].toFixed(2) + '" x2="' + p2[0].toFixed(2) + '" y2="' + p2[1].toFixed(2) + '" stroke="' + col.deep + '" stroke-width="' + (t % 10 === 0 ? 1 : 0.7) + '" opacity="' + (t % 10 === 0 ? 0.42 : 0.26) + '"/>';
       }
-      var gp = xy(195.5, l1 + 15);
-      s += '<text x="' + gp[0].toFixed(2) + '" y="' + (gp[1] + 1).toFixed(2) + '" text-anchor="middle" dominant-baseline="central" font-size="24" fill="' + col.deep + '" font-family="\'Hahmlet\',\'Noto Serif CJK KR\',serif">' + Z.glyph + '</text>';
+      var mid = l1 + 15;
+      var gp = xy(205.8, mid);
+      s += wheelZIcon(i, gp[0], gp[1], 21.6, col.deep, 2.05);
+      var lp = xy(184.4, mid);
+      s += '<text x="' + lp[0].toFixed(2) + '" y="' + (lp[1] + 0.4).toFixed(2) + '" text-anchor="middle" dominant-baseline="central" font-size="10.9" font-weight="800" fill="' + col.ink + '" letter-spacing="-0.02em" font-family="\'Pretendard\',\'Apple SD Gothic Neo\',\'Malgun Gothic\',sans-serif">' + SIGN_SHORT[i] + '</text>';
     }
     /* 경계선 */
     for (var j = 0; j < 12; j++) {
@@ -410,14 +1009,11 @@
       var maxOrb = ({ conjunction: 8, sextile: 5, square: 7, trine: 7, opposition: 8 })[as.key] || 7;
       var op = 0.3 + 0.48 * (1 - as.orb / maxOrb);
       if (as.key === "conjunction") {
-        var arcFrom = as.a < as.b ? Math.min(A.lon, B.lon) : A.lon;
         // 두 별의 황경 사이 짧은 호 (황경 차 ≤ 8°)
         var lo = A.lon, hi = B.lon;
         if (rev(hi - lo) > 180) { var tmp = lo; lo = hi; hi = tmp; }
-        var pA = xy(166, lo), pB = xy(166, hi);
-        var span = rev(hi - lo);
-        var largeArc = span > 180 ? 1 : 0;
-        aspSvg += '<path d="M ' + pA[0].toFixed(2) + ' ' + pA[1].toFixed(2) + ' A 166 166 0 0 0 ' + pB[0].toFixed(2) + ' ' + pB[1].toFixed(2) + '" fill="none" stroke="' + as.color + '" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="2 3.5" opacity="' + op.toFixed(2) + '"/>';
+        var pA = xy(164, lo), pB = xy(164, hi);
+        aspSvg += '<path d="M ' + pA[0].toFixed(2) + ' ' + pA[1].toFixed(2) + ' A 164 164 0 0 0 ' + pB[0].toFixed(2) + ' ' + pB[1].toFixed(2) + '" fill="none" stroke="' + as.color + '" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="2 3.5" opacity="' + op.toFixed(2) + '"/>';
       } else {
         var q1 = xy(R_ASPECT, A.lon), q2 = xy(R_ASPECT, B.lon);
         aspSvg += '<line x1="' + q1[0].toFixed(2) + '" y1="' + q1[1].toFixed(2) + '" x2="' + q2[0].toFixed(2) + '" y2="' + q2[1].toFixed(2) + '" stroke="' + as.color + '" stroke-width="' + (1.1 + 0.5 * (1 - as.orb / maxOrb)).toFixed(2) + '" stroke-linecap="round" opacity="' + op.toFixed(2) + '"/>';
@@ -428,13 +1024,13 @@
     /* 하우스 번호 (안쪽 원 가장자리) */
     for (var hn = 0; hn < 12; hn++) {
       var hm = comp.cusps[hn] + 15;
-      var np = xy(94, hm);
+      var np = xy(92.5, hm);
       s += '<text x="' + np[0].toFixed(2) + '" y="' + np[1].toFixed(2) + '" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="#9aa4b8" font-family="\'Pretendard\',sans-serif">' + (hn + 1) + '</text>';
     }
 
     /* 행성 겹침 방지 */
     var lons = comp.points.map(function (p) { return p.lon; });
-    var minGap = 11.4;
+    var minGap = 11.6;
     var idx = lons.map(function (_, i2) { return i2; }).sort(function (a2, b2) { return lons[a2] - lons[b2]; });
     var pos = idx.map(function (i3) { return lons[i3]; });
     for (var it = 0; it < 160; it++) {
@@ -457,7 +1053,7 @@
     comp.points.forEach(function (p, pi) {
       var col = EL_COLORS[p.element];
       /* 실제 도수 틱 */
-      var t1 = xy(R_SIGN_IN, p.lon), t2 = xy(R_SIGN_IN - 5.5, p.lon), td = xy(R_SIGN_IN - 8.2, p.lon);
+      var t1 = xy(R_SIGN_IN, p.lon), t2 = xy(R_SIGN_IN - 5.0, p.lon), td = xy(R_SIGN_IN - 7.8, p.lon);
       s += '<line x1="' + t1[0].toFixed(2) + '" y1="' + t1[1].toFixed(2) + '" x2="' + t2[0].toFixed(2) + '" y2="' + t2[1].toFixed(2) + '" stroke="' + col.deep + '" stroke-width="1.7" stroke-linecap="round"/>';
       s += '<circle cx="' + td[0].toFixed(2) + '" cy="' + td[1].toFixed(2) + '" r="1.7" fill="' + col.deep + '"/>';
       /* 행성 마커 */
@@ -471,7 +1067,7 @@
 
     /* ASC · MC 축 라벨 */
     function pill(lon, label, dark) {
-      var pp = xy(167, lon);
+      var pp = xy(163, lon);
       var w = 15 + label.length * 6.9;
       return '<g><rect x="' + (pp[0] - w / 2).toFixed(2) + '" y="' + (pp[1] - 8.4).toFixed(2) + '" width="' + w.toFixed(2) + '" height="16.8" rx="8.4" fill="' + (dark ? "#4f46b8" : "#ffffff") + '" stroke="' + (dark ? "#4f46b8" : "rgba(79,70,184,.45)") + '" stroke-width="1"/>' +
         '<text x="' + pp[0].toFixed(2) + '" y="' + (pp[1] + 0.4).toFixed(2) + '" text-anchor="middle" dominant-baseline="central" font-size="9.4" font-weight="700" letter-spacing="0.4" fill="' + (dark ? "#ffffff" : "#37318f") + '" font-family="\'JetBrains Mono\',monospace">' + label + '</text></g>';
@@ -485,12 +1081,20 @@
       s += pill(comp.asc, "SOLAR 1H", true);
     }
 
-    /* 중심 메달 */
-    var sunC = EL_COLORS[ZODIAC[comp.sunSign].element] ? "#C99A3E" : "#C99A3E";
-    s += '<circle cx="' + C + '" cy="' + C + '" r="29" fill="url(#whCore)" stroke="rgba(79,70,184,.28)" stroke-width="1"/>';
-    s += '<line x1="' + (C - 15) + '" y1="' + C + '" x2="' + (C + 15) + '" y2="' + C + '" stroke="rgba(27,34,51,.12)" stroke-width="0.8"/>';
-    s += '<text x="' + C + '" y="' + (C - 9) + '" text-anchor="middle" dominant-baseline="central" font-size="17" fill="#B58428" font-family="\'Hahmlet\',serif">' + ZODIAC[comp.sunSign].glyph + '</text>';
-    s += '<text x="' + C + '" y="' + (C + 9.5) + '" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#4f46b8" font-family="\'Hahmlet\',serif">' + ZODIAC[comp.moonSign].glyph + '</text>';
+    /* 중심 메달: 기호만 두지 않고 ‘태양 천칭 / 달 게’처럼 한글로 바로 읽히게 */
+    var CR = 46;
+    s += '<circle cx="' + C + '" cy="' + C + '" r="' + CR + '" fill="url(#whCore)" stroke="rgba(79,70,184,.28)" stroke-width="1"/>';
+    s += '<line x1="' + (C - 26) + '" y1="' + C + '" x2="' + (C + 26) + '" y2="' + C + '" stroke="rgba(27,34,51,.10)" stroke-width="0.8"/>';
+    function centerRow(label, y, iconFn, color) {
+      var fs = 12.2, iconS = 13, gap = 2.6, w = 0;
+      for (var ci = 0; ci < label.length; ci++) w += (label.charAt(ci) === " " ? fs * 0.32 : fs);
+      var x0 = C - (iconS + gap + w) / 2;
+      var out = iconFn(x0 + iconS / 2, y, iconS, color);
+      out += '<text x="' + (x0 + iconS + gap).toFixed(2) + '" y="' + (y + 0.5).toFixed(2) + '" text-anchor="start" dominant-baseline="central" font-size="' + fs + '" font-weight="800" fill="#1b2233" letter-spacing="-0.02em" font-family="\'Pretendard\',\'Apple SD Gothic Neo\',\'Malgun Gothic\',sans-serif">' + label + '</text>';
+      return out;
+    }
+    s += centerRow("태양 " + SIGN_SHORT[comp.sunSign], C - 10.5, wheelSunIcon, "#B58428");
+    s += centerRow("달 " + SIGN_SHORT[comp.moonSign], C + 10.5, wheelMoonIcon, "#4f46b8");
 
     /* 바깥 테두리 */
     s += '<circle cx="' + C + '" cy="' + C + '" r="' + R_OUT + '" fill="none" stroke="rgba(27,34,51,.2)" stroke-width="1.3"/>';
@@ -595,6 +1199,15 @@
     elementsHTML: elementsHTML,
     modalitiesHTML: modalitiesHTML,
     constellationSVG: constellationSVG,
+    /* v5: SVG 별자리 기호·한글 별칭·종합 리포트·풍부한 풀이 */
+    SIGN_SHORT: SIGN_SHORT,
+    ZICON: ZICON,
+    zodiacIcon: zodiacIcon,
+    planetReading: planetReading,
+    aspectReading: aspectReading,
+    narrative: narrative,
+    narrativeHTML: narrativeHTML,
+    narrativeText: narrativeText,
     /* 검증용 원시 함수 */
     _raw: { jdUt: jdUt, gmst: gmst, rawLons: rawLons, sunLon: sunLon, moonLon: moonLon }
   };

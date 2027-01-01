@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F7FA">
+<title>책 취향 추천 테스트 · 30초 인생책 찾기 | 코지 테스트 랩</title>
+<meta name="description" content="30초면 끝나는 책 취향 추천 테스트. 지금 마음 컨디션과 독서 취향 6문항을 고르면 실제 도서 28권 중 내게 딱 맞는 인생책 1순위와 대안 3권, 한 줄 추천 이유와 함께 읽을 책·독서 팁·어울리는 음료까지 알려 드려요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="코지 테스트 랩">
+<meta property="og:title" content="책 취향 추천 테스트 · 30초 인생책 찾기">
+<meta property="og:description" content="6문항으로 찾는 오늘의 인생책 — 실제 도서 28권 중 1순위 한 권과 대안 3권, 독서 팁과 어울리는 음료까지.">
+<meta property="og:url" content="https://jrumj27.github.io/book-match.html">
+<link rel="stylesheet" href="assets/cozy-v2.css">
+<style>
+  :root{
+    --bg:#F5F7FA; --card:#FFFFFF; --card-2:#F7F9FE; --card-3:#F1F4FB;
+    --ink:#181B22; --ink-2:#5E6776; --ink-3:#8B93A2;
+    --gold:#5B6CFF; --violet:#7A5CFF; --cyan:#10B389; --rose:#F0507A; --amber:#F59E0B;
+    --line:rgba(24,27,34,.10); --line-soft:rgba(24,27,34,.07);
+    --radius:22px;
+    --font-display:'Hahmlet','Nanum Myeongjo','AppleMyungjo','Apple SD Gothic Neo',Georgia,serif;
+    --font-body:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    --font-label:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    color-scheme:light;
+  }
+  /* 장르별 소프트파스텔 팔레트 */
+  [data-g="novel"]  {--g1:#5B6CFF; --g2:#9AA6FF; --g3:#EEF1FF; --gt:#3F4FD8;}
+  [data-g="essay"]  {--g1:#DE6689; --g2:#F5A3B9; --g3:#FFF0F5; --gt:#BE4468;}
+  [data-g="human"]  {--g1:#7A5CFF; --g2:#AD9BFF; --g3:#F1EEFF; --gt:#5B44D6;}
+  [data-g="biz"]    {--g1:#0E9C7D; --g2:#63CDB3; --g3:#E6F8F2; --gt:#0A7A63;}
+  [data-g="mystery"]{--g1:#D86E37; --g2:#F1A87D; --g3:#FFF1E8; --gt:#AE511B;}
+  [data-g="scifi"]  {--g1:#2B8AC2; --g2:#84C5EB; --g3:#E8F5FD; --gt:#1B6A99;}
+
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{
+    position:relative;
+    min-height:100dvh;
+    padding:calc(18px + env(safe-area-inset-top)) 14px calc(34px + env(safe-area-inset-bottom));
+    background-color:var(--bg);
+    background-image:radial-gradient(96% 34% at 50% 0%, #EEF3FF 0%, rgba(245,247,250,0) 72%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:16px; line-height:1.65; letter-spacing:-0.005em;
+    word-break:keep-all;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{position:relative; z-index:1; max-width:560px; margin:0 auto;}
+  .sheet{
+    position:relative;
+    border:1px solid var(--line);
+    border-radius:24px;
+    background:
+      linear-gradient(180deg, rgba(122,92,255,.07), rgba(122,92,255,0) 20%),
+      linear-gradient(180deg, var(--card) 0%, var(--card-3) 100%);
+    box-shadow:0 18px 44px -30px rgba(24,27,34,.28), 0 1px 2px rgba(24,27,34,.04);
+    overflow:hidden;
+  }
+  .sheet::before{
+    content:""; position:absolute; inset:7px; border:1px solid rgba(91,108,255,.13);
+    border-radius:18px; pointer-events:none; z-index:2;
+  }
+  .sheet-fx{
+    position:absolute; top:0; left:0; right:0; height:3px; z-index:3; pointer-events:none;
+    background:linear-gradient(90deg, rgba(91,108,255,0) 0%, #5B6CFF 20%, #7A5CFF 50%, #FF6899 78%, rgba(255,104,153,0) 100%);
+    opacity:.9;
+  }
+  .inner{padding:20px 20px 26px; position:relative; z-index:1;}
+
+  /* ---------- nav ---------- */
+  .sitenav{
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+    padding-bottom:13px; margin-bottom:20px;
+    border-bottom:1px solid var(--line-soft);
+    font-family:var(--font-label); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--ink-2);
+  }
+  .sitenav a{color:var(--gold); text-decoration:none; white-space:nowrap;}
+  .sitenav a:hover{color:#181B22;}
+  .sitenav .brand{color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+
+  /* ---------- screens ---------- */
+  .screen{display:none;}
+  .screen.on{display:block; animation:fade .4s ease both;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+  @keyframes rise{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  @keyframes pop{0%{opacity:0; transform:scale(.94) rotate(-3deg);} 60%{opacity:1; transform:scale(1.01) rotate(-2deg);} 100%{opacity:1; transform:scale(1) rotate(-3deg);}}
+
+  /* ---------- start ---------- */
+  .kicker{
+    font-family:var(--font-label); font-size:10px; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--gold); text-align:center; margin-bottom:10px;
+  }
+  .title{
+    font-family:var(--font-display); font-weight:400; font-size:28px; line-height:1.36;
+    letter-spacing:-0.01em; text-align:center; margin:0 0 12px; color:var(--ink);
+  }
+  .title em{
+    font-style:normal;
+    background:linear-gradient(100deg, #5B6CFF 0%, #7A5CFF 46%, #FF6899 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .title .l1{
+    display:block; font-family:var(--font-label); font-size:11px; letter-spacing:.14em;
+    color:var(--ink-2); margin-bottom:9px; background:none; -webkit-text-fill-color:var(--ink-2);
+  }
+  .hero{display:flex; justify-content:center; margin:0 0 6px;}
+  .hero svg{width:min(232px, 72vw); height:auto; display:block; animation:floaty 7s ease-in-out infinite;}
+  @media (prefers-reduced-motion: reduce){.hero svg{animation:none;}}
+  .lead{
+    text-align:center; font-size:13.5px; line-height:1.72; color:var(--ink-2);
+    margin:0 auto 16px; max-width:27em;
+  }
+  .lead b{color:var(--ink); font-weight:700;}
+  .facts{
+    display:flex; justify-content:center; align-items:center; gap:8px; flex-wrap:wrap;
+    font-family:var(--font-label); font-size:10.5px; letter-spacing:.03em; color:var(--ink-2);
+    margin-bottom:20px;
+  }
+  .facts span{
+    padding:4px 9px; border-radius:99px; background:rgba(91,108,255,.08); border:1px solid rgba(91,108,255,.16);
+    white-space:nowrap;
+  }
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:block; width:100%; border:1px solid rgba(91,108,255,.5); cursor:pointer;
+    padding:15px 18px; border-radius:14px;
+    background:linear-gradient(135deg, #6C7BFF 0%, #5B6CFF 55%, #4C5FE0 100%);
+    color:#fff; font-family:var(--font-body); font-size:15.5px; font-weight:700; letter-spacing:.02em;
+    box-shadow:0 14px 32px -16px rgba(122,92,255,.95), inset 0 1px 0 rgba(255,255,255,.18);
+    transition:transform .16s ease, box-shadow .16s ease, filter .16s ease;
+  }
+  .btn:hover{transform:translateY(-1px); filter:brightness(1.08);}
+  .btn:active{transform:translateY(0);}
+  .btn[hidden]{display:none !important;}
+  .btn.ghost{
+    background:rgba(24,27,34,.03); color:var(--gold); border-color:var(--line);
+    box-shadow:none; font-weight:600;
+  }
+  .btn.ghost:hover{background:rgba(91,108,255,.09); border-color:#7A5CFF;}
+  .btn.small{padding:12px 14px; font-size:13.5px; border-radius:12px;}
+  .lastbtn{
+    display:block; width:100%; margin-top:9px; padding:11px;
+    background:none; border:1px dashed var(--line); border-radius:12px;
+    color:var(--ink-2); font-family:var(--font-body); font-size:12.5px; letter-spacing:-0.01em; cursor:pointer;
+  }
+  .lastbtn b{color:var(--gold); font-weight:700;}
+  .lastbtn:hover{color:var(--gold); border-color:#7A5CFF;}
+  .lastbtn[hidden]{display:none;}
+
+  /* ---------- ads ---------- */
+  .adslot{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+    margin:20px 0 4px; padding:14px 12px; min-height:72px;
+    border:1px dashed rgba(91,108,255,.26); border-radius:12px;
+    background:repeating-linear-gradient(45deg, rgba(122,92,255,.05) 0 6px, rgba(122,92,255,0) 6px 13px);
+    text-align:center;
+  }
+  .adslot[hidden]{display:none !important;}
+  #quizAdA, #quizAdB{margin:2px 0 18px;}
+  .ad-tag{
+    font-family:var(--font-label); font-size:8.5px; letter-spacing:.2em; color:var(--violet);
+    border:1px solid rgba(91,108,255,.28); border-radius:4px; padding:1px 5px;
+  }
+  .ad-txt{font-size:10.5px; color:var(--ink-3); letter-spacing:.01em;}
+
+  /* ---------- quiz ---------- */
+  .quiz-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px;}
+  .back{
+    background:none; border:1px solid var(--line-soft); border-radius:99px;
+    color:var(--ink-2); font-family:inherit; font-size:12px; padding:6px 12px; cursor:pointer;
+    transition:color .15s, border-color .15s;
+  }
+  .back:hover{color:var(--gold); border-color:var(--line);}
+  .back[disabled]{opacity:.35; cursor:default;}
+  .stepno{font-family:var(--font-label); font-size:11px; letter-spacing:.16em; color:var(--gold);}
+  .track{height:4px; border-radius:99px; background:rgba(24,27,34,.08); overflow:hidden; margin-bottom:22px;}
+  .fill{
+    height:100%; width:0; border-radius:99px;
+    background:linear-gradient(90deg, var(--violet), var(--cyan));
+    box-shadow:0 0 12px rgba(122,92,255,.7);
+    transition:width .38s cubic-bezier(.4,0,.2,1);
+  }
+  .stage.anim{animation:rise .32s cubic-bezier(.2,.8,.3,1) both;}
+  .q-label{
+    display:flex; align-items:center; gap:8px; margin-bottom:9px;
+    font-family:var(--font-label); font-size:9.5px; letter-spacing:.18em; color:var(--ink-3);
+  }
+  .cat-chip{
+    font-family:var(--font-body); font-size:10.5px; letter-spacing:0; padding:2px 9px; border-radius:99px;
+    border:1px solid rgba(122,92,255,.4); color:#4C5FE0; background:rgba(122,92,255,.10);
+  }
+  .q-text{
+    font-family:var(--font-display); font-weight:400; font-size:20px; line-height:1.5;
+    color:var(--ink); margin:0 0 18px;
+  }
+  .opts{display:grid; gap:9px;}
+  .opt{
+    display:flex; align-items:flex-start; gap:11px; width:100%; text-align:left;
+    padding:13px 14px; border-radius:15px; cursor:pointer;
+    border:1px solid rgba(24,27,34,.12); background:rgba(255,255,255,.74);
+    color:var(--ink); font-family:inherit; font-size:14.5px; line-height:1.45;
+    transition:border-color .15s, background .15s, transform .15s, box-shadow .15s;
+  }
+  .opt .ltr{
+    flex:0 0 22px; height:22px; margin-top:1px; border-radius:50%;
+    display:grid; place-items:center;
+    border:1px solid rgba(91,108,255,.45); color:var(--gold);
+    font-family:var(--font-label); font-size:10.5px; line-height:1;
+    background:rgba(91,108,255,.06);
+  }
+  .opt .otxt{display:flex; flex-direction:column; gap:2px; min-width:0;}
+  .opt .ot{font-weight:700; letter-spacing:-.01em;}
+  .opt .os{font-size:12px; color:var(--ink-3); line-height:1.45;}
+  .opt:hover{border-color:rgba(122,92,255,.75); background:rgba(122,92,255,.10); transform:translateY(-1px);}
+  .opt.sel{
+    border-color:rgba(91,108,255,.85); background:linear-gradient(135deg, rgba(91,108,255,.14), rgba(122,92,255,.08));
+    box-shadow:0 10px 24px -18px rgba(91,108,255,.9);
+  }
+  .opt.sel .ltr{background:var(--gold); color:#fff; border-color:var(--gold);}
+
+  /* ---------- result ---------- */
+  .res-head{text-align:center; padding:2px 0 0;}
+  .cover-wrap{display:flex; justify-content:center; margin:4px 0 16px; padding:6px 0 4px;}
+  .cover{
+    position:relative; width:148px; height:208px; flex:0 0 auto;
+    border-radius:5px 12px 12px 5px;
+    background:linear-gradient(155deg, var(--g2) 0%, var(--g1) 72%);
+    box-shadow:0 24px 34px -22px rgba(24,27,34,.6), inset 0 1px 0 rgba(255,255,255,.4);
+    padding:16px 14px 12px 23px; text-align:left; color:#fff;
+    display:flex; flex-direction:column;
+    transform:rotate(-3deg);
+    animation:pop .55s cubic-bezier(.2,.8,.3,1) both;
+  }
+  .cover::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:11px;
+    border-radius:5px 0 0 5px;
+    background:linear-gradient(90deg, rgba(0,0,0,.22), rgba(255,255,255,.10) 62%, rgba(0,0,0,.06));
+  }
+  .cover::after{
+    content:""; position:absolute; inset:6px 6px 6px 15px; border:1px solid rgba(255,255,255,.34);
+    border-radius:3px 8px 8px 3px; pointer-events:none;
+  }
+  .cover-series{font-family:var(--font-label); font-size:7px; letter-spacing:.16em; opacity:.86; padding-right:14px;}
+  .cover-title{
+    font-family:var(--font-display); font-weight:400; font-size:19px; line-height:1.26;
+    letter-spacing:-.01em; margin-top:10px; text-shadow:0 1px 1px rgba(0,0,0,.14);
+    display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  .cover.sm .cover-title{font-size:16.5px;}
+  .cover.xs .cover-title{font-size:14px; line-height:1.3;}
+  .cover-author{font-size:10.5px; margin-top:auto; opacity:.94; letter-spacing:-.01em; line-height:1.4;}
+  .cover-imprint{font-family:var(--font-label); font-size:6.5px; letter-spacing:.2em; opacity:.72; margin-top:5px;}
+  .cover-ribbon{
+    position:absolute; right:9px; top:-3px; width:10px; height:28px;
+    background:linear-gradient(180deg,#FFD166,#F5B942);
+    clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);
+    box-shadow:0 2px 4px rgba(0,0,0,.14);
+  }
+  .res-cat{
+    display:inline-block; font-size:11px; letter-spacing:.01em; font-weight:700;
+    color:var(--gt); padding:4px 11px; border-radius:99px;
+    border:1px solid rgba(24,27,34,.08); background:var(--g3);
+  }
+  .res-name{
+    font-family:var(--font-display); font-weight:400; font-size:25px; line-height:1.34;
+    margin:9px 0 5px; color:var(--ink); letter-spacing:-.01em;
+  }
+  .res-author{margin:0; font-size:13px; color:var(--ink-2); letter-spacing:-.005em;}
+  .match{
+    display:inline-flex; align-items:baseline; gap:6px; margin:13px 0 0;
+    padding:6px 14px 5px; border-radius:99px;
+    border:1px solid rgba(91,108,255,.3); background:rgba(91,108,255,.08);
+    font-size:12.5px; font-weight:600; color:#4C5FE0;
+  }
+  .match b{font-family:var(--font-display); font-weight:400; font-size:20px; line-height:1; color:#4C5FE0;}
+  .match b i{font-style:normal; font-family:var(--font-body); font-size:12.5px; font-weight:700; margin-left:0; vertical-align:1px;}
+  .taste-chips{display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:12px;}
+  .chip{
+    font-size:11px; padding:3px 9px; border-radius:99px;
+    color:var(--ink-2); background:rgba(24,27,34,.04); border:1px solid var(--line-soft);
+  }
+
+  .block{
+    margin-top:14px; padding:15px 16px 16px; border-radius:18px;
+    border:1px solid var(--line-soft);
+    background:linear-gradient(180deg, #FFFFFF 0%, var(--card-2) 100%);
+    box-shadow:0 14px 30px -28px rgba(24,27,34,.3);
+  }
+  .block .k{
+    font-family:var(--font-label); font-size:9.5px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:8px; display:block;
+  }
+  .block.one-line{
+    margin-top:16px; padding:18px 17px;
+    border-color:rgba(24,27,34,.06);
+    background:linear-gradient(135deg, var(--g3) 0%, #FFFFFF 78%);
+  }
+  .block.one-line .k{color:var(--gt);}
+  .block.one-line p{
+    margin:0; font-family:var(--font-display); font-weight:400; font-size:18px; line-height:1.55;
+    color:var(--ink); letter-spacing:-.01em;
+  }
+  .block h3{
+    margin:0 0 7px; font-family:var(--font-body); font-size:14px; font-weight:800; letter-spacing:-.02em;
+    color:var(--ink); display:flex; align-items:center; gap:7px;
+  }
+  .block h3::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--gold); flex:0 0 auto;}
+  .block p{margin:0; font-size:13.5px; line-height:1.78; color:var(--ink-2);}
+  .block p b{color:var(--ink); font-weight:700;}
+
+  .duo{display:grid; grid-template-columns:1fr; gap:10px; margin-top:14px;}
+  .mini-card{
+    padding:14px 15px; border-radius:16px; border:1px solid var(--line-soft);
+    background:linear-gradient(180deg,#FFFFFF 0%, var(--card-2) 100%);
+  }
+  .mini-card .k{
+    font-family:var(--font-label); font-size:9.5px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:6px; display:block;
+  }
+  .mini-card .v{font-size:14px; font-weight:700; color:var(--ink); line-height:1.5; letter-spacing:-.01em;}
+  .mini-card.warm{background:linear-gradient(135deg,#FFF8EC 0%, #FFFFFF 82%);}
+  .mini-card.warm .k{color:#C7831F;}
+  .kw-row{display:flex; flex-wrap:wrap; gap:7px; margin-top:14px;}
+  .kw{
+    font-size:12px; font-weight:600; padding:5px 11px; border-radius:99px;
+    color:var(--gt); background:var(--g3); border:1px solid rgba(24,27,34,.06);
+  }
+
+  /* 대안 3권 */
+  .alts{margin-top:22px;}
+  .alts-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:10px;}
+  .alts-title{font-size:15px; font-weight:800; letter-spacing:-.03em; color:var(--ink);}
+  .alts-en{font-family:var(--font-label); font-size:8.5px; letter-spacing:.16em; color:var(--ink-3);}
+  .alt-list{display:flex; flex-direction:column; gap:9px;}
+  .alt{
+    display:flex; align-items:center; gap:12px; padding:11px 12px;
+    border-radius:16px; border:1px solid var(--line-soft); background:#FFFFFF;
+    box-shadow:0 14px 28px -26px rgba(24,27,34,.34);
+  }
+  .alt-cover{
+    position:relative; flex:0 0 auto; width:46px; height:64px; border-radius:3px 7px 7px 3px;
+    background:linear-gradient(155deg, var(--g2) 0%, var(--g1) 76%);
+    color:#fff; padding:6px 4px 5px 9px; display:flex; flex-direction:column;
+    box-shadow:0 8px 14px -10px rgba(24,27,34,.5), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .alt-cover::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:5px; border-radius:3px 0 0 3px;
+    background:linear-gradient(90deg, rgba(0,0,0,.2), rgba(255,255,255,.08));
+  }
+  .alt-cover b{
+    font-family:var(--font-display); font-weight:400; font-size:8px; line-height:1.25;
+    overflow:hidden; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical;
+  }
+  .alt-body{min-width:0; flex:1 1 auto;}
+  .alt-k{font-family:var(--font-label); font-size:8px; letter-spacing:.16em; color:var(--ink-3);}
+  .alt-name{font-size:14.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.4; margin-top:1px;}
+  .alt-meta{font-size:11.5px; color:var(--ink-3); line-height:1.5;}
+  .alt-why{font-size:12px; color:var(--ink-2); line-height:1.55; margin-top:3px;}
+
+  /* 요약 & 복사 */
+  .receipt{
+    margin-top:18px; padding:14px 15px; border-radius:18px;
+    border:1px solid var(--line); background:linear-gradient(180deg,#FFFFFF 0%, var(--card-2) 100%);
+  }
+  .receipt .k{
+    font-family:var(--font-label); font-size:9.5px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--ink-3); margin-bottom:8px; display:block;
+  }
+  .receipt pre{
+    margin:0; white-space:pre-wrap; word-break:break-word;
+    font-family:var(--font-body); font-size:12.5px; line-height:1.72; color:var(--ink-2);
+  }
+  .copy-row{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:14px;}
+  .res-actions{margin-top:12px;}
+  .tip{text-align:center; font-size:11px; color:var(--ink-3); margin:10px 0 0; line-height:1.6;}
+
+  /* 다른 테스트 */
+  .recs{margin-top:22px;}
+  .recs-title{font-family:var(--font-label); font-size:9.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-3); margin-bottom:9px; text-align:center;}
+  .recs-grid{display:grid; grid-template-columns:1fr; gap:8px;}
+  .rec{
+    display:flex; align-items:center; gap:10px; padding:11px 13px; text-decoration:none;
+    border:1px solid var(--line-soft); border-radius:14px; background:rgba(255,255,255,.72);
+    transition:border-color .15s, background .15s;
+  }
+  .rec:hover{border-color:rgba(91,108,255,.45); background:rgba(91,108,255,.07);}
+  .rec-ico{flex:0 0 28px; height:28px; display:grid; place-items:center; border-radius:9px; background:rgba(122,92,255,.13); font-size:14px;}
+  .rec-body{min-width:0;}
+  .rec-body b{display:block; font-size:12.5px; color:var(--ink); font-weight:600; line-height:1.4;}
+  .rec-body span{display:block; font-size:10.5px; color:var(--ink-3); line-height:1.4;}
+  .rec-arrow{margin-left:auto; color:var(--violet); font-size:13px;}
+
+  .foot{
+    margin:26px 0 0; padding-top:16px; border-top:1px solid var(--line-soft);
+    text-align:center; font-size:10.5px; line-height:1.9; color:var(--ink-3);
+  }
+  .foot b{color:var(--ink-2); font-weight:600;}
+  .foot a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid rgba(24,27,34,.3);}
+  .foot a:hover{color:var(--gold); border-color:var(--violet);}
+
+  .toast{
+    position:fixed; left:50%; bottom:26px; transform:translate(-50%, 20px);
+    padding:11px 20px; border-radius:99px; z-index:50; pointer-events:none;
+    background:rgba(24,27,34,.96); border:1px solid rgba(91,108,255,.5); color:#FFFFFF;
+    font-size:12.5px; letter-spacing:.02em;
+    box-shadow:0 12px 32px -12px rgba(24,27,34,.16);
+    opacity:0; transition:opacity .25s ease, transform .25s ease;
+  }
+  .toast.on{opacity:1; transform:translate(-50%, 0);}
+
+  @media (max-width:380px){
+    .title{font-size:25px;}
+    .q-text{font-size:18px;}
+    .copy-row{grid-template-columns:1fr;}
+    .res-name{font-size:22.5px;}
+    .inner{padding:18px 16px 24px;}
+  }
+  @media (min-width:700px){
+    body{padding-top:34px; padding-bottom:46px;}
+    .page{max-width:600px;}
+    .inner{padding:26px 30px 32px;}
+    .title{font-size:33px;}
+    .q-text{font-size:21px;}
+    .duo{grid-template-columns:1fr 1fr;}
+    .recs-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001s !important; animation-iteration-count:1 !important; transition-duration:.001s !important;}
+  }
+</style>
+<meta name="google-adsense-account" content="ca-pub-4377727390374183">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4377727390374183" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BS2YC87NZ2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BS2YC87NZ2');
+</script>
+<link rel="canonical" href="https://jrumj27.github.io/book-match.html">
+</head>
+<body>
+
+<div class="page">
+  <div class="sheet">
+    <div class="sheet-fx" aria-hidden="true"></div>
+    <div class="inner">
+
+      <nav class="sitenav" aria-label="사이트 메뉴">
+        <a href="index.html">&larr; 전체 테스트 목록</a>
+        <span class="brand">COZY TEST LAB</span>
+      </nav>
+
+      <!-- ================= START ================= -->
+      <section class="screen on" id="screen-start">
+        <div class="kicker">Book Match &middot; 6 Questions</div>
+        <h1 class="title"><span class="l1">30초면 충분한</span>책 취향 <em>추천</em> 테스트</h1>
+
+        <div class="hero" aria-hidden="true">
+          <svg viewBox="0 0 240 172" role="img" aria-label="책 더미와 펼친 책 일러스트">
+            <defs>
+              <linearGradient id="hblob" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#E7EBFF"/>
+                <stop offset=".55" stop-color="#FFEEF4"/>
+                <stop offset="1" stop-color="#E4F7F1"/>
+              </linearGradient>
+              <linearGradient id="hpage" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFFFFF"/>
+                <stop offset="1" stop-color="#F3F6FF"/>
+              </linearGradient>
+            </defs>
+            <circle cx="120" cy="86" r="76" fill="url(#hblob)" opacity=".92"/>
+            <circle cx="120" cy="86" r="60" fill="none" stroke="#5B6CFF" stroke-opacity=".16" stroke-dasharray="3 6"/>
+            <ellipse cx="120" cy="152" rx="70" ry="7" fill="#181B22" opacity=".07"/>
+
+            <!-- 책 더미 -->
+            <rect x="46" y="128" width="148" height="22" rx="7" fill="#E4F7F1" stroke="#A6E1D1" stroke-width="1.4"/>
+            <rect x="168" y="131" width="22" height="16" rx="3" fill="#FFFFFF" opacity=".8"/>
+            <path d="M52 139 h108" stroke="#BCE9DD" stroke-width="1.6" stroke-linecap="round"/>
+
+            <rect x="58" y="108" width="126" height="20" rx="7" fill="#FFEEF4" stroke="#F5BFD2" stroke-width="1.4"/>
+            <rect x="62" y="114" width="70" height="3.4" rx="1.7" fill="#FFFFFF" opacity=".9"/>
+            <path d="M156 108 v26 l5.5 -6 5.5 6 v-26z" fill="#FFD166" stroke="#F0BA45" stroke-width="1"/>
+
+            <rect x="46" y="90" width="148" height="18" rx="7" fill="#E7EBFF" stroke="#BCC8FF" stroke-width="1.4"/>
+            <rect x="54" y="96" width="44" height="3.4" rx="1.7" fill="#FFFFFF" opacity=".95"/>
+
+            <!-- 펼친 책 -->
+            <path d="M120 88 C104 76 82 74 58 80 L58 46 C82 40 104 42 120 54 Z" fill="url(#hpage)" stroke="#B4C1FF" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M120 88 C136 76 158 74 182 80 L182 46 C158 40 136 42 120 54 Z" fill="url(#hpage)" stroke="#B4C1FF" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M66 56 C82 52 99 54 112 61" stroke="#D6DEFA" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            <path d="M66 64 C82 60 99 62 112 69" stroke="#D6DEFA" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            <path d="M128 61 C141 54 158 52 174 56" stroke="#D6DEFA" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            <path d="M128 69 C141 62 158 60 174 64" stroke="#D6DEFA" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            <path d="M120 54 V88" stroke="#B4C1FF" stroke-width="1.6" stroke-linecap="round"/>
+
+            <!-- 반짝이 -->
+            <path d="M36 40 l2.4 5.4 5.4 2.4 -5.4 2.4 -2.4 5.4 -2.4 -5.4 -5.4 -2.4 5.4 -2.4z" fill="#7A5CFF" opacity=".72"/>
+            <path d="M200 32 l1.8 4.1 4.1 1.8 -4.1 1.8 -1.8 4.1 -1.8 -4.1 -4.1 -1.8 4.1 -1.8z" fill="#F59E0B" opacity=".72"/>
+            <path d="M208 112 l1.5 3.4 3.4 1.5 -3.4 1.5 -1.5 3.4 -1.5 -3.4 -3.4 -1.5 3.4 -1.5z" fill="#10B389" opacity=".7"/>
+            <circle cx="28" cy="104" r="2.2" fill="#F0507A" opacity=".55"/>
+            <circle cx="196" cy="72" r="1.8" fill="#5B6CFF" opacity=".55"/>
+            <circle cx="40" cy="72" r="1.4" fill="#10B389" opacity=".5"/>
+          </svg>
+        </div>
+
+        <p class="lead">
+          지금 마음에 맞는 책 한 권,<br>6문항이면 찾아 드려요.<br><b>실제 도서 28권</b> 중 인생책 1순위와 대안 3권까지.
+        </p>
+
+        <div class="facts">
+          <span>총 6문항</span><span>약 30초</span><span>실제 도서 28권</span><span>대안 3권</span>
+        </div>
+
+        <button class="btn" id="startBtn" type="button">테스트 시작하기</button>
+        <button class="lastbtn" id="lastBtn" type="button" hidden></button>
+
+        <!-- ===== ① 시작 화면 하단 AD 자리 ===== -->
+        <div class="adslot" id="startAd">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">시작 화면 하단 광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+          <!-- 애드센스 승인 후, 이 자리에 &lt;ins class="adsbygoogle" ...&gt; 광고 코드를 붙여넣으세요 -->
+        </div>
+      </section>
+
+      <!-- ================= QUIZ ================= -->
+      <section class="screen" id="screen-quiz">
+        <div class="quiz-top">
+          <button class="back" id="backBtn" type="button" aria-label="이전 문항">&lsaquo; 이전</button>
+          <span class="stepno" id="stepNo">Q 01 / 06</span>
+        </div>
+        <div class="track"><div class="fill" id="fill"></div></div>
+
+        <!-- ===== ② Q2~3 사이 AD 자리 ===== -->
+        <div class="adslot" id="quizAdA" hidden>
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+        </div>
+        <!-- ===== ③ Q5~6 사이 AD 자리 ===== -->
+        <div class="adslot" id="quizAdB" hidden>
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+        </div>
+
+        <div class="stage" id="stage">
+          <div class="q-label"><span id="qLabel">QUESTION 01</span><span class="cat-chip" id="qCat">마음</span></div>
+          <h2 class="q-text" id="qText"></h2>
+          <div class="opts" id="opts"></div>
+        </div>
+      </section>
+
+      <!-- ================= RESULT ================= -->
+      <section class="screen" id="screen-result">
+        <div class="res-head">
+          <div class="kicker">Your Book Match</div>
+          <div class="cover-wrap">
+            <div class="cover" id="resCover">
+              <span class="cover-series">COZY LIBRARY</span>
+              <span class="cover-title" id="coverTitle"></span>
+              <span class="cover-author" id="coverAuthor"></span>
+              <span class="cover-imprint">COZY TEST LAB EDITION</span>
+              <span class="cover-ribbon" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="res-cat" id="resCat"></div>
+          <h2 class="res-name" id="resName"></h2>
+          <p class="res-author" id="resAuthor"></p>
+          <div class="match">취향 일치도 <b><span id="resMatch">0</span><i>%</i></b></div>
+          <div class="taste-chips" id="resChips"></div>
+        </div>
+
+        <!-- ===== ④ 결과 상단 AD 자리 ===== -->
+        <div class="adslot" id="resultTopAd">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">결과 상단 광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+        </div>
+
+        <div class="block one-line">
+          <span class="k">One Line</span>
+          <p id="resOne"></p>
+        </div>
+
+        <div class="block">
+          <h3>왜 이 책이 맞나요</h3>
+          <p id="resWhy"></p>
+        </div>
+
+        <div class="duo">
+          <div class="mini-card">
+            <span class="k">Next Book</span>
+            <div class="v" id="resNext"></div>
+          </div>
+          <div class="mini-card warm">
+            <span class="k">Best Drink</span>
+            <div class="v" id="resDrink"></div>
+          </div>
+        </div>
+
+        <div class="block">
+          <h3>이렇게 읽어 보세요</h3>
+          <p id="resTip"></p>
+        </div>
+
+        <div class="kw-row" id="resKw" aria-label="이 책의 키워드"></div>
+
+        <div class="alts" aria-label="대안 책 추천">
+          <div class="alts-head">
+            <h3 class="alts-title">이런 책도 잘 맞아요</h3>
+            <span class="alts-en">ALT 3 PICKS</span>
+          </div>
+          <div class="alt-list" id="altList"></div>
+        </div>
+
+        <div class="receipt">
+          <span class="k">Result Summary</span>
+          <pre id="resSummary"></pre>
+        </div>
+        <div class="copy-row">
+          <button class="btn ghost small" id="copyBtn" type="button">결과 복사</button>
+          <button class="btn ghost small" id="shareBtn" type="button">공유하기</button>
+        </div>
+        <p class="tip">📚 결과를 복사해 카톡 &middot; 스레드 &middot; 인스타 스토리에 붙여넣으면 끝.</p>
+
+        <div class="res-actions">
+          <button class="btn" id="retryBtn" type="button">다른 취향으로 다시 하기</button>
+        </div>
+
+        <!-- ===== ⑤ 결과 하단 AD 자리 ===== -->
+        <div class="adslot" id="resultAd">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">결과 하단 광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+        </div>
+
+        <div class="recs" aria-label="다른 테스트 추천">
+          <div class="recs-title">다른 테스트도 해보기</div>
+          <div class="recs-grid">
+            <a class="rec" href="wine-match.html">
+              <span class="rec-ico" aria-hidden="true">🍷</span>
+              <span class="rec-body"><b>와인 소믈리에 추천 테스트</b><span>오늘의 한 병 찾기 · 30초</span></span>
+              <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="rec" href="whiskey-match.html">
+              <span class="rec-ico" aria-hidden="true">🥃</span>
+              <span class="rec-body"><b>위스키 바텐더 추천 테스트</b><span>내 입맛에 맞는 한 잔 · 30초</span></span>
+              <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="rec" href="meal-match.html">
+              <span class="rec-ico" aria-hidden="true">🍚</span>
+              <span class="rec-body"><b>점메추·저메추 테스트</b><span>오늘 뭐 먹지? · 30초</span></span>
+              <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="rec" href="travel-dna.html">
+              <span class="rec-ico" aria-hidden="true">✈️</span>
+              <span class="rec-body"><b>2027 여행지 DNA 테스트</b><span>내 여행 성향과 닮은 여행지</span></span>
+              <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 테스트 안내 · 해석 포인트 · FAQ (정적 콘텐츠) ===== -->
+<section class="gz" aria-labelledby="gz-title">
+  <span class="gz-kicker">TEST GUIDE · 이 테스트 안내</span>
+  <h2 id="gz-title">책 취향 추천 테스트 — 이 테스트 안내</h2>
+  <p>지금 마음 컨디션, 좋아하는 장르, 오늘 쓸 수 있는 독서 시간, 끌리는 문장의 결, 배경·분위기, 독서 목적까지 6문항을 고르면 <b>실제 출간된 도서 28권</b> 중 내 취향에 가장 가까운 한 권을 찾아 주는 테스트예요.</p>
+  <p>결과 화면에는 1순위 인생책과 함께 읽으면 좋은 다음 책, 어울리는 음료, 독서 팁, 이 책의 키워드, 대안 추천 3권이 담겨요.</p>
+  <p class="gz-extra-text">추천 도서는 소설·에세이·인문·심리·경제·자기계발·미스터리·스릴러·SF·판타지까지 한국과 해외의 베스트셀러·스테디셀러를 고르게 담았어요. 모든 책은 실제 출간 도서이며, 저자와 출판사 정보도 실제와 같아요. 책을 고르는 기준은 ‘취향 점수’를 계산한 참고용 추천이라, 결과가 마음에 들지 않으면 다른 선택으로 다시 해 보아도 좋아요.</p>
+  <h3>해석 포인트</h3>
+  <ul><li>장르를 고르면 그 장르 안에서 마음·호흡·문장·배경·목적이 잘 맞는 책을 우선으로 골라요.</li><li>취향 일치도는 6문항의 선택이 책의 성향과 얼마나 겹치는지 계산한 점수예요.</li><li>‘오래 곱씹는 장편’과 ‘가볍게 1~2시간’처럼 호흡이 다르면 같은 장르에서도 추천이 달라져요.</li><li>대안 3권은 1순위 다음으로 점수가 높은 책이에요. 한 권을 고르기 어렵다면 대안부터 읽어 보세요.</li></ul>
+  <h3>자주 묻는 질문 (FAQ)</h3>
+  <dl class="gz-faq"><dt>추천은 어떻게 정하나요?</dt><dd>6문항에서 고른 키워드와 각 책의 성향 점수를 더해 가장 높은 책을 1순위로, 다음 세 권을 대안으로 보여 드려요.</dd><dt>책 제목과 저자가 실제인가요?</dt><dd>네, 모두 실제로 출간된 책이에요. 출판사는 국내 출간판 기준이에요.</dd><dt>같은 답을 고르면 결과가 같은가요?</dt><dd>네, 같은 선택에는 항상 같은 책이 나와요. 답을 바꾸면 추천도 달라져요.</dd><dt>결과가 저장되나요?</dt><dd>아니요. 응답과 결과는 브라우저 안에서만 계산되고 서버에 저장되지 않아요. 다만 이 기기에서 ‘지난번 추천 다시 보기’를 위해 결과를 기기에만 잠깐 기억해 둬요.</dd></dl>
+  <div class="gz-links"><a href="guides/index.html">📖 코지 테스트 랩 가이드·칼럼 전체 보기 <span>가이드 읽기</span></a><a href="index.html">✦ 전체 테스트 23종 보기 <span>목록 가기</span></a></div>
+  <p class="gz-note">이 테스트는 재미와 참고를 위한 콘텐츠이며, 결과는 브라우저 안에서만 계산됩니다.</p>
+</section>
+
+<p class="foot">
+        <b>코지 테스트 랩</b> &middot; 재미로 보는 책 취향 추천 테스트 &middot; 응답은 서버에 저장되지 않아요<br>
+        <a href="index.html">전체 테스트</a> &middot; <a href="about.html">사이트 소개</a> &middot; <a href="privacy.html">개인정보처리방침</a> &middot; <a href="guides/index.html">가이드</a> &middot; <a href="terms.html">이용약관</a>
+      </p>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사했어요!</div>
+
+<noscript>
+  <p style="text-align:center; color:#5E6776; font-size:13px; padding:0 14px 20px;">
+    이 테스트는 자바스크립트가 켜져 있어야 진행됩니다. 브라우저 설정에서 자바스크립트를 허용해 주세요.
+  </p>
+</noscript>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- data : 실제 도서 28권 ---------------- */
+  var BOOKS = [{"id":"chaesik","title":"채식주의자","author":"한강","pub":"창비","g":"novel","gLabel":"소설 · 한국 장편","one":"읽고 나면 오래도록 잊히지 않는, 한강 문학의 정점.","why":"영혜가 육식을 거부하는 순간부터 시점이 세 번 바뀌며 이야기가 깊어져요. 담담한 문장인데 남는 감각은 강렬해서 마음이 복잡할 때 생각을 정리하기 좋아요. 짧은 장편이라 하루나 이틀이면 끝까지 읽혀요.","next":"소년이 온다 — 한강","tip":"시점이 바뀔 때마다 ‘지금 누가 말하고 있나’를 먼저 확인하면 훨씬 또렷하게 읽혀요.","drink":"따뜻한 녹차 한 잔 — 여운을 가라앉히는 쓴맛","kw":["묵직한 질문","시점 전환","긴 여운"],"w":{"q1":{"expand":3,"dopa":1},"q2":{"novel":3},"q3":{"light":1,"day":2,"long":3},"q4":{"sharp":3,"warm":1},"q5":{"kr":3,"city":1},"q6":{"insight":3,"talk":2,"comfort":1}}},{"id":"sonyeon","title":"소년이 온다","author":"한강","pub":"창비","g":"novel","gLabel":"소설 · 한국 장편","one":"기억해야 할 이름들을 가장 다정한 문장으로 남긴 소설.","why":"그날을 겪은 소년 동호와 그를 지켜본 사람들의 목소리가 번갈아 나와요. 무거운 이야기인데 문장이 따뜻해서 슬픔보다 사람이 먼저 남아요. 사람과 마음에 대해 오래 생각해 보고 싶은 날 잘 맞아요.","next":"채식주의자 — 한강","tip":"등장인물 이름을 메모해 두고 읽으면 시점이 바뀔 때 길을 잃지 않아요.","drink":"따뜻한 보리차 — 천천히 식히며 읽기 좋은 온도","kw":["기억","다정함","목소리"],"w":{"q1":{"expand":3,"heal":2},"q2":{"novel":3},"q3":{"light":1,"day":3,"long":2},"q4":{"warm":2,"sharp":2},"q5":{"kr":3,"city":1},"q6":{"comfort":2,"insight":3,"talk":3}}},{"id":"pyeonuijeom","title":"불편한 편의점","author":"김호연","pub":"나무옆의자","g":"novel","gLabel":"소설 · 한국 장편","one":"지친 하루 끝에 한 모금처럼 읽히는 따뜻한 소설.","why":"청파동 골목 편의점에 알바생으로 들어온 독고에게 사람들이 하나둘 마음을 열어요. 웃기다가 코끝이 시큰해지는 장면이 번갈아 와서 1~2시간이면 훅 지나가요. 기분 전환이 필요할 때 가장 안전한 선택이에요.","next":"달러구트 꿈 백화점 — 이미예","tip":"등장인물이 하나 늘 때마다 편의점 진열대에 놓일 물건을 상상해 보면 더 재밌어요.","drink":"바닐라 라떼 — 야식 라면 옆에 두고 싶은 달콤함","kw":["골목","따뜻함","치유"],"w":{"q1":{"heal":3,"dopa":1},"q2":{"novel":3},"q3":{"light":3,"day":2},"q4":{"warm":3,"wit":2},"q5":{"kr":3,"city":2},"q6":{"refresh":3,"comfort":3}}},{"id":"almond","title":"아몬드","author":"손원평","pub":"다즐링","g":"novel","gLabel":"소설 · 한국 장편","one":"감정을 잘 느끼지 못하는 소년이 사람을 배워 가는 성장 소설.","why":"편도체가 작게 태어난 윤재가 할머니, 곤이와 부딪히며 감정을 배워 가요. 문장이 짧고 속도감이 있어 한 번에 쭉 읽히고, 다 읽고 나면 사람을 대하는 마음이 한결 부드러워져요. 성장 이야기를 좋아한다면 거의 확실한 한 권이에요.","next":"82년생 김지영 — 조남주","tip":"윤재가 ‘이게 무슨 감정일까’ 고민하는 장면마다 잠깐 멈춰 내 대답을 떠올려 보세요.","drink":"아이스 아메리카노 — 속도감 있는 전개와 잘 어울려요","kw":["성장","공감","속도감"],"w":{"q1":{"heal":2,"dopa":2},"q2":{"novel":3},"q3":{"light":3,"day":2},"q4":{"warm":2,"fast":2},"q5":{"kr":3,"city":2},"q6":{"comfort":3,"refresh":2}}},{"id":"82","title":"82년생 김지영","author":"조남주","pub":"민음사","g":"novel","gLabel":"소설 · 한국 장편","one":"한 사람의 인생으로 읽는, 아주 현실적인 한국의 풍경.","why":"김지영이 태어나서 커리어를 접기까지의 시간을 담담히 따라가요. 자극적인 표현 없이 사실만 쌓아 올리는데도 계속 생각하게 되고, 다 읽으면 누군가와 이야기를 나누고 싶어져요. 짧고 가볍게 시작하지만 오래 남는 책이에요.","next":"일의 기쁨과 슬픔 — 장류진","tip":"읽는 동안 떠오르는 주변 사람의 얼굴을 적어 두면 좋은 대화 거리가 돼요.","drink":"산뜻한 레몬 에이드 — 담백한 문장 사이의 청량함","kw":["현실","공감","대화"],"w":{"q1":{"expand":2,"grow":2},"q2":{"novel":3},"q3":{"light":3,"day":1},"q4":{"sharp":2,"wit":1,"warm":1},"q5":{"kr":3,"city":1},"q6":{"insight":2,"talk":3,"comfort":1,"refresh":1}}},{"id":"norway","title":"노르웨이의 숲","author":"무라카미 하루키","pub":"민음사","g":"novel","gLabel":"소설 · 해외 문학","one":"상실을 안고 자라는 청춘을 겨울 숲처럼 조용히 담은 소설.","why":"친구의 죽음 뒤 남겨진 소년이 두 사람 사이를 오가며 사랑과 상실을 배워요. 문장이 서정적이고 장면마다 계절과 음악이 살아 있어서, 해외 배경의 분위기 있는 소설을 찾을 때 잘 맞아요. 분량이 있어 천천히 곱씹으며 읽기 좋아요.","next":"여행의 이유 — 김영하","tip":"등장인물이 흘리는 노래와 책 제목을 찾아 들으며 읽으면 장면이 더 생생해져요.","drink":"위스키 온더락 한 잔 — 겨울밤 장면에 어울리는 온도","kw":["청춘","상실","서정"],"w":{"q1":{"heal":2,"expand":2},"q2":{"novel":3},"q3":{"day":2,"long":3},"q4":{"warm":3,"sharp":1},"q5":{"abroad":2,"city":2},"q6":{"comfort":2,"insight":2,"talk":1}}},{"id":"tteok","title":"죽고 싶지만 떡볶이는 먹고 싶어","author":"백세희","pub":"흔","g":"essay","gLabel":"에세이 · 마음 기록","one":"기분이 가라앉는 날, 1시간이면 마음을 토닥여 주는 에세이.","why":"2년 넘게 기분부전장애를 겪은 저자가 정신과 의사와 나눈 대화를 그대로 담았어요. 뻔한 위로 대신 ‘그럴 수 있어요’라고 말해 주는 문장이 많아서 마음이 얇아진 날 잘 맞아요. 짧은 챕터라 한두 시간이면 다 읽어요.","next":"미움받을 용기 — 기시미 이치로·고가 후미타케","tip":"마음에 걸리는 문장 하나만 밑줄 치고 그 문장만 다시 읽어도 충분해요.","drink":"따뜻한 우유 한 잔 — 자기 전 조용히 읽기 좋아요","kw":["위로","기록","가벼움"],"w":{"q1":{"heal":3,"expand":1},"q2":{"essay":3},"q3":{"light":3},"q4":{"warm":3,"wit":1},"q5":{"kr":3,"city":1},"q6":{"comfort":3,"insight":2}}},{"id":"mal","title":"말의 품격","author":"이기주","pub":"황소북스","g":"essay","gLabel":"에세이 · 언어","one":"한 문장을 고르는 마음가짐을 담은, 부드러운 언어 에세이.","why":"카페에서 우연히 들은 한마디에서 시작해 말의 온도와 품격을 이야기해요. 따뜻한 문장으로 가득하지만 그 안에 ‘어떻게 말할 것인가’라는 날카로운 질문이 있어요. 대화 소재나 교양을 쌓는 데에도 좋아요.","next":"여덟 단어 — 박웅현","tip":"챕터마다 ‘오늘 나는 어떤 말을 했나’를 떠올리며 한 장씩 천천히 넘겨 보세요.","drink":"크림 라떼 — 문장의 온도를 닮은 부드러움","kw":["언어","온도","태도"],"w":{"q1":{"heal":1,"expand":2,"grow":1},"q2":{"essay":3},"q3":{"light":2,"day":2},"q4":{"warm":3,"sharp":1},"q5":{"kr":2,"city":1},"q6":{"talk":3,"comfort":2,"insight":1}}},{"id":"yeohaeng","title":"여행의 이유","author":"김영하","pub":"문학동네","g":"essay","gLabel":"에세이 · 여행","one":"여행이 왜 사람을 바꾸는지 이야기하는, 이국적인 에세이.","why":"소설가 김영하가 여러 도시를 다니며 여행과 글쓰기, 기억에 대해 쓴 산문이에요. 낯선 도시의 공기 같은 문장이 이어져서 앉은 자리에서 해외를 다녀온 느낌을 받아요. 생각을 넓히고 싶거나 여행이 그리운 날 잘 맞아요.","next":"물고기는 존재하지 않는다 — 룰루 밀러","tip":"책에 나온 도시를 지도에서 찾아 보며 읽으면 여행기처럼 읽혀요.","drink":"시트러스 가득한 얼그레이 — 여행지 아침의 향","kw":["여행","사유","이국"],"w":{"q1":{"expand":2,"heal":1},"q2":{"essay":3},"q3":{"day":3,"light":1},"q4":{"warm":2,"sharp":2},"q5":{"abroad":3,"city":2},"q6":{"insight":3,"talk":2,"refresh":1}}},{"id":"fish","title":"물고기는 존재하지 않는다","author":"룰루 밀러","pub":"곰출판","g":"essay","gLabel":"에세이 · 과학","one":"질서에 집착하던 사람이 혼돈 속에서 위로를 찾는 논픽션.","why":"물고기를 가르치려고 수족관을 운영한 아버지와, 그 세계를 다시 정리하려는 딸의 이야기가 과학과 삶을 넘나들어요. 세상이 나를 향해 무언가를 보장해 주지 않는다는 사실이 오히려 위로가 돼요. 바로 옆 사람에게 추천하고 싶어지는 책이에요.","next":"사피엔스 — 유발 하라리","tip":"카오스 이론 부분이 낯설어도 괜찮아요. 넘겨가며 읽어도 다시 돌아오고 싶어져요.","drink":"산뜻한 히비스커스 티 — 붉은 표지 같은 기분","kw":["과학","혼돈","위로"],"w":{"q1":{"expand":3,"heal":1},"q2":{"essay":3,"human":1},"q3":{"day":2,"long":2},"q4":{"sharp":2,"warm":2,"wit":1},"q5":{"abroad":2,"city":1},"q6":{"insight":3,"talk":2,"comfort":1}}},{"id":"sapiens","title":"사피엔스","author":"유발 하라리","pub":"김영사","g":"human","gLabel":"인문 · 역사","one":"인류의 역사를 한 번에 보는 시야를 열어 주는 대표 인문서.","why":"돈, 종교, 국가 같은 ‘이야기’가 인류를 묶어 왔다는 관점 하나로 역사 전체를 다시 그려요. 밤새 이야기할 만한 대화 소재가 계속 쏟아지고, 세계가 어떻게 굴러가는지 생각을 넓혀 줘요. 두껍지만 장이 짧아서 하루 한 장씩 읽기도 좋아요.","next":"호모 데우스 — 유발 하라리","tip":"‘이건 다 상상의 산물이다’라는 문단을 찾아 지금의 제도에 대입해 보세요.","drink":"진한 블랙커피 — 긴 호흡을 받쳐 줄 각성","kw":["인류","시야","교양"],"w":{"q1":{"expand":3},"q2":{"human":3},"q3":{"day":2,"long":3},"q4":{"sharp":3,"wit":1},"q5":{"abroad":1,"city":1},"q6":{"talk":3,"insight":3}}},{"id":"thinking","title":"생각에 관한 생각","author":"대니얼 카너먼","pub":"김영사","g":"human","gLabel":"인문 · 심리","one":"내 판단이 생각보다 자주 틀린다는 사실을 알려 주는 심리학 고전.","why":"노벨경제학상 수상자가 두 가지 사고 체계를 중심으로 사람의 착각을 차분히 해부해요. 어렵게 느껴질 수 있지만 일상 예시가 많아서 ‘아, 내가 이랬지’ 하고 계속 고개가 끄덕여져요. 삶과 일의 판단을 점검하고 싶을 때 잘 맞아요.","next":"넛지 — 리처드 탈러·캐스 선스타인","tip":"한 장씩 읽고 오늘 하루 했던 결정 하나를 대입해 보면 훨씬 잘 남아요.","drink":"묵직한 다크 아메리카노 — 사유에 집중하기 좋은 쓴맛","kw":["심리","판단","집중"],"w":{"q1":{"expand":3,"grow":1},"q2":{"human":3,"biz":1},"q3":{"long":3,"day":1},"q4":{"sharp":3},"q5":{"city":1,"abroad":1},"q6":{"insight":3,"talk":1}}},{"id":"justice","title":"정의란 무엇인가","author":"마이클 샌델","pub":"와이즈베리","g":"human","gLabel":"인문 · 철학","one":"정답 없는 질문들을 놓고 내 생각을 정리하게 하는 철학 수업.","why":"마차 사고, 트롤리 문제 같은 실제 사례로 공리주의부터 자유주의까지 다양한 관점을 펼쳐요. 정답을 알려 주기보다 ‘당신은 왜 그렇게 생각하나’를 계속 묻는 책이라 대화 소재로 아주 좋아요. 뉴스가 궁금해지는 날이라면 더 재미있어요.","next":"생각에 관한 생각 — 대니얼 카너먼","tip":"한 사례를 읽고 내 결론을 먼저 말해 본 다음 책의 해설을 읽어 보세요.","drink":"시원한 청포도 에이드 — 생각이 톡 쏘는 책과 어울려요","kw":["철학","질문","토론"],"w":{"q1":{"expand":3},"q2":{"human":3},"q3":{"day":2,"long":2},"q4":{"sharp":3},"q5":{"city":2,"abroad":1},"q6":{"talk":3,"insight":2}}},{"id":"mium","title":"미움받을 용기","author":"기시미 이치로·고가 후미타케","pub":"인플루엔셜","g":"human","gLabel":"인문 · 심리","one":"타인의 기대에서 해방되는 아들러 심리학을 대화로 풀어낸 책.","why":"청년과 철학자가 ‘누가 내 인생의 과제를 지고 있나’를 두고 토론하는 구성이에요. 관계에서 지칠 때 ‘내 일과 남의 일을 나눈다’는 관점을 주고, 나를 위한 선택을 다시 시작하게 해요. 대화체라 술술 읽혀서 멈추기 힘들어요.","next":"아주 작은 습관의 힘 — 제임스 클리어","tip":"청년의 반박에 일단 ‘맞아, 내가 이렇게 말했지’ 하고 끄덕이며 읽으면 더 재밌어요.","drink":"따뜻한 홍차 — 대화를 오래 나누고 싶은 온기","kw":["아들러","관계","용기"],"w":{"q1":{"grow":3,"heal":2},"q2":{"human":3,"biz":1},"q3":{"light":2,"day":2},"q4":{"sharp":2,"warm":2},"q5":{"abroad":1,"city":2},"q6":{"insight":3,"comfort":2}}},{"id":"camp","title":"죽음의 수용소에서","author":"빅터 E. 프랭클","pub":"청아출판사","g":"human","gLabel":"인문 · 심리","one":"극한의 상황에서도 삶의 의미를 묻는, 얇지만 깊은 고전.","why":"수용소에서의 경험을 바탕으로 ‘인간은 고통 속에서도 태도를 고를 수 있다’는 사유를 담았어요. 분량은 얇지만 오래 곱씹게 되고, 힘든 시기를 지날 때 기댈 만한 관점을 줘요. 삶의 의미를 다시 묻고 싶은 날 잘 맞아요.","next":"총, 균, 쇠 — 재레드 다이아몬드","tip":"한 장만 읽고 그날의 일기에 한두 줄로 옮겨 적으면 오래 남아요.","drink":"따뜻한 캐모마일 — 밤에 천천히 음미하기 좋아요","kw":["의미","태도","고전"],"w":{"q1":{"heal":2,"expand":2,"grow":1},"q2":{"human":3,"essay":1},"q3":{"light":2,"day":2},"q4":{"warm":2,"sharp":2},"q5":{"abroad":2},"q6":{"comfort":3,"insight":3}}},{"id":"money","title":"돈의 심리학","author":"모건 하우절","pub":"인플루엔셜","g":"biz","gLabel":"경제 · 투자","one":"돈은 숫자가 아니라 사람의 행동이라는 사실을 일화로 보여 주는 책.","why":"부자와 가난한 사람들의 선택을 짧은 이야기로 들려주며 ‘충분함의 마법’ 같은 원칙을 알려 줘요. 어렵게 느껴지던 투자와 저축이 행동의 문제로 다가와요. 한 장이 짧아서 퇴근길에 한 챕터씩 읽기 좋아요.","next":"부자 아빠 가난한 아빠 — 로버트 기요사키","tip":"챕터마다 ‘내 행동은 어땠나’를 한 줄 메모해 두면 진짜 내 돈 공부가 돼요.","drink":"묵직한 콜드브루 — 퇴근길에 어울리는 진한 한 잔","kw":["돈","행동","심리"],"w":{"q1":{"grow":3,"expand":2},"q2":{"biz":3},"q3":{"light":2,"day":2},"q4":{"wit":2,"warm":2,"sharp":1},"q5":{"abroad":2,"city":1},"q6":{"insight":3,"talk":2}}},{"id":"habit","title":"아주 작은 습관의 힘","author":"제임스 클리어","pub":"비즈니스북스","g":"biz","gLabel":"자기계발 · 습관","one":"1%의 변화를 쌓아 인생을 바꾸는 가장 현실적인 방법.","why":"목표가 아닌 시스템에 집중하자는 이야기를 재미있는 사례로 풀어내요. 2분 만에 시작하는 작은 습관처럼 오늘 바로 해 볼 게 있어요. 의욕이 떨어졌을 때 다시 시작하기 좋은 책이에요.","next":"그릿 — 앤절라 더크워스","tip":"책에서 멋지다고 느낀 습관 하나를 ‘2분 버전’으로 줄여 오늘 해 보세요.","drink":"아침의 따뜻한 시트러스 티 — 시작하는 기분과 어울려요","kw":["습관","시스템","작은 변화"],"w":{"q1":{"grow":3},"q2":{"biz":3},"q3":{"light":2,"day":2},"q4":{"wit":2,"sharp":1,"fast":1},"q5":{"city":2,"abroad":1},"q6":{"insight":3,"refresh":1}}},{"id":"onething","title":"원씽","author":"게리 켈러·제이 파파산","pub":"비즈니스북스","g":"biz","gLabel":"자기계발 · 생산성","one":"모든 걸 다 하려는 나에게 ‘딱 하나만’을 골라 주는 책.","why":"할 일을 늘리는 법이 아니라 줄이는 법을 알려 줘요. ‘어떤 한 가지를 하면 나머지가 쉬워지거나 불필요해질까?’라는 질문이 책 전체를 관통해요. 속도감 있는 문장이라 하루면 읽고 그날 바로 쓸 수 있어요.","next":"타이탄의 도구들 — 팀 페리스","tip":"읽다 만난 질문을 종이에 적어 당장 해야 할 일에 대입해 보세요.","drink":"탄산 가득한 아메리카노 토닉 — 머리가 맑아지는 속도감","kw":["집중","우선순위","몰입"],"w":{"q1":{"grow":3,"dopa":1},"q2":{"biz":3},"q3":{"light":3},"q4":{"sharp":2,"fast":2,"wit":1},"q5":{"city":2,"abroad":1},"q6":{"insight":3}}},{"id":"grit","title":"그릿","author":"앤절라 더크워스","pub":"비즈니스북스","g":"biz","gLabel":"자기계발 · 성장","one":"재능보다 열정과 끈기가 성공을 만든다는 심리학 연구.","why":"웨스트포인트 생도와 선수들을 연구한 흥미로운 사례가 가득해요. ‘관심 → 연습 → 목적 → 희망’이라는 퍼즐로 끝까지 해내는 힘을 설명해요. 꾸준히 무언가를 이어 가고 싶은 날 잘 맞아요.","next":"아주 작은 습관의 힘 — 제임스 클리어","tip":"책에 나오는 그릿 문항을 내 경험에 맞춰 한 번 점수 매겨 보면 재밌어요.","drink":"바나나 우유 — 꾸준한 운동 후에 어울리는 든든함","kw":["끈기","열정","성장"],"w":{"q1":{"grow":3},"q2":{"biz":3},"q3":{"day":2,"long":1},"q4":{"sharp":2,"warm":1},"q5":{"abroad":2},"q6":{"insight":3}}},{"id":"richdad","title":"부자 아빠 가난한 아빠","author":"로버트 기요사키","pub":"민음인","g":"biz","gLabel":"경제 · 재테크","one":"자산과 부채를 구분하는 돈의 관점을 바꿔 주는 스테디셀러.","why":"두 아빠의 대조를 통해 돈이 돈을 벌게 하는 구조를 알려 줘요. 현금 흐름표 이야기가 짧고 도식적이라 흐름을 잡기 쉬워요. 재테크를 처음 시작하는 날이면 가장 많이 추천하는 입문서예요.","next":"돈의 심리학 — 모건 하우절","tip":"내 수입과 지출을 ‘현금 흐름표’로 한 장 그려 보며 읽으세요.","drink":"아이스 아메리카노 — 첫 투자 계획을 세우는 책상에","kw":["재테크","자산","현금흐름"],"w":{"q1":{"grow":3,"dopa":1},"q2":{"biz":3},"q3":{"light":3,"day":1},"q4":{"wit":2,"fast":2},"q5":{"abroad":2,"city":1},"q6":{"insight":3}}},{"id":"nobody","title":"그리고 아무도 없었다","author":"애거사 크리스티","pub":"황금가지","g":"mystery","gLabel":"미스터리 · 추리","one":"섬에 모인 열 명이 하나둘 사라지는, 추리소설의 교과서.","why":"동요 속 열 명의 이름대로 사건이 하나씩 일어나며 페이지를 넘길 수 없게 만들어요. 증언과 단서가 모두 공정하게 놓여 있어 마지막 반전에서 소름이 돋아요. 한 번에 끊기지 않게 읽히는 몰입형 책이에요.","next":"오리엔트 특급 살인 — 애거사 크리스티","tip":"등장인물 열 명의 이름과 직업을 첫 장에서 메모해 두면 재미가 두 배예요.","drink":"스파이시한 진토닉 — 한밤중 추리에 어울리는 청량함","kw":["밀실","반전","한밤중"],"w":{"q1":{"dopa":3},"q2":{"mystery":3},"q3":{"light":2,"day":2},"q4":{"fast":3,"sharp":2},"q5":{"abroad":3,"city":1},"q6":{"refresh":3,"talk":2}}},{"id":"orient","title":"오리엔트 특급 살인","author":"애거사 크리스티","pub":"황금가지","g":"mystery","gLabel":"미스터리 · 추리","one":"폭설로 멈춘 기차 안, 좁은 객실에서 벌어지는 밀실 추리.","why":"커튼이 걷히자 승객이 한 명 사라지고, 모든 승객이 용의자가 돼요. 탐정 포아로가 증언의 모순을 하나씩 맞춰 가는 과정이 짧고 경쾌해요. 1~2시간이면 읽고 나서 친구와 답을 맞춰 보고 싶어지는 책이에요.","next":"그리고 아무도 없었다 — 애거사 크리스티","tip":"각 객실 승객의 알리바이를 표로 정리하며 읽으면 탐정과 같은 기분이 들어요.","drink":"따뜻한 밀크티 — 기차 안에서 어울릴 법한 잔","kw":["밀실","기차","포아로"],"w":{"q1":{"dopa":3},"q2":{"mystery":3},"q3":{"light":3,"day":1},"q4":{"fast":2,"sharp":2,"wit":1},"q5":{"abroad":3},"q6":{"refresh":3,"talk":1}}},{"id":"x","title":"용의자 X의 헌신","author":"히가시노 게이고","pub":"재인","g":"mystery","gLabel":"미스터리 · 일본 추리","one":"사랑이 추리와 만날 때 어떤 얼굴이 되는지 보여 주는 걸작.","why":"옆집 남자가 수학 천재에서 어떤 선택을 하는지, 범인과 탐정의 두뇌 싸움이 중심이에요. 트릭이 궁금해서 밤을 새우게 되고, 마지막에 남는 감정은 묘한 뭉클함이에요. 몰입감을 원하는 날 확실한 선택이에요.","next":"백야행 — 히가시노 게이고","tip":"시간이 바뀔 때마다 ‘지금 몇 시인지’를 표시하며 읽으면 트릭이 더 또렷해요.","drink":"따뜻한 캔커피 — 밤샘 독서에 어울리는 한 잔","kw":["두뇌싸움","헌신","몰입"],"w":{"q1":{"dopa":3,"heal":1},"q2":{"mystery":3},"q3":{"day":3,"long":2},"q4":{"fast":2,"sharp":2,"warm":1},"q5":{"abroad":2,"city":2},"q6":{"refresh":2,"comfort":1}}},{"id":"pawa","title":"파과","author":"구병모","pub":"위즈덤하우스","g":"mystery","gLabel":"미스터리 · 한국 스릴러","one":"노년의 여성 킬러가 마지막 임무를 준비하는, 단단한 한국 액션 스릴러.","why":"평범한 노년의 여성이 사실은 40년 경력의 킬러라는 설정이 강렬해요. 문장이 서늘하고 장면이 영화처럼 그려져서 한 번 잡으면 멈추기 어려워요. 우리 동네가 배경이라는 가까운 거리감도 매력이에요.","next":"완전한 행복 — 정유정","tip":"주인공이 싸우는 방식과 도구, 동선을 따라가며 읽으면 액션 장면이 더 선명해져요.","drink":"따뜻한 우엉차 — 서늘한 문장 사이를 데워 주는 차","kw":["킬러","서늘함","액션"],"w":{"q1":{"dopa":3,"expand":1},"q2":{"mystery":3},"q3":{"day":3,"light":1},"q4":{"sharp":3,"fast":2},"q5":{"kr":3,"city":2},"q6":{"refresh":2,"insight":1}}},{"id":"oncheon","title":"지구 끝의 온실","author":"김초엽","pub":"자이언트북스","g":"scifi","gLabel":"SF · 한국 장편","one":"폐허가 된 지구에서 피어나는 식물과 사람의 이야기.","why":"대재앙 이후 ‘온실’과 그 안에 숨겨진 비밀이 시간을 오가며 펼쳐져요. SF인데도 장면마다 다정하고 서정적이어서 장르를 잘 모르는 사람도 숨 쉬듯 읽혀요. 상상의 세계에 오래 머물고 싶은 날 잘 맞아요.","next":"우리가 빛의 속도로 갈 수 없다면 — 김초엽","tip":"‘온실’과 ‘재앙’에 대한 단서를 메모하며 읽으면 시간이 뒤섞여도 따라가기 쉬워요.","drink":"꽃향 나는 캐모마일 — 온실 속 식물처럼 포근한 한 잔","kw":["온실","재앙 이후","서정"],"w":{"q1":{"dopa":2,"heal":2,"expand":2},"q2":{"scifi":3},"q3":{"day":2,"long":3},"q4":{"warm":3,"sharp":1},"q5":{"unreal":3,"kr":1},"q6":{"refresh":2,"comfort":2,"insight":2}}},{"id":"light","title":"우리가 빛의 속도로 갈 수 없다면","author":"김초엽","pub":"허블","g":"scifi","gLabel":"SF · 한국 단편","one":"가까워질 수 없어도 서로를 이해하려는 마음을 그린 SF 단편집.","why":"‘순례자들은 왜 돌아오지 않는가’, ‘관내분실’ 같은 단편마다 관계에 대한 조심스러운 질문이 담겨 있어요. 한 편이 짧아서 1~2시간이면 다 읽고, 편마다 여운이 달라서 곱씹기 좋아요. 상상력과 위로를 동시에 원할 때 잘 맞아요.","next":"지구 끝의 온실 — 김초엽","tip":"편을 다 읽을 때마다 제목이 왜 그런지 한 줄로 생각해 보면 깊이가 달라져요.","drink":"복숭아 아이스티 — 단편집의 달큰한 여운","kw":["단편","관계","여운"],"w":{"q1":{"heal":2,"expand":3},"q2":{"scifi":3},"q3":{"light":2,"day":2},"q4":{"warm":3,"sharp":1},"q5":{"unreal":3},"q6":{"comfort":2,"insight":2,"refresh":2}}},{"id":"hailmary","title":"프로젝트 헤일메리","author":"앤디 위어","pub":"알에이치코리아","g":"scifi","gLabel":"SF · 과학","one":"우주 끝에서 기억을 잃은 남자가 펼치는 가장 유쾌한 과학 구출극.","why":"혼자 깨어난 과학자가 문제를 하나씩 풀어 가며 지구를 구하는 이야기예요. 어려운 과학이 대화로 풀려서 재미있고, 유머가 끊이지 않아 페이지가 빠르게 넘어가요. 몰입과 도파민을 동시에 원한다면 이 책이에요.","next":"마션 — 앤디 위어","tip":"문제가 생길 때마다 주인공처럼 ‘내가 이 상황이라면?’ 하고 먼저 답해 보세요.","drink":"탄산 가득한 콜라 — 유쾌한 속도감과 찰떡","kw":["우주","유머","문제 해결"],"w":{"q1":{"dopa":3,"expand":2},"q2":{"scifi":3},"q3":{"day":2,"long":2},"q4":{"fast":2,"wit":3},"q5":{"unreal":3,"abroad":1},"q6":{"refresh":3,"insight":2}}},{"id":"potter","title":"해리 포터와 마법사의 돌","author":"J.K. 롤링","pub":"문학수첩","g":"scifi","gLabel":"판타지 · 해외","one":"9와 4분의 3 승강장에서 시작되는, 마법처럼 가벼운 모험.","why":"계단 밑 벽장에서 살던 소년이 마법학교 초대장을 받으며 이야기가 시작돼요. 읽는 내내 학교와 친구, 모험의 설렘이 가득해서 기분이 맑아져요. 익숙한 만큼 편안하고, 하루 만에 빠져들기 좋은 책이에요.","next":"해리 포터와 비밀의 방 — J.K. 롤링","tip":"좋아하는 장면 하나를 골라 영어 원서 문장과 비교해 읽어 보세요.","drink":"달콤한 크림소다 — 버터 맥주 대신 한 잔","kw":["마법","학교","모험"],"w":{"q1":{"heal":2,"dopa":3},"q2":{"scifi":3},"q3":{"light":2,"day":2},"q4":{"warm":2,"wit":2,"fast":2},"q5":{"unreal":3,"abroad":2},"q6":{"refresh":3,"comfort":2}}}];
+
+  /* ---------------- data : 6문항 ---------------- */
+  var QUESTIONS = [{"cat":"마음","q":"지금 책을 펼치고 싶은 이유에 가장 가까운 건?","opts":[{"k":"heal","t":"힐링·위로","s":"지친 마음을 토닥이고 싶어요"},{"k":"dopa","t":"몰입·도파민","s":"현실을 잊고 푹 빠지고 싶어요"},{"k":"expand","t":"생각 확장","s":"세상을 다르게 보고 싶어요"},{"k":"grow","t":"현실·성장","s":"내 삶과 일에 바로 써먹고 싶어요"}]},{"cat":"장르","q":"오늘 손이 가는 책장은 어디인가요?","opts":[{"k":"novel","t":"소설","s":"누군가의 이야기에 빠지기"},{"k":"essay","t":"에세이","s":"한 사람의 생각과 일상"},{"k":"human","t":"인문·심리","s":"사람과 세계를 이해하는"},{"k":"biz","t":"경제·자기계발","s":"돈과 나를 성장시키는"},{"k":"mystery","t":"미스터리·스릴러","s":"끝까지 궁금해서 못 놓는"},{"k":"scifi","t":"SF·판타지","s":"상상 너머의 세계로"}]},{"cat":"호흡","q":"오늘 독서에 쓸 수 있는 시간은?","opts":[{"k":"light","t":"가볍게 1~2시간","s":"한 번 앉으면 끝까지"},{"k":"day","t":"주말 하루 컷","s":"주말 오후 한 권 완독"},{"k":"long","t":"오래 곱씹는 장편","s":"한 달 두고 천천히"},{"k":"any","t":"상관없음","s":"분량은 상관없어요"}]},{"cat":"문장","q":"내가 끌리는 문장의 결은?","opts":[{"k":"warm","t":"다정하고 서정적","s":"마음에 오래 남는 문장"},{"k":"wit","t":"담백하고 위트","s":"웃다가 고개를 끄덕이는"},{"k":"sharp","t":"날카롭고 지적","s":"생각을 찌르는 문장"},{"k":"fast","t":"속도감 있는 전개","s":"다음 장이 궁금한"}]},{"cat":"배경","q":"책 속에서 숨 쉬고 싶은 공기는?","opts":[{"k":"kr","t":"국내 일상·감성","s":"우리 동네, 우리 이야기"},{"k":"abroad","t":"해외·이국적","s":"낯선 도시의 공기"},{"k":"city","t":"도시·현대","s":"지금 이 시대의 풍경"},{"k":"unreal","t":"비현실·상상","s":"있을 법하지 않은 세계"}]},{"cat":"목적","q":"이 책을 덮고 나서 남았으면 하는 건?","opts":[{"k":"refresh","t":"기분 전환","s":"머리를 식히고 가볍게"},{"k":"comfort","t":"위로와 공감","s":"누군가 나를 이해해 주길"},{"k":"talk","t":"대화 소재·교양","s":"누군가와 나누고 싶은 이야기"},{"k":"insight","t":"삶·일 인사이트","s":"생각이 한 뼘 자라길"}]}];
+
+  var QKEYS = ["q1", "q2", "q3", "q4", "q5", "q6"];
+  var GENRE_MUL = 4;
+  var LETTERS = ["A", "B", "C", "D", "E", "F"];
+  var STORE_KEY = "bookMatch.lastResult.v1";
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  /* ---------------- scoring ---------------- */
+  function scoreAll(ansKeys) {
+    var rows = [];
+    for (var bi = 0; bi < BOOKS.length; bi++) {
+      var b = BOOKS[bi], total = 0;
+      for (var qi = 0; qi < QUESTIONS.length; qi++) {
+        var k = ansKeys[qi], qk = QKEYS[qi], v = 0;
+        if (k === null || k === undefined) continue;
+        if (k === "any") v = 1.5;
+        else if (b.w && b.w[qk] && b.w[qk][k]) v = b.w[qk][k];
+        if (qi === 1) v = v * GENRE_MUL;
+        total += v;
+      }
+      rows.push({ b: b, i: bi, total: total });
+    }
+    rows.sort(function (x, y) { return (y.total - x.total) || (x.i - y.i); });
+    return rows;
+  }
+
+  function matchPercent(rows) {
+    if (!rows.length || rows[0].total <= 0) return 76;
+    return clamp(Math.round(56 + (rows[0].total / 27) * 42), 72, 98);
+  }
+
+  /* ---------------- element refs ---------------- */
+  var el = {
+    start: document.getElementById("screen-start"),
+    quiz: document.getElementById("screen-quiz"),
+    result: document.getElementById("screen-result"),
+    startBtn: document.getElementById("startBtn"),
+    lastBtn: document.getElementById("lastBtn"),
+    backBtn: document.getElementById("backBtn"),
+    stepNo: document.getElementById("stepNo"),
+    fill: document.getElementById("fill"),
+    stage: document.getElementById("stage"),
+    qLabel: document.getElementById("qLabel"),
+    qCat: document.getElementById("qCat"),
+    qText: document.getElementById("qText"),
+    opts: document.getElementById("opts"),
+    quizAdA: document.getElementById("quizAdA"),
+    quizAdB: document.getElementById("quizAdB"),
+    resCover: document.getElementById("resCover"),
+    coverTitle: document.getElementById("coverTitle"),
+    coverAuthor: document.getElementById("coverAuthor"),
+    resCat: document.getElementById("resCat"),
+    resName: document.getElementById("resName"),
+    resAuthor: document.getElementById("resAuthor"),
+    resMatch: document.getElementById("resMatch"),
+    resChips: document.getElementById("resChips"),
+    resOne: document.getElementById("resOne"),
+    resWhy: document.getElementById("resWhy"),
+    resNext: document.getElementById("resNext"),
+    resDrink: document.getElementById("resDrink"),
+    resTip: document.getElementById("resTip"),
+    resKw: document.getElementById("resKw"),
+    altList: document.getElementById("altList"),
+    resSummary: document.getElementById("resSummary"),
+    copyBtn: document.getElementById("copyBtn"),
+    shareBtn: document.getElementById("shareBtn"),
+    retryBtn: document.getElementById("retryBtn"),
+    toast: document.getElementById("toast")
+  };
+
+  var answers = new Array(QUESTIONS.length).fill(null);
+  var idx = 0;
+  var current = null;
+  var advanceTimer = null;
+
+  /* ---------------- helpers ---------------- */
+  function show(screen) {
+    [el.start, el.quiz, el.result].forEach(function (s) { s.classList.remove("on"); });
+    screen.classList.add("on");
+    window.scrollTo(0, 0);
+  }
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function chipsFor(ans) {
+    var out = [];
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      var a = ans[i];
+      if (a === null || a === undefined) continue;
+      var opt = QUESTIONS[i].opts[a];
+      if (opt) out.push(opt.t);
+    }
+    return out;
+  }
+
+  function coverSizeClass(title) {
+    var len = title.length;
+    if (len >= 16) return " xs";
+    if (len >= 10) return " sm";
+    return "";
+  }
+
+  function summarize(b, pct, alts) {
+    return [
+      "📚 책 취향 추천 테스트 — 오늘의 인생책",
+      "1순위: " + b.title + " — " + b.author + " (" + b.pub + ")",
+      "· 분류: " + b.gLabel + " · 취향 일치도 " + pct + "%",
+      "",
+      "· 한 줄: " + b.one,
+      "· 왜 이 책: " + b.why,
+      "· 함께 읽기: " + b.next,
+      "· 독서 팁: " + b.tip,
+      "· 어울리는 음료: " + b.drink,
+      "· 키워드: " + b.kw.join(", "),
+      "· 대안 3권: " + alts.map(function (a) { return a.title + " — " + a.author; }).join(" / "),
+      "",
+      "※ 코지 테스트 랩 · 책 취향 추천 테스트 (book-match.html)"
+    ].join("\n");
+  }
+
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add("on");
+    window.clearTimeout(toast._t);
+    toast._t = window.setTimeout(function () { el.toast.classList.remove("on"); }, 1900);
+  }
+
+  /* ---------------- last result ---------------- */
+  function readLast() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return null;
+      var data = JSON.parse(raw);
+      if (!data || !data.top || !data.top[0] || !data.top[0].title) return null;
+      return data;
+    } catch (e) { return null; }
+  }
+
+  function paintLastButton() {
+    var last = readLast();
+    if (!last) { el.lastBtn.hidden = true; return; }
+    el.lastBtn.hidden = false;
+    el.lastBtn.innerHTML = "지난번 추천 다시 보기 · <b>" + esc(last.top[0].title) + "</b>";
+  }
+
+  el.startBtn.addEventListener("click", function () { startQuiz(); });
+
+  el.lastBtn.addEventListener("click", function () {
+    var last = readLast();
+    if (!last) return;
+    renderResult(last.top, last.match || 90, last.answers || []);
+    show(el.result);
+  });
+
+  /* ---------------- quiz ---------------- */
+  function startQuiz() {
+    answers = new Array(QUESTIONS.length).fill(null);
+    idx = 0;
+    renderQuestion();
+    show(el.quiz);
+  }
+
+  function renderQuestion() {
+    var q = QUESTIONS[idx];
+    el.stepNo.textContent = "Q " + pad(idx + 1) + " / " + pad(QUESTIONS.length);
+    el.qLabel.textContent = "QUESTION " + pad(idx + 1);
+    el.qCat.textContent = q.cat;
+    el.qText.textContent = q.q;
+    el.fill.style.width = ((idx + 1) / QUESTIONS.length * 100) + "%";
+    el.backBtn.disabled = idx === 0;
+    el.quizAdA.hidden = !(idx === 1 || idx === 2);
+    el.quizAdB.hidden = !(idx === 4 || idx === 5);
+
+    el.opts.innerHTML = "";
+    q.opts.forEach(function (o, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt" + (answers[idx] === i ? " sel" : "");
+      b.setAttribute("aria-pressed", answers[idx] === i ? "true" : "false");
+
+      var ltr = document.createElement("span");
+      ltr.className = "ltr";
+      ltr.textContent = LETTERS[i];
+
+      var txt = document.createElement("span");
+      txt.className = "otxt";
+      var ot = document.createElement("span");
+      ot.className = "ot";
+      ot.textContent = o.t;
+      var os = document.createElement("span");
+      os.className = "os";
+      os.textContent = o.s;
+      txt.appendChild(ot);
+      txt.appendChild(os);
+
+      b.appendChild(ltr);
+      b.appendChild(txt);
+      b.addEventListener("click", function () { pick(i); });
+      el.opts.appendChild(b);
+    });
+
+    var stage = el.stage;
+    stage.classList.remove("anim");
+    void stage.offsetWidth;
+    stage.classList.add("anim");
+  }
+
+  function pick(i) {
+    answers[idx] = i;
+    var nodes = el.opts.querySelectorAll(".opt");
+    for (var k = 0; k < nodes.length; k++) {
+      var on = k === i;
+      nodes[k].classList.toggle("sel", on);
+      nodes[k].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    window.clearTimeout(advanceTimer);
+    advanceTimer = window.setTimeout(function () {
+      if (idx === QUESTIONS.length - 1) finish();
+      else { idx += 1; renderQuestion(); }
+    }, 290);
+  }
+
+  el.backBtn.addEventListener("click", function () {
+    if (idx === 0) return;
+    window.clearTimeout(advanceTimer);
+    idx -= 1;
+    renderQuestion();
+  });
+
+  function finish() {
+    var ansKeys = answers.map(function (a, qi) {
+      return QUESTIONS[qi].opts[a] ? QUESTIONS[qi].opts[a].k : null;
+    });
+    var rows = scoreAll(ansKeys);
+    var pct = matchPercent(rows);
+    var picks = rows.slice(0, 4).map(function (r) { return r.b; });
+    var payload = { top: picks, match: pct, answers: answers.slice(), at: new Date().toISOString() };
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify(payload)); } catch (e) {}
+    renderResult(picks, pct, answers);
+    paintLastButton();
+    show(el.result);
+  }
+
+  /* ---------------- result ---------------- */
+  function altHTML(b, i) {
+    var no = pad(i + 1);
+    return '<div class="alt" data-g="' + b.g + '">' +
+      '<span class="alt-cover" aria-hidden="true"><b>' + esc(b.title) + '</b></span>' +
+      '<span class="alt-body">' +
+        '<span class="alt-k">Alternative ' + no + '</span>' +
+        '<div class="alt-name">' + esc(b.title) + '</div>' +
+        '<div class="alt-meta">' + esc(b.author) + ' · ' + esc(b.pub) + ' · ' + esc(b.gLabel) + '</div>' +
+        '<div class="alt-why">' + esc(b.one) + '</div>' +
+      '</span></div>';
+  }
+
+  function renderResult(top, pct, ans) {
+    var b = top[0];
+    var alts = [];
+    for (var ai = 1; ai < top.length && alts.length < 3; ai++) {
+      if (top[ai] && top[ai].id !== b.id) alts.push(top[ai]);
+    }
+    current = b;
+
+    el.result.setAttribute("data-g", b.g);
+    el.resCover.className = "cover" + coverSizeClass(b.title);
+    el.resCover.setAttribute("data-g", b.g);
+    el.coverTitle.textContent = b.title;
+    el.coverAuthor.textContent = b.author;
+    el.resCat.textContent = b.gLabel;
+    el.resName.textContent = b.title;
+    el.resAuthor.textContent = b.author + " · " + b.pub;
+    el.resMatch.textContent = String(pct);
+
+    el.resChips.innerHTML = "";
+    chipsFor(ans || []).forEach(function (label) {
+      var c = document.createElement("span");
+      c.className = "chip";
+      c.textContent = label;
+      el.resChips.appendChild(c);
+    });
+
+    el.resOne.textContent = b.one;
+    el.resWhy.textContent = b.why;
+    el.resNext.textContent = b.next;
+    el.resDrink.textContent = b.drink;
+    el.resTip.textContent = b.tip;
+
+    el.resKw.innerHTML = "";
+    (b.kw || []).forEach(function (k) {
+      var s = document.createElement("span");
+      s.className = "kw";
+      s.textContent = "# " + k;
+      el.resKw.appendChild(s);
+    });
+
+    el.altList.innerHTML = alts.map(function (a, i) { return altHTML(a, i); }).join("");
+    el.resSummary.textContent = summarize(b, pct, alts);
+  }
+
+  el.retryBtn.addEventListener("click", function () { startQuiz(); });
+
+  /* ---------------- copy / share ---------------- */
+  function selectSummary() {
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(el.resSummary);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function fallbackCopy(msg) {
+    if (!selectSummary()) { toast("요약 박스를 길게 눌러 주세요"); return; }
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    toast(ok ? (msg || "복사했어요!") : "길게 눌러 복사해 주세요");
+  }
+
+  function copyText(text, msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(msg || "복사했어요!"); }, function () { fallbackCopy(msg); });
+    } else {
+      fallbackCopy(msg);
+    }
+  }
+
+  el.copyBtn.addEventListener("click", function () {
+    if (!current) return;
+    copyText(el.resSummary.textContent || "", "결과를 복사했어요!");
+  });
+
+  el.shareBtn.addEventListener("click", function () {
+    if (!current) return;
+    var text = el.resSummary.textContent || "";
+    if (navigator.share) {
+      navigator.share({ title: "책 취향 추천 테스트", text: text }).then(function () {
+        toast("공유 창을 열었어요");
+      }, function (err) {
+        if (err && err.name === "AbortError") return;
+        copyText(text, "공유 문구를 복사했어요!");
+      });
+    } else {
+      copyText(text, "공유 문구를 복사했어요!");
+    }
+  });
+
+  /* ---------------- boot ---------------- */
+  paintLastButton();
+
+  /* 테스트용(노드 점검)에도 쓸 수 있게 순수 함수만 노출 */
+  window.__BOOK_MATCH__ = {
+    BOOKS: BOOKS,
+    QUESTIONS: QUESTIONS,
+    scoreAll: scoreAll,
+    matchPercent: matchPercent,
+    summarize: summarize
+  };
+})();
+</script>
+</body>
+</html>

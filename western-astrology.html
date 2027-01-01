@@ -567,6 +567,65 @@
   .atlas-sub{margin-top:1px; font-size:9px; line-height:1.4; color:var(--ink-3);}
   .atlas-el{margin-top:3px; font-size:9.5px; font-weight:800; color:var(--ec-deep);}
 
+  /* ================= v5: SVG 별자리 기호 · 기호 쉬운 풀이 · 종합 리포트 · 풍부한 행성/각도 풀이 ================= */
+  .wheel-svg text, .wheel-svg tspan, .wheel-legend, .report-head .mast, .seal-stamp, .pl-sym, .asp-sym, .asp-pair, .symkey, .sc-glyph, .atlas-name { font-variant-emoji: text; }
+  .zic{display:block; width:1em; height:1em;}
+  .sc-glyph .zic{width:56%; height:56%;}
+  .atlas-ic{display:inline-grid; place-items:center; width:19px; height:19px; flex:0 0 auto; border-radius:50%; background:var(--ec-bg); color:var(--ec-deep);}
+  .atlas-ic .zic{width:12px; height:12px;}
+  .atlas-name{display:flex; align-items:center; gap:4px;}
+  .atlas-name small{margin-left:0;}
+
+  /* 기호 쉬운 풀이 박스 */
+  .symkey{margin-top:10px; padding:10px 11px 11px; border:1px solid var(--line); border-radius:16px; background:linear-gradient(180deg,#ffffff,#f8faff);}
+  .symkey-h{display:flex; align-items:center; gap:6px; margin:0 2px 7px; font-size:11.5px; font-weight:800; color:var(--accent-deep); letter-spacing:-0.01em;}
+  .symkey-h::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--accent); flex:0 0 auto;}
+  .symkey-h small{font-family:var(--font-mono); font-size:8.5px; letter-spacing:.12em; color:var(--ink-3); font-weight:700;}
+  .sk-list{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:5px 6px;}
+  .sk-list li{display:inline-flex; align-items:center; gap:5px; padding:2px 8px 2px 3px; border-radius:99px; background:#ffffff; border:1px solid var(--line); min-width:0;}
+  .sk-badge{display:inline-grid; place-items:center; min-width:24px; height:24px; padding:0 5px; border-radius:99px; background:var(--accent-soft); color:var(--accent-deep); font-family:var(--font-mono); font-size:10.5px; font-weight:800; flex:0 0 auto; line-height:1;}
+  .sk-badge.sun{color:#8a5c12; background:var(--gold-soft);}
+  .sk-badge.moon{color:var(--accent-deep); background:var(--accent-soft);}
+  .sk-badge.axis{color:#ffffff; background:var(--accent);}
+  .sk-badge.retro{color:#9a5a3e; background:#fff1ea;}
+  .sk-badge.house{color:#1c7c54; background:var(--ok-soft);}
+  .sk-t{display:inline-flex; align-items:baseline; gap:3px; font-size:11px; line-height:1.45; white-space:nowrap;}
+  .sk-t b{font-weight:800; color:var(--ink);}
+  .sk-t small{font-size:10px; color:var(--ink-2); font-weight:600;}
+
+  /* 종합 리포트 */
+  .reading{margin-top:10px; padding:14px 13px 4px; border-radius:20px; border:1px solid rgba(79,70,184,.2); background:linear-gradient(180deg,#fbfbff 0%,#f4f6ff 100%); box-shadow:0 16px 38px -30px rgba(27,40,90,.4);}
+  .rd-head{padding-bottom:11px; border-bottom:1px dashed var(--line);}
+  .rd-kicker{display:block; font-family:var(--font-mono); font-size:8.5px; letter-spacing:.16em; color:var(--accent); font-weight:700; margin-bottom:4px;}
+  .rd-head h4{font-family:var(--font-display); font-size:19px; font-weight:700; margin:0 0 5px; line-height:1.36; letter-spacing:-0.015em; color:var(--ink);}
+  .rd-head h4 em{font-style:normal; color:var(--accent);}
+  .rd-lede{margin:0; font-size:11.5px; line-height:1.68; color:var(--ink-2);}
+  .rd-block{padding:12px 0 13px; border-bottom:1px dashed var(--line);}
+  .rd-block:last-child{border-bottom:0;}
+  .rd-top{display:flex; align-items:center; gap:7px; margin-bottom:6px;}
+  .rd-idx{font-family:var(--font-mono); font-size:9px; font-weight:800; letter-spacing:.06em; color:#ffffff; border-radius:99px; padding:2.5px 7px; line-height:1.3; flex:0 0 auto;}
+  .rd-title{margin:0; font-family:var(--font-display); font-size:15.5px; font-weight:700; line-height:1.4; letter-spacing:-0.01em; color:var(--ink);}
+  .rd-tags{display:flex; flex-wrap:wrap; gap:4px; margin:0 0 7px;}
+  .rd-tags span{font-size:9.5px; font-weight:700; color:var(--ink-2); background:#ffffff; border:1px solid var(--line); border-radius:99px; padding:1.5px 7px; line-height:1.5;}
+  .rd-tags span.hi{color:var(--accent-deep); border-color:rgba(79,70,184,.3); background:var(--accent-soft);}
+  .rd-p{margin:0; font-size:13px; line-height:1.84; color:#27324a; word-break:keep-all;}
+  .rd-p b{color:var(--ink); font-weight:800;}
+  .rd-p + .rd-p{margin-top:7px;}
+
+  /* 행성 풀이 확장 */
+  .pl-txt{margin:5px 0 0; font-size:11.5px; line-height:1.72; color:var(--ink-2);}
+  .pl-pt{display:grid; grid-template-columns:34px 1fr; gap:6px; align-items:start; margin-top:6px;}
+  .pl-lab{display:inline-grid; place-items:center; height:17px; margin-top:2px; border-radius:6px; font-size:9px; font-weight:800; line-height:1;}
+  .pl-lab.good{color:#1c7c54; background:var(--ok-soft); border:1px solid rgba(28,124,84,.22);}
+  .pl-lab.watch{color:#9a5a3e; background:#fff1ea; border:1px solid rgba(219,122,99,.4);}
+  .pl-pt p{margin:0; font-size:11.5px; line-height:1.68; color:var(--ink-2);}
+
+  /* 어스펙트 풀이 확장 */
+  .asp-row{display:block;}
+  .asp-top{display:flex; flex-wrap:wrap; align-items:center; gap:4px 7px; min-width:0;}
+  .asp-desc{margin:6px 0 0; padding-top:6px; border-top:1px dashed var(--line-2); font-size:11.5px; line-height:1.7; color:var(--ink-2); word-break:keep-all;}
+  .asp-desc b{color:var(--ink); font-weight:800;}
+
   @media (prefers-reduced-motion: reduce){
     *{transition-duration:.001s !important; animation-duration:.001s !important;}
     html{scroll-behavior:auto;}
@@ -652,9 +711,9 @@
       <!-- ================= RESULT ================= -->
       <section class="screen" id="screen-result" hidden>
         <div class="report-head">
-          <div class="mast">WESTERN ASTROLOGY &middot; SUN ☉ MOON ☽</div>
+          <div class="mast">WESTERN ASTROLOGY &middot; SUN &#x2609;&#xFE0E; MOON &#x263D;&#xFE0E;</div>
           <h2 class="report-title" id="reportTitle"></h2>
-          <div class="seal-stamp" aria-hidden="true">☉☽</div>
+          <div class="seal-stamp" aria-hidden="true">&#x2609;&#xFE0E;&#x263D;&#xFE0E;</div>
           <div class="meta-row" id="metaRow"></div>
         </div>
 
@@ -730,6 +789,8 @@
           <li>결과는 마지막으로 본 입력을 이 브라우저에만 기억해 두었다가 다시 불러올 수 있어요.</li>
           <li>출생 차트의 바깥 고리는 12별자리(30° 눈금), 안쪽 12칸은 상승궁부터 30°씩 나눈 이퀄 하우스예요. 시간을 모르면 정오 기준 솔라 차트로 계산해요.</li>
           <li>4원소&middot;3양식 그래프는 10개 행성(태양~명왕성)이 머문 별자리로 센 비율이에요. 12별자리궁 도감에서는 이번 차트의 태양&middot;달&middot;상승 궁에 이름표가 붙어요.</li>
+          <li>출생 차트 바로 아래의 &lsquo;한눈에 읽는 내 출생 차트 종합 리포트&rsquo;는 상승궁&middot;태양&middot;달, 가장 강한&middot;가장 적은 원소, 행성이 가장 많이 모인 하우스, 가장 정확한 각도(어스펙트)를 조합해 네 문단으로 풀어 주는 초보자용 해설이에요.</li>
+          <li>차트의 별자리 기호는 윈도우&middot;안드로이드&middot;iOS에서 컬러 이모지로 바뀌지 않도록 SVG 벡터로 그리고, 기호 바로 아래에 양&middot;황소&middot;쌍둥이 같은 한글 이름을 함께 표시해요.</li>
         </ul>
         <h3>자주 묻는 질문 (FAQ)</h3>
         <dl class="gz-faq">
@@ -740,6 +801,7 @@
           <dt>결과가 운명을 정하나요?</dt><dd>아니에요. 서양 점성술은 오랜 전통 상징을 바탕으로 한 재미&middot;참고용 해석이에요. 자기 성찰의 작은 거울로 가볍게 즐겨 주세요.</dd>
           <dt>상승궁과 하우스는 어떤 기준으로 계산하나요?</dt><dd>태어난 날짜&middot;시각과 서울(북위 37.57°, 동경 126.98°), 한국 표준시(UTC+9)를 기준으로 상승궁(ASC)&middot;MC를 계산하고, 하우스는 상승궁부터 30°씩 나누는 이퀄 하우스로 보여 줘요. 출생지가 다르거나 서머타임 기간에 태어났다면 조금 달라질 수 있어요.</dd>
           <dt>행성 위치는 얼마나 정확한가요?</dt><dd>태양계 궤도 요소로 계산하는 저정밀도 천체식으로 구한 근사치예요. 태양&middot;달&middot;행성 대부분 ±0.1~0.2° 안팎, 먼 행성은 ±1° 내외로 실제 천체력과 비슷하게 맞아요. 다만 출생지&middot;서머타임은 반영하지 않으니 재미와 참고로 봐 주세요.</dd>
+          <dt>출생 차트 기호가 낯설어요.</dt><dd>휠 바로 아래 &lsquo;기호 쉬운 풀이&rsquo;에서 &#x2609;&#xFE0E; 태양(겉으로 드러나는 나), &#x263D;&#xFE0E; 달(감정&middot;속마음), ASC 상승궁(첫인상), MC 천정(사회적 이미지&middot;커리어), &#x211E; 역행(안쪽으로 깊게 작용), 1~12 하우스(삶의 무대)를 먼저 익히면 쉬워요. 휠 바깥 고리에는 별자리 기호와 함께 한글 이름도 적혀 있어요.</dd>
         </dl>
         <div class="gz-links">
           <a href="guides/east-vs-west-astrology.html">📖 동양 사주와 서양 점성술, 무엇이 다를까? <span>가이드 읽기</span></a>
@@ -921,7 +983,7 @@
     return "겉으로 보이는 " + el[0] + " 기운과 마음속 " + mel[0] + " 기운의 온도가 달라요. 처음에는 나조차 낯설게 느낄 수 있지만, 그 차이를 알아 가는 과정에서 입체적인 매력이 드러나요.";
   }
 
-  /* ---------- 렌더링: 01 출생 차트 ---------- */
+  /* ---------- 렌더링: 01 출생 차트 + 기호 쉬운 풀이 + 종합 리포트 ---------- */
   function wheelSection(comp) {
     var legend = CH.ASPECT_DEFS.map(function (a) {
       return '<span class="wl-item"><span class="wl-line' + (a.key === "conjunction" ? " dash" : "") + '" style="border-color:' + a.color + '"></span>' + a.ko + ' ' + a.angle + '°</span>';
@@ -939,11 +1001,23 @@
         '<span class="wm-chip">' + CH.CITY.ko + ' · UTC+9 가정</span>';
     }
     var note = comp.timeKnown
-      ? '바깥 고리는 12별자리(30° 눈금), 안쪽 12칸은 상승궁부터 30°씩 나눈 이퀄 하우스예요. 행성 마커는 겹치지 않게 살짝 밀어 두었고, 별자리 안쪽 가장자리의 작은 눈금·점이 실제 도수 위치예요.'
+      ? '바깥 고리는 12별자리(30° 눈금)이고, 각 칸에 별자리 기호와 한글 이름(양·황소·쌍둥이 …)이 함께 적혀 있어요. 가운데 메달에는 태양·달 별자리를 한글로, 안쪽 12칸은 상승궁부터 30°씩 나눈 이퀄 하우스예요. 행성 마커는 겹치지 않게 살짝 밀어 두었고, 별자리 안쪽 가장자리의 작은 눈금·점이 실제 도수 위치예요.'
       : '태어난 시간을 모르면 정오(12:00) 기준으로 계산하고, 태양이 있는 자리를 1하우스 시작점으로 두는 솔라 차트로 보여 드려요. 시간을 입력하면 상승궁·MC 축과 진짜 하우스가 그려져요.';
+    var sunG = "&#x2609;&#xFE0E;", moonG = "&#x263D;&#xFE0E;";
+    var symkey = '<div class="symkey" aria-labelledby="symkey-h">' +
+      '<div class="symkey-h" id="symkey-h">기호 쉬운 풀이 <small>CHART KEY</small></div>' +
+      '<ul class="sk-list">' +
+        '<li><span class="sk-badge sun" aria-hidden="true">' + sunG + '</span><span class="sk-t"><b>태양</b><small>(겉으로 드러나는 나)</small></span></li>' +
+        '<li><span class="sk-badge moon" aria-hidden="true">' + moonG + '</span><span class="sk-t"><b>달</b><small>(감정·속마음)</small></span></li>' +
+        '<li><span class="sk-badge axis">ASC</span><span class="sk-t"><b>상승궁</b><small>(첫인상)</small></span></li>' +
+        '<li><span class="sk-badge axis">MC</span><span class="sk-t"><b>천정</b><small>(사회적 이미지·커리어)</small></span></li>' +
+        '<li><span class="sk-badge retro">℞</span><span class="sk-t"><b>역행</b><small>(안쪽으로 깊게 작용)</small></span></li>' +
+        '<li><span class="sk-badge house">1–12</span><span class="sk-t"><b>하우스</b><small>(삶의 무대)</small></span></li>' +
+      '</ul>' +
+    '</div>';
     return '<section class="res-sec" aria-labelledby="wc1">' +
       '<div class="sec-head"><span class="sec-no">01</span><h3 id="wc1">출생 차트 한눈에</h3><span class="sec-hj">NATAL WHEEL</span></div>' +
-      '<p class="sec-sub">출생 순간의 하늘을 원 하나에 담았어요. 12별자리 30° 눈금 위에 10행성의 실제 위치와 주요 각도(어스펙트)가 선으로 이어집니다.</p>' +
+      '<p class="sec-sub">출생 순간의 하늘을 원 하나에 담았어요. 바깥 고리의 별자리 기호와 한글 이름, 10행성의 실제 위치, 주요 각도(어스펙트)가 선으로 이어집니다.</p>' +
       '<div class="chart-card">' +
         '<div class="wheel-wrap">' + CH.wheelSVG(comp) + '</div>' +
         '<div class="wheel-meta">' + meta + '</div>' +
@@ -952,6 +1026,8 @@
           '<span class="wl-item"><span class="wl-dot" style="background:#C26A4B"></span>℞ 역행</span>' +
         '</div>' +
       '</div>' +
+      symkey +
+      CH.narrativeHTML(comp) +
       '<p class="chart-note">※ ' + note + '</p>' +
     '</section>';
   }
@@ -977,7 +1053,7 @@
     return '<article class="sign-hero ' + role + ' t-' + s.element + '">' +
       '<div class="sh-art">' + CH.constellationSVG(signIdx, { uid: "h" + role }) + '</div>' +
       '<div class="sh-main">' +
-        '<div class="sc-top"><span class="sc-badge">' + badge + '</span><span class="sc-glyph" aria-hidden="true">' + s.glyph + '</span></div>' +
+        '<div class="sc-top"><span class="sc-badge">' + badge + '</span><span class="sc-glyph" aria-hidden="true">' + CH.zodiacIcon(signIdx, { sw: 2.25 }) + '</span></div>' +
         '<h3 class="sc-name">' + s.ko + ' <small>' + s.en + '</small></h3>' +
         '<p class="sc-deg">' + degLine + '</p>' +
         '<div class="sc-kw">' + s.keywords.map(function (k) { return "<span>#" + k + "</span>"; }).join("") + '</div>' +
@@ -1016,7 +1092,7 @@
   function planetSection(comp) {
     var rows = comp.points.map(function (p) {
       var s = ZODIAC[p.sign];
-      var retroTxt = p.retro ? ' <b>역행</b> 중이라 이 기운이 겉보다 안쪽에서 깊게 흘러요.' : '';
+      var rd = CH.planetReading(p);
       return '<div class="pl-row t-' + p.element + '">' +
         '<span class="pl-sym" aria-hidden="true">' + p.glyph + '</span>' +
         '<div class="pl-body">' +
@@ -1027,11 +1103,13 @@
             '<span class="pbadge house">' + p.house + 'H · ' + CH.HOUSE_MEANING[p.house - 1] + '</span>' +
             (p.retro ? '<span class="pbadge retro">℞ 역행</span>' : '') +
           '</div>' +
-          '<p class="pl-txt"><b>' + p.what + '</b> — ' + CH.SIGN_STYLE[p.sign] + retroTxt + '</p>' +
+          '<p class="pl-txt"><b>' + p.what + '</b> — ' + rd.style + ' ' + rd.where + (rd.retro ? ' ' + rd.retro : '') + '</p>' +
+          '<div class="pl-pt"><span class="pl-lab good">강점</span><p>' + rd.good + '</p></div>' +
+          '<div class="pl-pt"><span class="pl-lab watch">주의</span><p>' + rd.watch + '</p></div>' +
         '</div>' +
       '</div>';
     }).join("");
-    var sub = '태양·달·수성부터 명왕성까지 10개 행성의 실제 계산 위치예요. 하우스는 상승궁부터 30°씩 나눈 이퀄 하우스 기준' +
+    var sub = '태양·달·수성부터 명왕성까지 10개 행성의 실제 계산 위치예요. 행성마다 ‘무엇을 하는 기운인지 → 이 별자리에서 어떻게 드러나는지 → 강점과 주의할 점’ 순서로 풀었어요. 하우스는 상승궁부터 30°씩 나눈 이퀄 하우스 기준' +
       (comp.timeKnown ? '이에요.' : '이고, 시간을 모르니 정오 기준 솔라 차트로 계산했어요.');
     return '<section class="res-sec" aria-labelledby="wc4">' +
       '<div class="sec-head"><span class="sec-no">04</span><h3 id="wc4">행성 배치표</h3><span class="sec-hj">PLANETS</span></div>' +
@@ -1056,17 +1134,21 @@
     }).join("");
     var rows = comp.aspects.map(function (a) {
       var A = comp.points[a.a], B = comp.points[a.b];
+      var rd = CH.aspectReading(a, comp);
       return '<div class="asp-row" style="border-left:3px solid ' + a.color + '">' +
-        '<span class="asp-pair">' + A.glyph + ' ' + A.ko + '</span>' +
-        '<span class="asp-sym" style="color:' + a.color + '" aria-hidden="true">' + a.sym + '</span>' +
-        '<span class="asp-pair">' + B.glyph + ' ' + B.ko + '</span>' +
-        '<span class="asp-meta"><b>' + a.ko + ' ' + a.angle + '°</b> · 오차 ' + a.orb.toFixed(1) + '° <span class="asp-tone" style="background:' + a.color + '">' + a.tone + '</span></span>' +
+        '<div class="asp-top">' +
+          '<span class="asp-pair">' + A.glyph + ' ' + A.ko + '</span>' +
+          '<span class="asp-sym" style="color:' + a.color + '" aria-hidden="true">' + a.sym + '</span>' +
+          '<span class="asp-pair">' + B.glyph + ' ' + B.ko + '</span>' +
+          '<span class="asp-meta"><b>' + a.ko + ' ' + a.angle + '°</b> · 오차 ' + a.orb.toFixed(1) + '° <span class="asp-tone" style="background:' + a.color + '">' + a.tone + '</span></span>' +
+        '</div>' +
+        '<p class="asp-desc">' + rd.html + '</p>' +
       '</div>';
     }).join("");
     if (!comp.aspects.length) rows = '<p class="graph-summary">이번 차트에는 기준 오차 안에 드는 주요 각도가 없어요. 각 행성이 각자 자기 자리에서 독립적으로 움직이는 편안한 배치예요.</p>';
     return '<section class="res-sec" aria-labelledby="wc5">' +
       '<div class="sec-head"><span class="sec-no">05</span><h3 id="wc5">주요 각도 — 어스펙트</h3><span class="sec-hj">ASPECTS</span></div>' +
-      '<p class="sec-sub">두 행성이 이루는 각도가 가까울수록(오차가 작을수록) 그 기운이 또렷하게 작용해요. 합 8°, 육합 5°, 사각·삼각 7°, 충 8° 안에 드는 각만 담았어요.</p>' +
+      '<p class="sec-sub">두 행성이 이루는 각도가 가까울수록(오차가 작을수록) 그 기운이 또렷하게 작용해요. 합 8°, 육합 5°, 사각·삼각 7°, 충 8° 안에 드는 각만 담았고, 각 항목마다 어떤 성격의 긴장·시너지인지와 일상에서 어떻게 드러나는지를 두 문장으로 풀었어요.</p>' +
       '<div class="asp-legend">' + legend + '</div>' +
       '<div class="asp-count">' + chips + '</div>' +
       '<div class="asp-list">' + rows + '</div>' +
@@ -1143,7 +1225,7 @@
       cards += '<article class="atlas-card' + (tags.length ? ' is-active' : '') + ' t-' + s.element + '">' +
         CH.constellationSVG(i, { uid: "at" + i, sparkle: false }) +
         (tags.length ? '<div class="atlas-tags">' + tags.join("") + '</div>' : '') +
-        '<div class="atlas-name">' + s.glyph + ' ' + s.ko + '<small>' + s.en + '</small></div>' +
+        '<div class="atlas-name"><span class="atlas-ic">' + CH.zodiacIcon(i, { sw: 2.25 }) + '</span>' + s.ko + '<small>' + s.en + '</small></div>' +
         '<div class="atlas-sub">' + s.dates + '</div>' +
         '<div class="atlas-el">' + el[0] + ' · ' + mod[0] + ' · 수호성 ' + s.ruler + '</div>' +
       '</article>';
@@ -1208,11 +1290,16 @@
     L.push("");
     L.push("【4원소】 불 " + comp.elements.fire + " · 흙 " + comp.elements.earth + " · 공기 " + comp.elements.air + " · 물 " + comp.elements.water);
     L.push("【3양식】 활동 " + comp.modalities.cardinal + " · 고정 " + comp.modalities.fixed + " · 변통 " + comp.modalities.mutable);
+    L.push("");
+    L.push("【종합 리포트 — 한눈에 읽는 내 출생 차트】");
+    L.push(CH.narrativeText(comp));
+    L.push("");
     L.push("【주요 각도】");
     if (comp.aspects.length) {
       comp.aspects.forEach(function (a) {
         var A = comp.points[a.a], B = comp.points[a.b];
         L.push("· " + A.ko + " " + a.sym + " " + B.ko + " — " + a.ko + " " + a.angle + "° (오차 " + a.orb.toFixed(1) + "°)");
+        L.push("  " + CH.aspectReading(a, comp).text);
       });
     } else {
       L.push("· 기준 오차 안에 드는 주요 각도 없음");

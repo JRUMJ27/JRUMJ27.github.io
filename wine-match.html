@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#6d2340">
-<meta name="description" content="30초면 끝나는 와인 취향 테스트. 종류·당도·산미·탄닌·곁들일 음식·예산을 고르면 실제 유통 중인 와인 31종 중 내 취향에 맞는 한 병과 빈티지, 안주 팁을 소믈리에처럼 추천해 드려요.">
+<meta name="description" content="30초면 끝나는 와인 취향 테스트. 종류·당도·산미·탄닌·곁들일 음식·예산을 고르면 실제 유통 중인 와인 41종 중 내 취향에 맞는 한 병과 빈티지, 안주 팁을 소믈리에처럼 추천해 드려요.">
 <title>나만의 와인 소믈리에 추천 테스트 | 코지 테스트 랩</title>
 <style>
   :root{
@@ -538,7 +538,7 @@
         </div>
 
         <div class="facts">
-          <span>총 6문항</span><i></i><span>약 30초</span><i></i><span>실제 와인 31종</span>
+          <span>총 6문항</span><i></i><span>약 30초</span><i></i><span>실제 와인 41종</span>
         </div>
 
         <button class="btn" id="startBtn" type="button">와인 추천받기</button>
@@ -660,11 +660,12 @@
 <section class="gz gz-light" aria-labelledby="gz-title">
   <span class="gz-kicker">TEST GUIDE · 이 테스트 안내</span>
   <h2 id="gz-title">나만의 와인 소믈리에 추천 테스트 — 이 테스트 안내</h2>
-  <p>와인 종류·당도·산미·탄닌·바디·안주·예산을 6문항으로 고르면 31종의 와인 중 내 취향에 가장 맞는 와인과 어울리는 안주, 마시는 방법을 추천해 주는 테스트예요.</p>
+  <p>와인 종류·당도·산미·탄닌·바디·안주·예산을 6문항으로 고르면 41종의 와인 중 내 취향에 가장 맞는 와인과 어울리는 안주, 마시는 방법을 추천해 주는 테스트예요.</p>
   <p>결과에는 취향 궁합 %, 와인 기본 정보와 맛 프로필 게이지, 그리고 다음으로 잘 맞는 대안 와인 6종이 담겨요.</p>
   <p class="gz-extra-text">와인 추천은 실제 유통 중인 대중적인 와인을 기준으로 취향 점수를 계산해요. 같은 와인이라도 빈티지와 마시는 온도에 따라 맛이 달라질 수 있어요.</p>
+  <p class="gz-extra-text">예산을 ‘초고가(100만 원+)’로 고르면 샤토 라피트 로칠드·샤토 마고·샤토 무통 로칠드·페트뤼스·로마네 꽁띠·몽라셰 그랑 크뤼·크뤼그 클로 뒤 메닐·살롱 르 메닐·돔 페리뇽 P2·샤토 디켐까지, 전설적인 와인 10병 중에서 취향에 맞는 한 병을 골라 드려요. 초고가 와인의 가격은 시세·빈티지·환율·판매처에 따라 변동 큰 참고 범위예요.</p>
   <h3>해석 포인트</h3>
-  <ul><li>바디감·산도·당도·탄닌 네 가지 지표로 내 취향과의 거리를 계산해요.</li><li>가격대는 국내 판매처 기준 대략값이며 시즌·판매처에 따라 달라져요.</li><li>19세 미만은 음주하지 마세요.</li></ul>
+  <ul><li>바디감·산도·당도·탄닌 네 가지 지표로 내 취향과의 거리를 계산해요.</li><li>가격대는 국내 판매처 기준 대략값이며 시즌·판매처에 따라 달라져요.</li><li>초고가(100만 원+) 구간의 가격은 시세·빈티지·환율·판매처에 따라 변동 큰 참고 범위예요.</li><li>19세 미만은 음주하지 마세요.</li></ul>
   <h3>자주 묻는 질문 (FAQ)</h3>
   <dl class="gz-faq"><dt>양이 적게 나오는데요?</dt><dd>6문항이면 30초면 끝나요.</dd><dt>추천 와인은 어디서 사나요?</dt><dd>편의점·마트·온라인몰에서 찾을 수 있는 대중적인 와인 위주예요.</dd><dt>와인 가격이 맞나요?</dt><dd>대략적인 가격대이며 시점에 따라 달라질 수 있어요.</dd></dl>
   <div class="gz-links"><a href="guides/wine-beginner-guide.html">📖 와인 입문자를 위한 품종·바디감·산도 선택 가이드 <span>가이드 읽기</span></a><a href="guides/whiskey-beginner-guide.html">📖 위스키 입문 가이드: 싱글몰트·블렌디드·버번 차이와 마시는 법 <span>가이드 읽기</span></a></div>
@@ -688,7 +689,7 @@
 (function () {
   "use strict";
 
-  /* ---------------- wine database (실제 유통 와인 31종) ---------------- */
+  /* ---------------- wine database (실제 유통 와인 41종 · 초고가 10종 포함) ---------------- */
   var WINES = [
     {
       id: "yt-pinot", kind: "red", icon: "#wine-red",
@@ -910,7 +911,17 @@
     {"id": "casa-concha-cab", "kind": "red", "icon": "#wine-red", "brandKo": "마르케스 데 카사 콘차", "brandEn": "Marqués de Casa Concha", "nameKo": "카베르네 소비뇽", "nameEn": "Cabernet Sauvignon", "vintage": "2022", "grape": "카베르네 소비뇽 중심 블렌딩", "origin": "칠레 마우레 밸리", "price": "약 3만 5천~4만 5천 원대", "tier": 2, "sweet": 1, "acid": 3, "tannin": 4, "body": 4, "food": ["meat", "pasta", "dessert"], "why": "콘차이토로의 프리미엄 라인으로, 블랙커런트·자두와 오크 향이 촘촘하게 짜인 카베르네예요. 구조감이 좋아 스테이크와 잘 어울립니다.", "pairing": "숙성 스테이크, 양고기, 바비큐, 진한 치즈.", "tip": "16~18℃에서 30분~1시간 디캔팅해 마시면 좋아요."},
     {"id": "trimbach-gw", "kind": "white", "icon": "#wine-white", "brandKo": "트림바크", "brandEn": "Trimbach", "nameKo": "게뷔르츠트래미너", "nameEn": "Gewürztraminer", "vintage": "2022", "grape": "게뷔르츠트래미너 100%", "origin": "프랑스 알자스", "price": "약 4만~5만 원대", "tier": 2, "sweet": 2, "acid": 3, "tannin": 1, "body": 3, "food": ["dessert", "seafood", "pasta"], "why": "장미 꽃잎·리치·복숭아처럼 화려한 아로마가 가득하고, 알자스 특유의 드라이한 마무리로 스파이시한 여운이 남는 화이트예요. 1626년부터 이어온 트림바크 가문의 대표 품종으로, 향이 진한 음식과도 잘 어울립니다.", "pairing": "푸아그라 테린, 뮌스터 치즈, 과일 타르트, 매콤한 아시안 요리.", "tip": "8~10℃로 차갑게. 향이 진하므로 잔을 돌리며 향을 먼저 즐겨 보세요."},
     {"id": "fevre-chablis", "kind": "white", "icon": "#wine-white", "brandKo": "윌리엄 페브르", "brandEn": "William Fèvre", "nameKo": "샤블리", "nameEn": "Chablis", "vintage": "2022", "grape": "샤르도네 100%", "origin": "프랑스 부르고뉴 샤블리", "price": "약 4만 5천~5만 5천 원대", "tier": 2, "sweet": 1, "acid": 4, "tannin": 1, "body": 2, "food": ["seafood", "alone", "pasta"], "why": "오크 향 없이 석회암 토양의 미네랄과 청사과·레몬의 산뜻함을 그대로 담은 샤르도네예요. 굴·해산물과 가장 잘 어울리는 ‘바다의 화이트’로 불립니다.", "pairing": "생굴·조개, 생선회, 해산물 파스타, 튀김.", "tip": "8~10℃로 차갑게. 오크 숙성 없는 산뜻한 스타일이에요."},
-    {"id": "pio-cesare-barolo", "kind": "red", "icon": "#wine-red", "brandKo": "피오 체사레", "brandEn": "Pio Cesare", "nameKo": "바롤로", "nameEn": "Barolo", "vintage": "2019", "grape": "네비올로 100%", "origin": "이탈리아 피에몬테 바롤로", "price": "약 14~18만 원대", "tier": 3, "sweet": 1, "acid": 4, "tannin": 5, "body": 5, "food": ["meat", "pasta", "dessert"], "why": "장미 꽃잎·타르·말린 체리 향과 촘촘한 탄닌, 높은 산미가 특징인 네비올로의 왕, 바롤로예요. 1881년부터 이어온 피오 체사레의 대표작으로, 시간이 지날수록 우아해집니다.", "pairing": "브레이즈드 비프, 트러플 파스타, 양송이 리소토, 숙성 파르미지아노.", "tip": "18℃ 전후로 1시간 이상 디캔팅하면 탄닌이 부드러워져요."}
+    {"id": "pio-cesare-barolo", "kind": "red", "icon": "#wine-red", "brandKo": "피오 체사레", "brandEn": "Pio Cesare", "nameKo": "바롤로", "nameEn": "Barolo", "vintage": "2019", "grape": "네비올로 100%", "origin": "이탈리아 피에몬테 바롤로", "price": "약 14~18만 원대", "tier": 3, "sweet": 1, "acid": 4, "tannin": 5, "body": 5, "food": ["meat", "pasta", "dessert"], "why": "장미 꽃잎·타르·말린 체리 향과 촘촘한 탄닌, 높은 산미가 특징인 네비올로의 왕, 바롤로예요. 1881년부터 이어온 피오 체사레의 대표작으로, 시간이 지날수록 우아해집니다.", "pairing": "브레이즈드 비프, 트러플 파스타, 양송이 리소토, 숙성 파르미지아노.", "tip": "18℃ 전후로 1시간 이상 디캔팅하면 탄닌이 부드러워져요."},
+    {"id": "lafite", "kind": "red", "icon": "#wine-red", "brandKo": "샤토 라피트 로칠드", "brandEn": "Château Lafite Rothschild", "nameKo": "그랑 뱅 프리미어 그랑 크뤼", "nameEn": "Grand Vin de Château Lafite Rothschild", "vintage": "1982", "grape": "카베르네 소비뇽 중심 블렌딩(메를로·카베르네 프랑·프티 베르도)", "origin": "프랑스 보르도 포이약 프리미어 그랑 크뤼", "price": "약 400만~700만 원대 (빈티지별 상이)", "tier": 4, "sweet": 1, "acid": 4, "tannin": 4, "body": 5, "food": ["meat", "pasta", "dessert"], "why": "1855년 메독 1등급 그랑 크뤼로 지정된 포이약의 상징이자, 로스차일드 가문이 1868년부터 이어온 샤토예요. 1982 빈티지는 전설로 남은 빈티지로, 삼나무·시가 박스·말린 장미·블랙커런트가 가늘고 긴 실크 같은 탄닌 위에 겹겹이 쌓입니다. ‘와인의 왕’이라 불리는 우아함의 정점이에요.", "pairing": "로스트 비프·양갈비 같은 클래식 육류 요리, 트러플 버섯 파스타, 오래 숙성한 하드 치즈. 안주 없이 향만 음미해도 좋아요.", "tip": "16~18℃에서 1시간 이상 디켄팅하고 큰 보르도 잔에 천천히. 오래된 빈티지는 코르크 상태를 확인하고 서브하세요."},
+    {"id": "margaux", "kind": "red", "icon": "#wine-red", "brandKo": "샤토 마고", "brandEn": "Château Margaux", "nameKo": "프리미어 그랑 크뤼", "nameEn": "Château Margaux Grand Vin", "vintage": "2015", "grape": "카베르네 소비뇽 중심 블렌딩(메를로·카베르네 프랑·프티 베르도)", "origin": "프랑스 보르도 마고 프리미어 그랑 크뤼", "price": "약 150만~350만 원대 (빈티지별 상이)", "tier": 4, "sweet": 1, "acid": 4, "tannin": 4, "body": 4, "food": ["meat", "pasta", "dessert"], "why": "‘보르도의 여왕’이라 불리는 마고의 그랑 뱅이에요. 제비꽃·라즈베리·카시스에 시나몬과 삼나무 향이 어우러져, 힘보다 향의 섬세함과 우아한 윤곽으로 승부하는 와인입니다. 2015 빈티지는 마고의 우아함이 정점에 오른 해로 꼽혀요.", "pairing": "송아지 구이, 오리 가슴살, 트러플 버섯 리소토와 파스타, 가볍게 구운 양고기와 부드러운 숙성 치즈.", "tip": "16~18℃에서 30분~1시간 디켄팅. 섬세한 향을 살리려고 미리 너무 오래 열어 두지 않는 편이 좋아요."},
+    {"id": "mouton-rothschild", "kind": "red", "icon": "#wine-red", "brandKo": "샤토 무통 로칠드", "brandEn": "Château Mouton Rothschild", "nameKo": "프리미어 그랑 크뤼", "nameEn": "Château Mouton Rothschild Grand Vin", "vintage": "2016", "grape": "카베르네 소비뇽 중심 블렌딩(메를로·카베르네 프랑·프티 베르도)", "origin": "프랑스 보르도 포이약 프리미어 그랑 크뤼", "price": "약 120만~250만 원대 (빈티지별 상이)", "tier": 4, "sweet": 1, "acid": 4, "tannin": 5, "body": 5, "food": ["meat", "pasta", "dessert"], "why": "매년 화가가 라벨을 그리는 것으로도 유명한 포이약의 1등급 그랑 크뤼예요. 피카소·샤갈·달리·워홀 같은 거장의 라벨이 빈티지마다 바뀌죠. 블랙커런트·다크초콜릿·흑연 향에 힘 있는 탄닌이 받쳐 주는, 라피트보다 더 화려하고 대담한 스타일입니다.", "pairing": "숙성 등심 스테이크, 양갈비, 트러플 파스타, 다크초콜릿 디저트.", "tip": "16~18℃에서 1시간 이상 디켄팅. 빈티지마다 라벨 아트가 달라 수집하는 재미도 있어요."},
+    {"id": "petrus", "kind": "red", "icon": "#wine-red", "brandKo": "페트뤼스", "brandEn": "Pétrus", "nameKo": "포므롤", "nameEn": "Pétrus Pomerol", "vintage": "2015", "grape": "메를로 100%", "origin": "프랑스 보르도 포므롤", "price": "약 600만~900만 원대 (빈티지별 상이)", "tier": 4, "sweet": 2, "acid": 4, "tannin": 5, "body": 5, "food": ["meat", "pasta", "dessert"], "why": "메를로 100%로 빚는 포므롤의 전설이에요. ‘블루 클레이’라 불리는 철분 풍부한 점토 토양의 메를로만으로 트러플·자두·제비꽃·다크초콜릿의 벨벳 같은 질감을 만들어 내죠. 생산량이 적어 늘 희소성이 높은 와인입니다.", "pairing": "트러플을 곁들인 소고기 요리와 파스타, 양고기 로스트, 오래 숙성한 치즈.", "tip": "16~18℃에서 1시간 이상 디켄팅. 메를로의 부드러운 질감을 살리려고 너무 차게 마시지 마세요."},
+    {"id": "drc-romanee-conti", "kind": "red", "icon": "#wine-red", "brandKo": "도멘 드 라 로마네 꽁띠", "brandEn": "Domaine de la Romanée-Conti", "nameKo": "로마네 꽁띠 그랑 크뤼", "nameEn": "Romanée-Conti Grand Cru", "vintage": "2019", "grape": "피노 누아 100%", "origin": "프랑스 부르고뉴 본 로마네", "price": "약 3,000만~6,000만 원대 (빈티지별 상이)", "tier": 4, "sweet": 1, "acid": 5, "tannin": 2, "body": 3, "food": ["meat", "pasta", "dessert", "alone"], "why": "세계에서 가장 귀한 와인으로 꼽히는 부르고뉴의 전설이에요. 1.8헥타르가 조금 넘는 작은 밭에서 피노 누아 100%로 빚고, 연간 생산량은 수천 병에 불과합니다. 말린 장미·오렌지 껍질·홍차·이끼 향이 실처럼 가늘게 이어지는, ‘우아함’이라는 말의 정점이죠.", "pairing": "오리 가슴살, 송아지, 버섯·트러플 파스타. 안주 없이 잔의 향을 오래 음미하는 것만으로도 좋아요.", "tip": "15~17℃에서 부르고뉴 잔에 조금씩. 개봉 후 시간을 두고 천천히 변해 가는 향을 즐겨 보세요."},
+    {"id": "montrachet-gc", "kind": "white", "icon": "#wine-white", "brandKo": "루이 자도", "brandEn": "Louis Jadot", "nameKo": "몽라셰 그랑 크뤼", "nameEn": "Montrachet Grand Cru", "vintage": "2020", "grape": "샤르도네 100%", "origin": "프랑스 부르고뉴 코트 드 본 몽라셰 그랑 크뤼", "price": "약 200만~300만 원대 (빈티지별 상이)", "tier": 4, "sweet": 1, "acid": 4, "tannin": 1, "body": 4, "food": ["seafood", "pasta", "dessert", "alone"], "why": "부르고뉴 화이트의 정점으로 불리는 몽라셰 그랑 크뤼예요. 꿀·구운 헤이즐넛·흰 꽃·시트러스 향에 오일리한 질감과 미네랄의 긴장감이 공존합니다. 1855년 루이 자도가 세운 부르고뉴 명가가 21개월 오크 숙성으로 힘과 우아함을 함께 담았어요.", "pairing": "랍스터·가리비, 버터 소스 생선 요리, 트러플 크림 파스타, 숙성 콩테 치즈.", "tip": "12~14℃에서. 너무 차게 마시지 말고 큰 화이트 잔에 부으면 꿀·헤이즐넛 향이 크게 열려요."},
+    {"id": "krug-clos-du-mesnil", "kind": "sparkling", "icon": "#wine-sparkling", "brandKo": "크뤼그", "brandEn": "Krug", "nameKo": "클로 뒤 메닐", "nameEn": "Krug Clos du Mesnil", "vintage": "2008", "grape": "샤르도네 100%", "origin": "프랑스 샴페인 르 메닐 쉬르 오제", "price": "약 250만~300만 원대 (빈티지별 상이)", "tier": 4, "sweet": 1, "acid": 5, "tannin": 1, "body": 3, "food": ["seafood", "pasta", "dessert", "alone"], "why": "르 메닐 쉬르 오제의 담벼락으로 둘러싸인 1.84헥타르 단일 밭, 단일 빈티지 샤르도네로만 빚는 크뤼그의 최상위 샴페인이에요. 구운 브리오슈·아몬드·시트러스 껍질 향에 고운 기포가 길게 이어지고, 한 잔이 시간을 두고 천천히 변해 가는 것이 매력입니다.", "pairing": "캐비어·굴·가리비, 트러플 버섯 크림 파스타, 아몬드·버터 풍미의 디저트.", "tip": "8~10℃로 차갑게, 크고 넓은 튤립 잔에. 잔에 따른 뒤 5~10분 두면 향이 더 풍성해져요."},
+    {"id": "salon-le-mesnil", "kind": "sparkling", "icon": "#wine-sparkling", "brandKo": "살롱", "brandEn": "Salon", "nameKo": "르 메닐", "nameEn": "Salon Le Mesnil Blanc de Blancs Grand Cru", "vintage": "2013", "grape": "샤르도네 100%", "origin": "프랑스 샴페인 르 메닐 쉬르 오제", "price": "약 200만~280만 원대 (빈티지별 상이)", "tier": 4, "sweet": 1, "acid": 5, "tannin": 1, "body": 2, "food": ["seafood", "pasta", "alone", "dessert"], "why": "1905년 창립 이래 단일 밭·단일 빈티지로만, 그것도 뛰어난 해에만 만들어진 살롱은 ‘블랑 드 블랑의 원형’으로 불려요. 레몬·화이트 플라워·미네랄에 또렷한 산미가 특징이라, 오래 두고 마실수록 진가가 드러납니다.", "pairing": "생굴·조개, 가리비 세비체, 가벼운 해산물 파스타.", "tip": "8~10℃로 차갑게. 산미가 강하니 식전주나 해산물 코스와 함께 천천히 즐겨 보세요."},
+    {"id": "dom-perignon-p2", "kind": "sparkling", "icon": "#wine-sparkling", "brandKo": "돔 페리뇽", "brandEn": "Dom Pérignon", "nameKo": "P2 플레니튀드 2", "nameEn": "Dom Pérignon P2 Plénitude Brut", "vintage": "2008", "grape": "샤르도네·피노 누아 블렌딩", "origin": "프랑스 샴페인 오빌", "price": "약 100만~130만 원대 (빈티지별 상이)", "tier": 4, "sweet": 1, "acid": 4, "tannin": 1, "body": 3, "food": ["seafood", "pasta", "dessert", "alone"], "why": "돔 페리뇽의 ‘플레니튀드’ 철학에서 태어난 P2는, 같은 빈티지를 효모와 더 오래 접촉시켜 두 번째 절정으로 끌어올린 샴페인이에요. 구운 브리오슈·아몬드·시트러스 컨피·스파이스 향이 깊어지고, 기포는 더 고와지는 대신 여운이 길게 남습니다.", "pairing": "랍스터·가리비·굴, 버섯 크림 파스타, 구운 견과·토피 디저트.", "tip": "8~10℃로 차갑게, 큰 화이트 와인 잔에. 오리지널(P1)보다 더 깊은 향을 천천히 음미해 보세요."},
+    {"id": "chateau-dyquem", "kind": "white", "icon": "#wine-white", "brandKo": "샤토 디켐", "brandEn": "Château d'Yquem", "nameKo": "프리미어 크뤼 수페리외", "nameEn": "Château d'Yquem Premier Cru Supérieur", "vintage": "2015", "grape": "세미용·소비뇽 블랑 블렌딩", "origin": "프랑스 보르도 소테른 프리미어 크뤼 수페리외", "price": "약 100만~250만 원대 (빈티지별 상이)", "tier": 4, "sweet": 5, "acid": 4, "tannin": 1, "body": 4, "food": ["dessert", "alone"], "why": "1855년 보르도 분류에서 유일하게 ‘프리미어 크뤼 수페리외’ 등급을 받은 화이트 와인이에요. ‘귀족 부패’라 불리는 보트리티스로 포도가 알알이 말라 달콤함과 산미가 함께 응축되죠. 살구·꿀·사프란·오렌지 마멀레이드에 카라멜과 버섯 같은 숙성 향이 겹겹이 쌓인 최고의 디저트 와인입니다.", "pairing": "푸아그라, 블루치즈, 과일 타르트·아몬드 디저트. 식후에 작은 잔으로 나눠 마시기 좋아요.", "tip": "10~12℃로 살짝 차갑게, 작은 화이트 디저트 잔에. 일반 와인보다 오래 보관되고 개봉 후에도 몇 주간 즐길 수 있어요."}
   ];
 
   var QUESTIONS = [
@@ -962,7 +973,8 @@
       opts: [
         { t: "가성비 데일리 (1~2만 원대)", v: "t1" },
         { t: "기분 내는 모임 (3~5만 원대)", v: "t2" },
-        { t: "특별한 날 (6만 원 이상)", v: "t3" }
+        { t: "특별한 날 (6만 원 이상)", v: "t3" },
+        { t: "초고가 (100만 원+) — 전설의 명주 한 병", v: "t4" }
       ]
     }
   ];
@@ -971,7 +983,7 @@
     sweet: { dry: 1, fruit: 2, sweet: 4.5 },
     acid: { low: 2, mid: 3, high: 4.5 },
     tb: { light: 1.5, medium: 3, full: 4.5 },
-    tier: { t1: 1, t2: 2, t3: 3 }
+    tier: { t1: 1, t2: 2, t3: 3, t4: 4 }
   };
 
   var KIND_LABEL = { red: "레드", white: "화이트", sparkling: "스파클링", rose: "로제" };
@@ -980,7 +992,7 @@
   var ACID_LABEL = { low: "낮음", mid: "중간", high: "높음" };
   var TANNIN_LABEL = { light: "가볍고 매끈함", medium: "적당한 구조감", full: "묵직하고 진한 탄닌" };
   var FOOD_LABEL = { meat: "스테이크·육류", pasta: "파스타·피자", seafood: "회·해산물·치킨", dessert: "치즈·과일·디저트", alone: "혼자 가볍게 한 잔" };
-  var TIER_LABEL = { t1: "가성비 데일리(1~2만 원대)", t2: "기분 내는 모임(3~5만 원대)", t3: "특별한 날(6만 원 이상)" };
+  var TIER_LABEL = { t1: "가성비 데일리(1~2만 원대)", t2: "기분 내는 모임(3~5만 원대)", t3: "특별한 날(6만 원 이상)", t4: "초고가(100만 원+)" };
 
   var STORE_KEY = "cozyLab.wineMatch.v1";
   var LETTERS = ["A", "B", "C", "D", "E", "F"];
@@ -1066,8 +1078,13 @@
     var tb = (w.tannin + w.body) / 2;
     s += 15 * (1 - Math.min(4, Math.abs(tb - TARGET.tb[ans[3]])) / 4);
     if (w.food.indexOf(ans[4]) > -1) s += 12;
-    var td = Math.abs(w.tier - TARGET.tier[ans[5]]);
-    s += td === 0 ? 18 : (td === 1 ? 8 : 0);
+    /* tier4 tuned */
+    var tt = TARGET.tier[ans[5]];
+    var td = Math.abs(w.tier - tt);
+    if (tt === 4) s += w.tier === 4 ? 30 : (w.tier === 3 ? 6 : 0);
+    else if (w.tier === 4) s -= (4 - tt) * 10;   /* 초고가 라인은 초고가 예산을 골랐을 때만 앞세워요 */
+    else if (td === 0) s += 18;
+    else if (td === 1) s += 8;
     return s;
   }
 
@@ -1081,7 +1098,7 @@
   }
 
   function matchPercent(ans, topScore) {
-    var maxPossible = (ans[0] === "any" ? 0 : 40) + 20 + 15 + 15 + 12 + 18;
+    var maxPossible = (ans[0] === "any" ? 0 : 40) + 20 + 15 + 15 + 12 + (ans[5] === "t4" ? 30 : 18);
     var pct = Math.round(72 + 27 * (topScore / maxPossible));
     if (pct > 99) pct = 99;
     if (pct < 72) pct = 72;
@@ -1285,6 +1302,7 @@
     L.push("영문명: " + w.nameEn);
     L.push("품종·산지: " + w.grape + " · " + w.origin);
     L.push("가격대: " + w.price);
+    if (w.tier === 4) L.push("가격 참고: 시세·빈티지·환율·판매처에 따라 변동 큰 참고 범위");
     L.push("맛 프로필: 당도 " + w.sweet + "/5 · 산미 " + w.acid + "/5 · 탄닌 " + w.tannin + "/5 · 바디 " + w.body + "/5");
     L.push("취향 궁합: " + pct + "%");
     L.push("");
@@ -1316,7 +1334,8 @@
         '<p>' + w.why + '</p>' +
       '</div>' +
       '<div class="block"><h3>어울리는 안주 팁</h3><p>' + w.pairing + '</p></div>' +
-      '<div class="block"><h3>이렇게 즐겨보세요</h3><p>' + w.tip + '</p></div>';
+      '<div class="block"><h3>이렇게 즐겨보세요</h3><p>' + w.tip + '</p></div>' +
+      (w.tier === 4 ? '<div class="block"><h3>초고가 와인 가격 참고</h3><p>가격은 시세·빈티지·환율·판매처에 따라 변동 큰 참고 범위예요. 같은 와인이라도 빈티지에 따라 몇 배씩 차이가 나니, 구매 전에 최신 시세와 정품·보관 상태를 꼭 확인하세요.</p></div>' : '');
 
     var altHtml = '<div class="alts-title">다음으로 잘 맞는 대안 와인 · 추천 ' + alts.length + '종</div>';
     alts.forEach(function (a, i) { altHtml += altHTML(a, i); });

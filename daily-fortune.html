@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F5F7FA">
-<meta name="description" content="12띠·12별자리로 보는 오늘의 운세. 총운 점수와 연애·금전·일·건강 4대 운세, 행운의 시간·컬러·메뉴·귀인, 오늘의 데일리 럭키 미션과 연속 출석까지. 매일 자정에 새로 열리는 오늘의 운세를 원터치로 확인해 보세요.">
+<meta name="description" content="12띠·12별자리·생년월일 사주(오늘의 일진)로 보는 오늘의 운세. 총운 점수와 연애·금전·일·건강 4대 운세, 사주 십신 풀이와 행운의 시간·컬러·메뉴·귀인, 오늘의 데일리 럭키 미션과 연속 출석까지. 매일 자정에 새로 열리는 오늘의 운세를 원터치로 확인해 보세요.">
 <meta property="og:title" content="오늘의 운세 &amp; 데일리 럭키 미션 | 코지 테스트 랩">
-<meta property="og:description" content="12띠·12별자리로 보는 오늘의 운세. 총운 점수 · 4대 운세 · 행운의 시간·컬러·메뉴·귀인 · 데일리 럭키 미션.">
+<meta property="og:description" content="12띠·12별자리·사주(오늘의 일진)로 보는 오늘의 운세. 총운 점수 · 4대 운세 · 십신 풀이 · 행운의 시간·컬러·메뉴·귀인 · 데일리 럭키 미션.">
 <meta property="og:type" content="website">
 <title>오늘의 운세 &amp; 데일리 럭키 미션 | 코지 테스트 랩</title>
 <meta name="google-adsense-account" content="ca-pub-4377727390374183">
@@ -439,6 +439,71 @@
   @media (prefers-reduced-motion: reduce){
     *{animation-duration:.001s !important; transition-duration:.001s !important;}
   }
+
+  /* ---------- saju: birth input panel ---------- */
+  .saju-panel{
+    padding:14px 14px 15px; border-radius:16px;
+    border:1px solid rgba(91,108,255,.28);
+    background:radial-gradient(130% 150% at 0% 0%, rgba(122,92,255,.13), rgba(255,255,255,.96) 64%);
+    box-shadow:0 16px 34px -26px rgba(122,92,255,.8);
+  }
+  .saju-lead{margin:0 0 11px; font-size:12.5px; line-height:1.68; color:var(--ink-2);}
+  .saju-lead b{color:var(--ink); font-weight:700;}
+  .saju-field{display:flex; flex-direction:column; gap:6px;}
+  .saju-fl{font-size:11.5px; font-weight:700; color:var(--ink-2); letter-spacing:.01em;}
+  .saju-input{
+    display:block; width:100%; max-width:100%; min-width:0;
+    min-height:48px; padding:10px 12px; text-align:left;
+    font-family:inherit; font-size:16px; font-weight:700; color:var(--ink);
+    background:#FFFFFF; border:1px solid rgba(91,108,255,.34); border-radius:12px;
+    box-shadow:inset 0 1px 2px rgba(24,27,34,.04);
+  }
+  .saju-input:focus{outline:none; border-color:rgba(91,108,255,.72); box-shadow:0 0 0 3px rgba(91,108,255,.14);}
+  .saju-go{margin-top:11px; font-size:14.5px; padding:14px 16px;}
+  .saju-err{margin:8px 2px 0; font-size:11.5px; font-weight:700; color:#B03A63; line-height:1.5;}
+  .saju-hint{margin:9px 2px 0; font-size:10.5px; color:var(--ink-3); line-height:1.6; text-align:center;}
+
+  /* ---------- saju: today's iljin card ---------- */
+  .iljin{
+    margin-top:13px; padding:12px 12px 11px; border-radius:15px;
+    border:1px solid rgba(91,108,255,.3);
+    background:linear-gradient(180deg, rgba(238,241,255,.86), rgba(255,255,255,.92));
+  }
+  .iljin-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:9px;}
+  .iljin-k{font-family:var(--font-label); font-size:8.5px; letter-spacing:.18em; color:rgba(91,108,255,.85);}
+  .iljin-day{font-family:var(--font-display); font-size:13px; font-weight:800; color:var(--gold-soft); white-space:nowrap;}
+  .iljin-grid{display:grid; grid-template-columns:1fr auto 1fr; align-items:stretch; gap:7px;}
+  .iljin-box{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    padding:9px 4px 8px; border-radius:12px; min-width:0;
+    background:rgba(255,255,255,.86); border:1px solid rgba(24,27,34,.07);
+  }
+  .iljin-box.me{border-color:rgba(91,108,255,.4); background:rgba(238,241,255,.92);}
+  .iljin-lb{font-size:9.5px; color:var(--ink-3); letter-spacing:.02em;}
+  .iljin-big{font-family:var(--font-display); font-size:22px; font-weight:800; color:var(--ink); line-height:1.2; letter-spacing:.02em;}
+  .iljin-box.me .iljin-big{color:var(--gold-soft);}
+  .iljin-sub{font-size:10px; color:var(--ink-2); line-height:1.42; text-align:center;}
+  .iljin-x{display:grid; place-items:center; font-family:var(--font-display); font-size:15px; color:var(--ink-3);}
+  .iljin-note{margin:8px 2px 0; font-size:10.5px; color:var(--ink-3); line-height:1.55; text-align:center;}
+
+  /* ---------- saju: area reading cards ---------- */
+  .sa-list{display:grid; gap:8px;}
+  .sa-card{
+    border:1px solid rgba(24,27,34,.075); border-radius:13px; padding:11px 12px 12px;
+    background:linear-gradient(180deg, rgba(24,27,34,.045), rgba(24,27,34,.012));
+  }
+  .sa-head{display:flex; align-items:center; gap:7px;}
+  .sa-ico{
+    width:26px; height:26px; flex:0 0 auto; display:grid; place-items:center;
+    border-radius:8px; font-size:13px; line-height:1;
+    background:rgba(122,92,255,.13); border:1px solid rgba(122,92,255,.24);
+  }
+  .sa-name{font-size:12.5px; font-weight:800; color:var(--ink);}
+  .sa-score{margin-left:auto; font-family:var(--font-display); font-size:13px; font-weight:800; color:var(--gold-soft); white-space:nowrap;}
+  .sa-text{margin:7px 0 0; font-size:12.5px; line-height:1.74; color:var(--ink-2);}
+  @media (min-width: 700px){
+    html[data-wide] .sa-list{grid-template-columns:1fr 1fr;}
+  }
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BS2YC87NZ2"></script>
@@ -466,7 +531,7 @@
       <section class="screen on" id="screen-start">
         <div class="kicker">Daily Fortune &amp; Lucky Mission</div>
         <h1 class="title">오늘의 <em>운세</em> &amp;<br>데일리 럭키 미션</h1>
-        <p class="lede">12띠 또는 12별자리 중 편한 쪽을 탭하면<br><b>오늘 하루의 운세</b>가 바로 열려요.</p>
+        <p class="lede">12띠, 12별자리, 생년월일 <b>사주</b> 중 편한 쪽을 고르면<br><b>오늘 하루의 운세</b>가 바로 열려요.</p>
 
         <div class="hero" aria-hidden="true">
           <svg class="hero-card" viewBox="0 0 200 200" role="img" aria-label="타로 카드와 초승달">
@@ -510,7 +575,7 @@
 
         <!-- MY SIGN (saved) -->
         <div class="mycard" id="myCard" hidden>
-          <div class="my-kicker">MY SIGN</div>
+          <div class="my-kicker" id="myKicker">MY SIGN</div>
           <div class="my-row">
             <span class="my-emo" id="myEmo">🐭</span>
             <div>
@@ -521,12 +586,25 @@
           <button class="btn" id="myGo" type="button">오늘 운세 바로 보기</button>
         </div>
 
-        <div class="tabs" role="tablist" aria-label="띠 또는 별자리 선택">
+        <div class="tabs" role="tablist" aria-label="띠, 별자리 또는 사주 선택">
           <button class="tab" id="tabZodiac" role="tab" aria-selected="true" type="button">12띠</button>
           <button class="tab" id="tabStar" role="tab" aria-selected="false" type="button">12별자리</button>
+          <button class="tab" id="tabSaju" role="tab" aria-selected="false" type="button">사주·일진</button>
         </div>
         <p class="pick-hint" id="pickHint">한 번 고르면 다음부터는 원터치로 오늘 운세가 열려요.</p>
         <div class="sign-grid" id="signGrid" role="group" aria-label="띠 선택"></div>
+
+        <!-- SAJU: birth date input -->
+        <div class="saju-panel" id="sajuPanel" hidden>
+          <p class="saju-lead">양력 생년월일만 넣으면 <b>타고난 일간</b>과 <b>오늘의 일진(60갑자)</b>이 만나 오늘의 사주를 풀어 드려요.</p>
+          <label class="saju-field" for="sajuBirth">
+            <span class="saju-fl">생년월일 · 양력</span>
+            <input class="saju-input" id="sajuBirth" type="date" min="1900-01-01" aria-describedby="sajuHint" autocomplete="bday">
+          </label>
+          <button class="btn saju-go" id="sajuGo" type="button">오늘의 사주 보기</button>
+          <p class="saju-err" id="sajuErr" role="alert" hidden></p>
+          <p class="saju-hint" id="sajuHint">생년월일은 이 기기에만 저장돼요. 다음에 다시 열면 저장된 생일로 오늘의 사주가 바로 열려요.</p>
+        </div>
 
         <!-- ===== AD 1 ===== -->
         <div class="adslot">
@@ -578,12 +656,38 @@
           <!-- ▼ 애드센스 승인 후, 이 자리에 &lt;ins class="adsbygoogle" ...&gt; 광고 코드를 붙여넣으세요 -->
         </div>
 
-        <h2 class="sec-label">오늘의 흐름</h2>
+        <h2 class="sec-label" id="flowLabel">오늘의 흐름</h2>
         <p class="flow" id="flowText"></p>
+
+        <!-- SAJU ONLY: today's iljin -->
+        <div class="iljin" id="sajuIljin" hidden>
+          <div class="iljin-head">
+            <span class="iljin-k">TODAY'S ILJIN · 오늘의 일진</span>
+            <span class="iljin-day" id="iljinDay">경진(庚辰)일</span>
+          </div>
+          <div class="iljin-grid">
+            <div class="iljin-box me">
+              <span class="iljin-lb">내 일간</span>
+              <b class="iljin-big" id="iljinMe">丁</b>
+              <span class="iljin-sub" id="iljinMeKo">정화 · 은은한 등불</span>
+            </div>
+            <span class="iljin-x" aria-hidden="true">×</span>
+            <div class="iljin-box day">
+              <span class="iljin-lb">오늘의 일진</span>
+              <b class="iljin-big" id="iljinToday">庚辰</b>
+              <span class="iljin-sub" id="iljinTodayKo">천간 정재 · 지지 상관</span>
+            </div>
+          </div>
+          <p class="iljin-note">천간은 겉으로 드러나는 기운, 지지는 마음속·현실에서 작용하는 기운으로 읽어요.</p>
+        </div>
 
         <h2 class="sec-label">4대 운세</h2>
         <div class="gauges" id="gauges"></div>
         <div class="warn" id="warnBox"></div>
+
+        <!-- SAJU ONLY: area readings -->
+        <h2 class="sec-label" id="sajuAreaLabel" hidden>사주 영역별 풀이</h2>
+        <div class="sa-list" id="sajuAreas" hidden></div>
 
         <!-- ===== AD 3 ===== -->
         <div class="adslot">
@@ -592,7 +696,7 @@
           <!-- ▼ 애드센스 승인 후, 이 자리에 &lt;ins class="adsbygoogle" ...&gt; 광고 코드를 붙여넣으세요 -->
         </div>
 
-        <h2 class="sec-label">오늘의 럭키 세트</h2>
+        <h2 class="sec-label" id="luckyLabel">오늘의 럭키 세트</h2>
         <div class="lucky" id="lucky"></div>
 
         <h2 class="sec-label">데일리 럭키 미션</h2>
@@ -678,13 +782,13 @@
 <section class="gz" aria-labelledby="gz-title">
   <span class="gz-kicker">TEST GUIDE · 이 테스트 안내</span>
   <h2 id="gz-title">오늘의 운세 & 데일리 럭키 미션 — 이 테스트 안내</h2>
-  <p>내 띠(12지)와 별자리만 고르면 매일 달라지는 오늘의 4대 운세(종합·애정·재물·일/학업) 점수와 행운의 메뉴·시간대·색깔, 오늘의 럭키 미션을 알려 주는 데일리 운세예요.</p>
-  <p>날짜를 기준으로 띠·별자리의 오늘 기운을 계산하며, 결과는 기기에만 저장돼요.</p>
-  <p class="gz-extra-text">띠는 태어난 해의 지지, 별자리는 생일에 따른 태양 별자리를 기준으로 해요. 입력한 띠는 서버로 전송되지 않고, 같은 날 다시 열면 오늘의 결과를 그대로 볼 수 있어요. 운세는 재미와 기분 전환을 위한 콘텐츠예요.</p>
+  <p>내 띠(12지)나 별자리를 고르거나, 양력 생년월일로 사주를 보면 매일 달라지는 오늘의 4대 운세(종합·애정·재물·일/학업) 점수와 행운의 메뉴·시간대·색깔, 오늘의 럭키 미션을 알려 주는 데일리 운세예요.</p>
+  <p>날짜를 기준으로 띠·별자리·사주(일간과 오늘 일진의 십신 관계)의 오늘 기운을 계산하며, 결과는 기기에만 저장돼요.</p>
+  <p class="gz-extra-text">띠는 태어난 해의 지지, 별자리는 생일에 따른 태양 별자리, 사주는 태어난 날의 일간(천간)과 오늘 일진(60갑자)의 십신(비견·식신·정재·정관·정인 등) 관계를 기준으로 해요. 입력한 띠·생년월일은 서버로 전송되지 않고, 같은 날 다시 열면 오늘의 결과를 그대로 볼 수 있어요. 운세는 재미와 기분 전환을 위한 콘텐츠예요.</p>
   <h3>해석 포인트</h3>
-  <ul><li>운세 점수는 그날의 간지(일진)와 띠·별자리 상징을 조합한 재미용 지표예요.</li><li>럭키 미션은 작게 실천해 보기 좋은 오늘의 한 가지 행동이에요.</li><li>7일 흐름을 함께 보면 이번 주 기운의 변화를 가늠할 수 있어요.</li></ul>
+  <ul><li>운세 점수는 그날의 간지(일진)와 띠·별자리 상징을 조합한 재미용 지표예요.</li><li>사주 모드는 내 일간(갑~계)과 오늘 일진의 천간·지지를 십신으로 풀어 총운과 일·학업, 재물, 연애·관계, 컨디션을 보여 줘요.</li><li>사주의 행운 방위와 시간대는 오늘 일진 지지의 방위·시(時)에서 가져와요.</li><li>럭키 미션은 작게 실천해 보기 좋은 오늘의 한 가지 행동이에요.</li><li>7일 흐름을 함께 보면 이번 주 기운의 변화를 가늠할 수 있어요.</li></ul>
   <h3>자주 묻는 질문 (FAQ)</h3>
-  <dl class="gz-faq"><dt>내 띠를 모르면?</dt><dd>태어난 해의 띠를 고르면 돼요. 출생 연도만으로도 알 수 있어요.</dd><dt>운세 점수가 낮게 나왔는데요?</dt><dd>낮은 점수는 쉬어 가라는 신호로 가볍게 받아들이면 돼요.</dd><dt>매일 바뀌나요?</dt><dd>네, 날짜(일진)에 따라 매일 새로 계산돼요.</dd></dl>
+  <dl class="gz-faq"><dt>내 띠를 모르면?</dt><dd>태어난 해의 띠를 고르면 돼요. 출생 연도만으로도 알 수 있어요.</dd><dt>사주는 어떻게 보나요?</dt><dd>양력 생년월일을 넣으면 태어난 날의 일간과 오늘 일진(60갑자)을 계산해, 천간·지지가 내 일간에게 어떤 십신으로 작용하는지로 풀어요.</dd><dt>사주 생년월일은 저장되나요?</dt><dd>네, 이 기기(브라우저)에만 저장돼요. 다음에 들어와도 저장된 생일로 오늘의 사주가 바로 열리고, 서버로는 전송되지 않아요.</dd><dt>운세 점수가 낮게 나왔는데요?</dt><dd>낮은 점수는 쉬어 가라는 신호로 가볍게 받아들이면 돼요.</dd><dt>매일 바뀌나요?</dt><dd>네, 날짜(일진)에 따라 매일 새로 계산돼요.</dd></dl>
   <div class="gz-links"><a href="guides/2027-jeongmi-year.html">📖 2027년 정미년(붉은 양의 해) 알아보기 <span>가이드 읽기</span></a><a href="guides/east-vs-west-astrology.html">📖 동양 사주와 서양 점성술의 차이 <span>가이드 읽기</span></a></div>
   <p class="gz-note">이 테스트는 재미와 참고를 위한 콘텐츠이며, 결과는 브라우저 안에서만 계산됩니다.</p>
 </section>
@@ -898,6 +1002,314 @@
     { ico: "📦", text: "택배 상자 하나 접어서 버리기",                 why: "치운 자리는 눈에 보이는 성취가 돼요." }
   ];
 
+  /* =======================================================================
+     SAJU DATA — 천간·지지·십신 (내 일간 × 오늘 일진)
+     ======================================================================= */
+  var STEM_INFO = [
+    { ko: "갑목", hanja: "甲", nick: "곧게 뻗는 큰 나무" },
+    { ko: "을목", hanja: "乙", nick: "유연한 넝쿨과 화초" },
+    { ko: "병화", hanja: "丙", nick: "환하게 비추는 태양" },
+    { ko: "정화", hanja: "丁", nick: "은은한 등불" },
+    { ko: "무토", hanja: "戊", nick: "든든한 산과 들판" },
+    { ko: "기토", hanja: "己", nick: "만물을 키우는 밭흙" },
+    { ko: "경금", hanja: "庚", nick: "단단한 원석과 칼" },
+    { ko: "신금", hanja: "辛", nick: "세공된 보석" },
+    { ko: "임수", hanja: "壬", nick: "큰 강과 바다" },
+    { ko: "계수", hanja: "癸", nick: "이슬비와 샘물" }
+  ];
+
+  var BRANCH_INFO = [
+    { ko: "자", hanja: "子", mainStem: 9, dir: "북쪽",   time: "밤 11시~새벽 1시 (자시)" },
+    { ko: "축", hanja: "丑", mainStem: 5, dir: "북동쪽", time: "새벽 1시~3시 (축시)" },
+    { ko: "인", hanja: "寅", mainStem: 0, dir: "동북쪽", time: "새벽 3시~5시 (인시)" },
+    { ko: "묘", hanja: "卯", mainStem: 1, dir: "동쪽",   time: "아침 5시~7시 (묘시)" },
+    { ko: "진", hanja: "辰", mainStem: 4, dir: "동남쪽", time: "아침 7시~9시 (진시)" },
+    { ko: "사", hanja: "巳", mainStem: 2, dir: "남동쪽", time: "오전 9시~11시 (사시)" },
+    { ko: "오", hanja: "午", mainStem: 3, dir: "남쪽",   time: "낮 11시~오후 1시 (오시)" },
+    { ko: "미", hanja: "未", mainStem: 5, dir: "남서쪽", time: "오후 1시~3시 (미시)" },
+    { ko: "신", hanja: "申", mainStem: 6, dir: "서남쪽", time: "오후 3시~5시 (신시)" },
+    { ko: "유", hanja: "酉", mainStem: 7, dir: "서쪽",   time: "저녁 5시~7시 (유시)" },
+    { ko: "술", hanja: "戌", mainStem: 4, dir: "서북쪽", time: "저녁 7시~9시 (술시)" },
+    { ko: "해", hanja: "亥", mainStem: 8, dir: "북서쪽", time: "밤 9시~11시 (해시)" }
+  ];
+
+  /* 오행: 0 목 · 1 화 · 2 토 · 3 금 · 4 수 (천간 index/2 가 오행) */
+  var ELEMS = [
+    { ko: "목" }, { ko: "화" }, { ko: "토" }, { ko: "금" }, { ko: "수" }
+  ];
+  var ELEM_COLOR = [
+    { name: "새싹 민트", hex: "#86CFA8" },
+    { name: "소프트 코랄", hex: "#FF9A8A" },
+    { name: "오트 베이지", hex: "#DEC79E" },
+    { name: "실버 미스트", hex: "#C9D4EA" },
+    { name: "아이스 블루", hex: "#8FCBEA" }
+  ];
+  var ELEM_ITEM = [
+    { ico: "🌿", name: "허브 화분", why: "초록 기운을 눈에 두면 마음이 맑아져요." },
+    { ico: "🕯️", name: "따뜻한 캔들·전등", why: "환한 빛이 오늘의 기운을 북돋아 줘요." },
+    { ico: "🍪", name: "구운 과자·머그컵", why: "손에 닿는 포근함이 마음을 다독여 줘요." },
+    { ico: "🤍", name: "실버 액세서리·화이트 노트", why: "반듯한 흰색 소품이 기분을 정돈해 줘요." },
+    { ico: "💧", name: "물병·블루 펜", why: "물처럼 유연한 기운을 곁에 두어 보세요." }
+  ];
+
+  /* 십신 10종: group = 비겁·식상·재성·관성·인성 */
+  var GODS = {
+    "비견": {
+      hanja: "比肩", group: "비겁", score: 2,
+      areaW: { work: 4, money: 0, love: -2, health: 4 },
+      outer: "나와 기운이 같은 비견이 천간에 떠올라, 내 생각과 고집이 또렷해지고 하고 싶은 일이 먼저 눈에 들어오는 날이에요.",
+      inner: "지지로도 비견이 받쳐 주니 가까운 동료·친구와 어깨를 나란히 할 일이 생기고, 여럿이 같은 방향을 볼 때 힘이 붙어요.",
+      work: "내 방식대로 밀고 나가는 힘이 좋은 날이에요. 다만 동료와 역할이 겹치면 시작 전에 미리 나눠 두는 게 좋아요.",
+      money: "들어오는 돈도 쓰는 돈도 내 기준대로 움직여요. 친구와의 더치페이나 함께 쓰는 돈은 처음에 분명히 정해 두세요.",
+      love: "솔직한 내 마음이 그대로 전해지는 날이에요. 상대가 꼭 같은 속도일 필요는 없다는 걸 기억하면 더 편안해요.",
+      health: "기운이 또렷해 몸이 가벼워요. 평소보다 많이 해 보려다 지치지 않게 페이스만 지키면 좋아요.",
+      total: "내 기준이 또렷해지는 날, 주도권을 쥐되 주변의 속도도 챙기면 좋아요.",
+      caution: "고집이 세지면 도움을 받을 곳도 놓쳐요. 한 번은 상대 말을 끝까지 들어 보세요.",
+      advice: "하고 싶은 일 하나만 정해 두고 나머지는 욕심내지 않으면 좋은 날이에요.",
+      missions: [
+        { ico: "🗣️", text: "생각만 하던 아이디어 하나를 동료나 친구에게 먼저 말해 보기", why: "먼저 꺼낸 한마디가 오늘의 주도권을 만들어 줘요." },
+        { ico: "🤝", text: "혼자 하던 일 하나를 골라 누군가에게 부탁해 보기", why: "나눠 맡기면 내 일이 더 빨리 끝나요." },
+        { ico: "🪞", text: "거울 앞에서 오늘의 목표를 한 문장으로 말해 보기", why: "소리 내어 말하면 마음이 한 방향으로 모여요." }
+      ]
+    },
+    "겁재": {
+      hanja: "劫財", group: "비겁", score: -3,
+      areaW: { work: 3, money: -7, love: -3, health: 2 },
+      outer: "경쟁심을 부르는 겁재가 천간에 올라, 누군가와 겨루고 싶은 마음이 앞서고 승부욕이 생기면 평소보다 과감해지는 날이에요.",
+      inner: "속으로는 겁재가 함께 움직여 친한 사람과도 작은 자존심 다툼이 생기기 쉬워요. 한 박자 쉬어 가면 오히려 일이 잘 풀려요.",
+      work: "밀어붙이는 힘은 최고지만 동료와 공을 다투면 분위기가 식어요. 결과보다 과정을 나눠 보세요.",
+      money: "지출이 커지기 쉬운 날이에요. 누군가에게 보여 주기 위한 소비, 충동 결제는 하루만 미뤄 보세요.",
+      love: "설렘과 질투가 한꺼번에 올라올 수 있어요. 상대를 시험하지 말고 솔직하게 물어보세요.",
+      health: "기운이 넘쳐 화가 나기 쉽지만 몸이 따라오지 못해요. 10분만 조용히 숨을 고르세요.",
+      total: "경쟁심이 올라오는 날, 승부를 고르면 성장하고 자존심만 앞세우면 지쳐요.",
+      caution: "큰 지출과 큰 경쟁은 한 번 더 생각해 보세요. 오늘은 지키는 게 이득이에요.",
+      advice: "넘치는 힘은 남과 겨루기보다 내 일의 속도를 올리는 데 써 보세요.",
+      missions: [
+        { ico: "🙇", text: "누군가에게 먼저 ‘고마워’ 한마디 전하기", why: "먼저 내려놓는 쪽이 오늘의 흐름을 가져가요." },
+        { ico: "🛒", text: "장바구니에 담은 것 중 하나만 빼고 주문하기", why: "하나만 빼도 지갑이 지켜져요." },
+        { ico: "🤝", text: "작은 다툼에서 한 번 먼저 웃어 주기", why: "한 번의 양보가 관계의 온도를 지켜 줘요." }
+      ]
+    },
+    "식신": {
+      hanja: "食神", group: "식상", score: 7,
+      areaW: { work: 6, money: 4, love: 6, health: 5 },
+      outer: "내 기운이 밖으로 부드럽게 뻗어 나가는 식신이 천간에 떠올라, 표현이 자연스럽고 마음이 느긋해지는 날이에요.",
+      inner: "지지로 식신이 받쳐 주니 맛있는 것과 좋아하는 것에서 기운이 차올라요. 한 끼를 정성껏 챙기면 하루가 풍요로워져요.",
+      work: "배운 것과 재능이 자연스럽게 드러나요. 발표하거나 결과물을 보여 주는 자리에서 좋은 흐름이 생겨요.",
+      money: "꾸준히 들어오는 돈이 안정적이에요. 좋아하는 것에 쓰는 돈도 오늘은 기분 좋은 씨앗이 돼요.",
+      love: "다정한 한마디와 편안한 분위기가 관계를 부드럽게 만들어요. 함께 맛있는 걸 나누면 더 좋아요.",
+      health: "식욕과 기분이 함께 올라오는 날이에요. 즐겁게 먹되 늦은 밤 과식만 피하면 컨디션이 좋아요.",
+      total: "여유와 표현이 따라오는 날, 좋아하는 일에 마음을 기울이면 복이 모여요.",
+      caution: "편안함에 기대어 해야 할 일을 미루지는 마세요. 하나만 끝내도 충분해요.",
+      advice: "오늘은 내 재능을 한 번 보여 주는 날로 써 보세요. 생각보다 반응이 좋아요.",
+      missions: [
+        { ico: "🍽️", text: "좋아하는 음식 한 가지를 정성껏 골라 먹기", why: "입이 즐거우면 마음도 따라 풀려요." },
+        { ico: "✨", text: "내가 잘하는 것 하나를 한 줄로 적어 누군가에게 보여 주기", why: "작은 자랑이 오늘의 복을 불러요." },
+        { ico: "📷", text: "오늘의 기분을 사진 한 장으로 남기기", why: "좋은 기분은 남겨 둘수록 오래가요." }
+      ]
+    },
+    "상관": {
+      hanja: "傷官", group: "식상", score: 0,
+      areaW: { work: 5, money: 1, love: 2, health: -4 },
+      outer: "재능과 끼를 밖으로 쏟아 내는 상관이 천간에 올라, 생각이 빠르고 말도 따라 빨라지는 날이에요.",
+      inner: "지지로 상관이 깔려 있어 기존 방식이 답답하게 느껴질 수 있어요. 고치고 싶은 마음은 조언으로만 부드럽게 건네세요.",
+      work: "새로운 방식을 제안하기 좋은 날이에요. 윗사람이나 규칙과 부딪히지 않게 말투만 다듬으면 더 좋아요.",
+      money: "머리에서 나온 아이디어가 수입으로 이어질 수 있어요. 기분 좋아서 하는 소비만 한 번 멈춰 보세요.",
+      love: "표현력이 살아나 관계의 분위기를 밝혀요. 농담이 지나쳐 상대의 자존심을 건드리지 않도록 한 번 더 생각해요.",
+      health: "생각이 많아지고 잠들기 어려울 수 있어요. 자기 전 화면을 일찍 내려놓고 몸을 풀어 주세요.",
+      total: "재능과 표현력이 빛나는 날, 말은 부드럽게 실력은 과감하게 써 보세요.",
+      caution: "날카로운 말은 오해를 만들기 쉬워요. 오늘은 한 번 더 다듬어 말하세요.",
+      advice: "떠오른 아이디어는 흘려보내지 말고 메모해 두세요. 한 줄이 씨앗이 돼요.",
+      missions: [
+        { ico: "📝", text: "떠오른 아이디어 하나를 메모장에 적어 두기", why: "기록해 둔 생각만 나중에 쓸 수 있어요." },
+        { ico: "💬", text: "고치고 싶은 것 대신 칭찬할 것 하나를 먼저 말하기", why: "부드러운 말이 내 재능까지 빛나게 해요." },
+        { ico: "🎧", text: "좋아하는 노래 한 곡을 끝까지 집중해서 듣기", why: "머리가 바쁠 때는 귀를 채워 주는 게 약이에요." }
+      ]
+    },
+    "편재": {
+      hanja: "偏財", group: "재성", score: 3,
+      areaW: { work: 5, money: 8, love: 4, health: -3 },
+      outer: "활동 반경을 넓혀 주는 편재가 천간에 떠올라, 사람도 기회도 평소보다 자주 눈에 들어오는 날이에요.",
+      inner: "지지로 편재가 받쳐 주니 밖에서 들어오는 소식과 부수입의 기회가 생기기 좋아요.",
+      work: "발로 뛰고 사람을 만나는 일이 잘 풀려요. 계획에 없던 제안이 들어오면 한 번은 들어 보세요.",
+      money: "기회가 오지만 들어온 만큼 나가기도 쉬워요. 수입이 생기면 먼저 얼마라도 떼어 두세요.",
+      love: "새로운 사람에게 마음이 기울기 쉬워요. 반짝임보다 대화가 통하는 사람인지 살펴보세요.",
+      health: "약속이 많아지고 컨디션이 들쭉날쭉해질 수 있어요. 한 끼와 수면 한 시간은 꼭 지키세요.",
+      total: "기회와 사람이 드나드는 날, 잡을 것 하나만 확실히 잡아도 충분해요.",
+      caution: "여러 기회를 한꺼번에 잡으려다 다 놓칠 수 있어요. 우선순위를 먼저 정하세요.",
+      advice: "평소와 다른 길이나 전화 한 통이 오늘의 기회를 불러요.",
+      missions: [
+        { ico: "🚶", text: "평소와 다른 길로 한 번 다녀오기", why: "새로운 동선에서 새로운 기회가 보여요." },
+        { ico: "🧾", text: "오늘 들어온 돈과 나간 돈을 한 줄 적어 보기", why: "흐름을 적어야 잡을 돈이 보여요." },
+        { ico: "📞", text: "연락이 뜸했던 사람에게 안부 문자 한 통 보내기", why: "가벼운 인사가 인연을 다시 열어요." }
+      ]
+    },
+    "정재": {
+      hanja: "正財", group: "재성", score: 8,
+      areaW: { work: 6, money: 9, love: 3, health: 2 },
+      outer: "한 땀 한 땀 쌓는 정재가 천간에 떠올라, 눈앞의 일을 정확하게 해내고 싶은 마음이 커지는 날이에요.",
+      inner: "지지로 정재가 받쳐 주니 알뜰한 계산과 안정적인 흐름이 따라와요. 작은 성실이 눈에 보이는 날이에요.",
+      work: "차곡차곡 쌓을 일이 잘 풀려요. 서류·숫자처럼 정확함이 필요한 일을 먼저 끝내면 하루가 시원해져요.",
+      money: "안정적인 재물운이에요. 큰 지출보다 저축·기록에 마음이 가면 그대로 따라 주세요.",
+      love: "진심과 책임감이 매력으로 보여요. 말보다 행동으로 챙겨 주면 마음이 잘 전해져요.",
+      health: "규칙적인 생활이 몸을 지켜 줘요. 정해진 시간에 먹고 자는 것만으로 컨디션이 좋아져요.",
+      total: "성실함이 그대로 결과로 쌓이는 날, 눈앞의 작은 일부터 차근차근 해내 보세요.",
+      caution: "알뜰함이 지나쳐 나를 아끼지 마세요. 오늘은 작은 것 하나쯤은 써도 좋아요.",
+      advice: "오늘은 하나를 끝까지 마무리하는 데 집중해 보세요. 완성이 곧 재물운이 돼요.",
+      missions: [
+        { ico: "🧾", text: "오늘 지출 내역을 한 줄이라도 기록하기", why: "기록만 해도 새는 돈이 눈에 보여요." },
+        { ico: "🪙", text: "천 원이라도 저금통이나 저축에 넣기", why: "작은 씨앗이 오늘의 재물운을 이어 줘요." },
+        { ico: "📂", text: "미뤄 둔 서류나 청구서 하나 정리하기", why: "정리한 자리만큼 마음이 놓여요." }
+      ]
+    },
+    "편관": {
+      hanja: "偏官", group: "관성", score: -1,
+      areaW: { work: 8, money: -1, love: -2, health: -5 },
+      outer: "나를 다그치는 편관이 천간에 올라, 해야 할 일이 또렷하게 다가오고 긴장감이 감도는 날이에요.",
+      inner: "지지로 편관이 받쳐 주니 예상치 못한 변수나 갑작스러운 요청이 들어올 수 있어요. 차분하게 대응하면 오히려 실력이 돼요.",
+      work: "난도 높은 일이 눈앞에 있어도 해낼 힘이 생겨요. 가장 어려운 일을 오전에 먼저 배치해 보세요.",
+      money: "들어올 돈은 있지만 지출 관리가 필요해요. 급하게 결정해야 하는 결제와 계약은 하루만 미뤄 보세요.",
+      love: "마음에 긴장이 생겨 상대에게 엄격해지기 쉬워요. 조언보다 ‘힘들었겠다’ 한마디가 관계를 지켜 줘요.",
+      health: "긴장이 몸으로 올라와 어깨와 목이 뻣뻣해질 수 있어요. 짧게라도 스트레칭하고 숨을 깊게 쉬어요.",
+      total: "압박이 크지만 그만큼 성장하는 날, 할 일을 쪼개 하나씩 해내면 오히려 뿌듯해요.",
+      caution: "무리하게 버티다 지치지 않도록 한 번 쉬어 가는 여유를 잊지 마세요.",
+      advice: "가장 하기 싫은 일 하나를 끝내면 스스로에게 작은 보상을 주세요.",
+      missions: [
+        { ico: "⏱️", text: "가장 하기 싫은 일 하나를 5분만 시작해 보기", why: "5분만 하면 생각보다 금방 끝나요." },
+        { ico: "🧘", text: "어깨를 천천히 돌리고 허리를 펴 보기", why: "굳은 몸을 풀면 마음도 같이 풀려요." },
+        { ico: "🏅", text: "오늘 해낸 일 하나를 소리 내어 칭찬해 주기", why: "스스로를 인정해 줘야 기운이 오래가요." }
+      ]
+    },
+    "정관": {
+      hanja: "正官", group: "관성", score: 3,
+      areaW: { work: 8, money: 4, love: 3, health: 1 },
+      outer: "명예와 책임을 뜻하는 정관이 천간에 떠올라, 규칙을 지키고 바르게 보이고 싶은 마음이 커지는 날이에요.",
+      inner: "지지로 정관이 받쳐 주니 윗사람이나 공식적인 자리에서 좋은 인정이 와요. 약속을 정확히 지키는 것이 곧 운이 돼요.",
+      work: "공적인 일과 책임이 잘 풀려요. 보고·문서·면접처럼 격식 있는 자리에서 특히 좋은 흐름이 생겨요.",
+      money: "안정적인 수입이 따라와요. 급여·계약처럼 정해진 돈은 조건을 꼼꼼히 확인해 보세요.",
+      love: "진지하고 믿음직한 모습이 매력으로 보여요. 관계를 한 단계 정리하는 이야기가 나오기 좋은 날이에요.",
+      health: "자세가 곧 컨디션이에요. 허리를 펴고 바르게 앉는 것만으로 하루가 가벼워져요.",
+      total: "책임과 규칙이 나를 다듬어 주는 날, 공적인 자리에서 이름을 반듯하게 남겨 보세요.",
+      caution: "남의 눈을 의식하다 기분이 눌리지 않도록 나만의 기준도 함께 챙기세요.",
+      advice: "약속 시간 5분 먼저 도착해 보세요. 작은 성실이 좋은 인상을 만들어요.",
+      missions: [
+        { ico: "⏰", text: "오늘 약속 시간을 5분 먼저 지키기", why: "작은 성실이 오늘의 인상을 만들어요." },
+        { ico: "📮", text: "정리되지 않은 서류나 메일 하나를 반듯하게 마무리하기", why: "깔끔한 마무리가 신뢰를 쌓아요." },
+        { ico: "🙇", text: "윗사람이나 선배에게 감사 인사 한 번 전하기", why: "예의 한마디가 귀인을 가까이 불러요." }
+      ]
+    },
+    "편인": {
+      hanja: "偏印", group: "인성", score: 2,
+      areaW: { work: 4, money: -3, love: -1, health: -3 },
+      outer: "직관과 남다른 시선의 편인이 천간에 올라, 평소와 다른 각도로 세상을 보게 되는 날이에요. 한 가지에 깊이 꽂혀요.",
+      inner: "지지로 편인이 받쳐 주니 혼자만의 시간이 필요하고 새로운 분야에 눈이 떠요. 기존 틀을 하나 바꿔 보기 좋아요.",
+      work: "집중력이 깊어지는 대신 곁길로 새기 쉬워요. 시간을 정해 놓고 몰입하면 효율이 두 배가 돼요.",
+      money: "생각지 못한 지출이 생기기 쉬워요. 하고 싶은 것보다 꼭 해야 하는 것에 먼저 쓰세요.",
+      love: "마음이 섬세해져 상대의 말을 곱씹게 될 수 있어요. 궁금한 건 혼자 추측하지 말고 물어보세요.",
+      health: "생각이 꼬리에 꼬리를 물어 잠이 얕아질 수 있어요. 자기 전 걱정을 종이에 적어 내려놓으세요.",
+      total: "직관이 예리해지는 날, 떠오른 아이디어 하나를 골라 작게라도 현실로 옮겨 보세요.",
+      caution: "혼자만의 해석으로 오해를 키우지 않도록 물어보는 용기를 내 보세요.",
+      advice: "10분만 아무것도 하지 않고 멍하니 있어 보세요. 정리가 그 안에서 일어나요.",
+      missions: [
+        { ico: "🔍", text: "좋아하는 주제 하나를 10분만 더 파고들어 보기", why: "몰입한 시간은 오늘의 실력이 돼요." },
+        { ico: "📝", text: "잠들기 전 걱정거리를 종이에 세 줄 적어 두기", why: "꺼내 적으면 생각이 덜 맴돌아요." },
+        { ico: "🗺️", text: "익숙한 길 말고 새로운 길로 한 번 돌아오기", why: "새로운 시선이 아이디어를 깨워요." }
+      ]
+    },
+    "정인": {
+      hanja: "正印", group: "인성", score: 6,
+      areaW: { work: 5, money: 3, love: 4, health: 5 },
+      outer: "나를 감싸 주는 정인이 천간에 떠올라, 마음이 편안하고 누군가의 도움과 배움이 따라오는 날이에요.",
+      inner: "지지로 정인이 받쳐 주니 귀인의 조언이나 오래 미뤄 둔 공부가 잘 풀려요. 감사한 마음을 전하면 더 커져요.",
+      work: "배우고 익히는 일에 좋은 날이에요. 모르는 것을 물어보면 생각보다 좋은 답을 얻어요.",
+      money: "큰 지출보다 들어오는 돈이 안정적이에요. 미뤄 둔 청구서나 정산을 처리하면 마음이 놓여요.",
+      love: "따뜻한 배려가 관계를 포근하게 만들어요. 상대의 이야기를 끝까지 들어 주면 사이가 더 가까워져요.",
+      health: "몸과 마음이 편안해 회복력이 좋은 날이에요. 따뜻한 물로 목을 적시고 푹 쉬면 컨디션이 올라와요.",
+      total: "보호와 배움이 따르는 날, 주변의 도움을 반갑게 받아들이고 감사를 전해 보세요.",
+      caution: "편안함에 기대어 결정을 미루지는 마세요. 작은 결정 하나면 충분해요.",
+      advice: "누군가에게 조언을 구해 보세요. 한마디가 막힌 곳을 열어 줘요.",
+      missions: [
+        { ico: "💌", text: "고마운 사람 한 명에게 감사 문자 보내기", why: "감사는 전할수록 커져요." },
+        { ico: "🍵", text: "따뜻한 차 한 잔 마시며 5분 숨 고르기", why: "몸을 데우면 마음이 먼저 편해져요." },
+        { ico: "📖", text: "궁금했던 것 하나를 검색해 10분만 읽어 보기", why: "오늘의 배움은 내일의 실력이 돼요." }
+      ]
+    }
+  };
+
+  var SAJU_GAUGES = [
+    { key: "work",   ko: "일·학업운",    en: "WORK",   short: "일·학업", ico: "💼", from: "#7A5CFF", to: "#c9b0ff" },
+    { key: "money",  ko: "재물운",       en: "MONEY",  short: "재물",   ico: "💰", from: "#5B6CFF", to: "#f7e4a4" },
+    { key: "love",   ko: "연애·관계운",  en: "LOVE",   short: "연애·관계", ico: "💗", from: "#FF6899", to: "#ffc2d5" },
+    { key: "health", ko: "컨디션·건강운", en: "HEALTH", short: "컨디션", ico: "🌿", from: "#10B389", to: "#9df3e9" }
+  ];
+
+  /* 영역별로 어떤 십신(mood)을 먼저 읽을지 — 앞에 있을수록 우선 */
+  var AREA_PRIORITY = {
+    work:   ["관성", "인성", "식상", "재성", "비겁"],
+    money:  ["재성", "식상", "비겁", "관성", "인성"],
+    love:   ["식상", "재성", "인성", "관성", "비겁"],
+    health: ["인성", "식상", "비겁", "재성", "관성"]
+  };
+
+  var AREA_TIP = {
+    work: {
+      high: "집중이 잘 붙는 날이라 제일 어려운 일을 먼저 배치하면 하루가 시원하게 풀려요.",
+      mid:  "할 일을 세 개로 추려 순서대로 처리하면 무리 없이 끝나요.",
+      low:  "오늘은 벌이기보다 마무리에 집중하세요. 하나만 끝내도 충분해요."
+    },
+    money: {
+      high: "들어오는 돈이 기분 좋게 보이는 날이에요. 버는 대로 10%만 먼저 떼어 두세요.",
+      mid:  "새는 돈 하나만 막아도 남는 게 보여요. 고정 지출을 한 번만 살펴보세요.",
+      low:  "충동 결제가 하루를 흔들 수 있어요. 장바구니는 내일로 미뤄 두세요."
+    },
+    love: {
+      high: "마음이 잘 통하는 날이에요. 먼저 한마디 건네면 관계가 한 뼘 가까워져요.",
+      mid:  "평소처럼만 해도 충분해요. 짧은 안부 한 줄이 기분을 부드럽게 만들어요.",
+      low:  "말이 앞서면 꼬이기 쉬워요. 오늘은 듣는 쪽이 조금 더 유리해요."
+    },
+    health: {
+      high: "몸이 가볍고 회복도 빨라요. 잘 챙긴 만큼 하루가 더 가벼워져요.",
+      mid:  "물 한 잔과 가벼운 스트레칭만으로도 컨디션이 한 단계 올라가요.",
+      low:  "무리하면 다음 날로 이어져요. 오늘은 일찍 쉬는 게 가장 좋은 보약이에요."
+    }
+  };
+
+  /* 사주 모드 주의 포인트 — 가장 잠잠한 영역에 붙는 한 줄 */
+  var AREA_WARN = {
+    work:   "서두르면 놓치는 부분이 생겨요. 중요한 일은 한 번 더 확인하고 마무리하세요.",
+    money:  "새는 돈이 생기기 쉬운 영역이에요. 큰 결제는 하루 묻혔다가 결정하세요.",
+    love:   "말 한마디가 오해로 번지기 쉬워요. 짧게라도 솔직하게 물어보세요.",
+    health: "컨디션이 먼저 신호를 보내요. 무리한 일정은 하나쯤 덜어 내고 일찍 쉬세요."
+  };
+
+  /* 띠·별자리 흐름 문장 보강용 한 줄 */
+  var FLOW_EXTRA = {
+    high: [
+      "고마운 마음을 한 번 표현하면 좋은 기운이 더 오래 머물러요.",
+      "눈앞의 기회는 한 번 더 확인하고 확실히 잡아 보세요.",
+      "오늘의 좋은 흐름을 메모나 사진으로 남겨 두면 기분이 더 오래가요.",
+      "한 가지를 끝까지 마무리하면 내일의 문이 더 쉽게 열려요.",
+      "주변의 도움도 반갑게 받아들이세요. 혼자보다 같이 갈 때 더 멀리 가요.",
+      "작은 성공을 스스로 칭찬해 주면 운이 한 번 더 돌아와요."
+    ],
+    mid: [
+      "큰 욕심보다 오늘 몫만 해내면 충분한 날이에요.",
+      "잠깐 쉬어 가는 5분이 오후의 흐름을 바꿔 줘요.",
+      "누군가에게 한 번 웃어 주면 기분 좋은 일이 따라와요.",
+      "해야 할 일 세 개만 적어 두면 하루가 가벼워져요.",
+      "평소보다 물 한 잔 더 마시면 컨디션이 한결 올라가요.",
+      "작은 정리 하나가 마음의 여유를 만들어 줘요."
+    ],
+    low: [
+      "오늘은 나를 탓하기보다 물 흐르듯 넘기는 게 이득이에요.",
+      "중요한 말은 한 박자 쉬었다가 꺼내면 오해가 줄어요.",
+      "몸이 먼저예요. 일찍 쉬면 내일 흐름이 한결 좋아져요.",
+      "커피 대신 따뜻한 물 한 잔으로 리셋해 보세요.",
+      "미뤄도 되는 일은 내일의 나에게 맡겨도 괜찮아요.",
+      "짧은 산책이나 창문 환기만으로도 기분이 한 뼘 올라와요."
+    ]
+  };
+
   var STORE_KEY = "cozyLab.dailyFortune.v1";
   var WEEK_DAYS = ["일", "월", "화", "수", "목", "금", "토"];
   var RING_C = 2 * Math.PI * 66; /* r=66 */
@@ -966,9 +1378,179 @@
   }
 
   /* =======================================================================
+     SAJU ENGINE — 양력 생일의 일간(천간) × 그날의 일진(60갑자) → 십신
+     일진: 율리우스 적일(JDN) 60갑자 공식 (JDN + 49) mod 60  (0 = 甲子)
+     ======================================================================= */
+  function mod(n, m) { return ((n % m) + m) % m; }
+
+  function jdn(y, m, d) {
+    var a = Math.floor((14 - m) / 12);
+    var yy = y + 4800 - a;
+    var mm = m + 12 * a - 3;
+    return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+  }
+
+  function iljinIndex(y, m, d) { return mod(jdn(y, m, d) + 49, 60); }
+
+  function parseBirth(str) {
+    if (typeof str !== "string") return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str);
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var dt = new Date(y, mo - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+    if (y < 1900 || y > 2100) return null;
+    if (dt.getTime() > dayStart(new Date()).getTime()) return null;
+    return { y: y, m: mo, d: d, ymd: str };
+  }
+
+  function dayStemOf(b) { return iljinIndex(b.y, b.m, b.d) % 10; }
+
+  /* 십신: 내 일간(dayStem)과 상대 천간(targetStem)의 오행 생극 관계 + 음양 */
+  function tenGod(dayStem, targetStem) {
+    var de = Math.floor(dayStem / 2), te = Math.floor(targetStem / 2);
+    var same = (dayStem % 2) === (targetStem % 2);
+    if (de === te) return same ? "비견" : "겁재";
+    if ((de + 1) % 5 === te) return same ? "식신" : "상관";      /* 내가 생함 */
+    if ((te + 1) % 5 === de) return same ? "편인" : "정인";      /* 내가 생을 받음 */
+    if ((de + 2) % 5 === te) return same ? "편재" : "정재";      /* 내가 극함 */
+    return same ? "편관" : "정관";                                 /* 내가 극을 받음 */
+  }
+
+  function sajuSign(birth) {
+    var b = parseBirth(birth);
+    if (!b) return null;
+    var st = dayStemOf(b);
+    var info = STEM_INFO[st];
+    return {
+      key: b.ymd, ko: info.ko + " 일간", glyph: info.hanja, emo: null,
+      trait: info.nick, birth: b, stem: st
+    };
+  }
+
+  function primaryGod(gOuter, gInner, area) {
+    var order = AREA_PRIORITY[area];
+    var ro = order.indexOf(GODS[gOuter].group);
+    var ri = order.indexOf(GODS[gInner].group);
+    return ro <= ri ? gOuter : gInner;
+  }
+
+  /* 영역 한 줄 팁의 강도: 십신이 그 영역에 주는 방향(areaW)과 점수를 함께 본다 */
+  function areaTipTier(v, w) {
+    if (w >= 5) return "high";
+    if (w >= 1) return v >= 86 ? "high" : (v >= 70 ? "mid" : "low");
+    if (w === 0) return v >= 88 ? "high" : (v >= 72 ? "mid" : "low");
+    if (w > -4) return v >= 84 ? "mid" : "low";
+    return "low";
+  }
+
+  /* 그날의 일진과 점수만 (7일 흐름 계산에도 사용) */
+  function sajuScore(birth, dk) {
+    var b = parseBirth(birth);
+    if (!b) return 0;
+    var p = dk.split("-");
+    var idx = iljinIndex(+p[0], +p[1], +p[2]);
+    var gS = idx % 10, gB = idx % 12;
+    var dStem = dayStemOf(b);
+    var gOuter = tenGod(dStem, gS);
+    var gInner = tenGod(dStem, BRANCH_INFO[gB].mainStem);
+    var rng = makeRng("cozy-daily-saju|v1|" + dk + "|" + birth);
+    var noise = Math.round(rng() * 14 - 7);
+    return clamp(Math.round(71 + GODS[gOuter].score + GODS[gInner].score * 0.75 + noise), 55, 98);
+  }
+
+  function getSajuFortune(birth, dk) {
+    var b = parseBirth(birth);
+    if (!b) return null;
+    var p = dk.split("-");
+    var idx = iljinIndex(+p[0], +p[1], +p[2]);
+    var gS = idx % 10, gB = idx % 12;
+    var dStem = dayStemOf(b);
+    var gOuter = tenGod(dStem, gS);
+    var gInner = tenGod(dStem, BRANCH_INFO[gB].mainStem);
+
+    var stO = STEM_INFO[dStem], stD = STEM_INFO[gS], brD = BRANCH_INFO[gB];
+    var G_O = GODS[gOuter], G_I = GODS[gInner];
+
+    var rng = makeRng("cozy-daily-saju|v1|" + dk + "|" + birth);
+    var noise = Math.round(rng() * 14 - 7);
+    var score = clamp(Math.round(71 + G_O.score + G_I.score * 0.75 + noise), 55, 98);
+    var tier = tierOf(score);
+
+    var g = {}, pri = {};
+    for (var i = 0; i < SAJU_GAUGES.length; i++) {
+      var ak = SAJU_GAUGES[i].key;
+      pri[ak] = primaryGod(gOuter, gInner, ak);
+      g[ak] = clamp(score + GODS[pri[ak]].areaW[ak] + Math.round(rng() * 10 - 5), 45, 99);
+    }
+
+    var best = SAJU_GAUGES[0].key, worst = SAJU_GAUGES[0].key;
+    for (var j = 1; j < SAJU_GAUGES.length; j++) {
+      var kj = SAJU_GAUGES[j].key;
+      if (g[kj] > g[best]) best = kj;
+      if (g[kj] < g[worst]) worst = kj;
+    }
+    var bestDef = SAJU_GAUGES.filter(function (x) { return x.key === best; })[0];
+    var worstDef = SAJU_GAUGES.filter(function (x) { return x.key === worst; })[0];
+
+    var areas = {};
+    for (var k = 0; k < SAJU_GAUGES.length; k++) {
+      var ak2 = SAJU_GAUGES[k].key;
+      areas[ak2] = GODS[pri[ak2]][ak2] + " " + AREA_TIP[ak2][areaTipTier(g[ak2], GODS[pri[ak2]].areaW[ak2])];
+    }
+
+    /* 행운 포인트: 색 = 오늘 천간을 살려 주는 오행, 방위·시간·시 = 오늘 일진 지지, 아이템 = 내 일간 오행 */
+    var helpElem = (Math.floor(gS / 2) + 4) % 5;
+    var color = {
+      name: ELEM_COLOR[helpElem].name,
+      hex: ELEM_COLOR[helpElem].hex,
+      why: "오늘 천간 " + stD.ko + " 기운을 살려 주는 " + ELEMS[helpElem].ko + " 기운의 색이에요."
+    };
+    var dir = { name: brD.dir, why: "오늘 일진 지지 " + brD.hanja + "가 가리키는 방향이에요." };
+    var time = { label: brD.time, why: "오늘 일진 지지 " + brD.hanja + "의 기운이 살아나는 시간대예요." };
+    var myElem = Math.floor(dStem / 2);
+    var itemSrc = ELEM_ITEM[myElem];
+    var item = {
+      ico: itemSrc.ico, name: itemSrc.name,
+      why: "내 일간 " + stO.ko + "의 " + ELEMS[myElem].ko + " 기운을 닮은 아이템 — " + itemSrc.why
+    };
+
+    var mRng = makeRng("cozy-daily-saju-mission|v1|" + dk + "|" + dStem);
+    var mission = G_O.missions[Math.floor(mRng() * G_O.missions.length)];
+
+    var gz = STEM_INFO[gS].ko.charAt(0) + BRANCH_INFO[gB].ko;
+    var gzH = stD.hanja + brD.hanja;
+    var brFull = brD.ko + ELEMS[Math.floor(brD.mainStem / 2)].ko;
+
+    return {
+      dateKey: dk,
+      score: score,
+      tier: tier,
+      gauges: g,
+      areas: areas,
+      line: G_O.total,
+      flowHtml:
+        "<b>" + stO.ko + "(" + stO.hanja + ")</b> 일간이 오늘 <b>" + gz + "(" + gzH + ")일</b>을 만났어요. " +
+        "천간 <b>" + stD.ko + "</b>" + josa(stD.ko, "은", "는") + " <b>" + gOuter + "</b>, 지지 <b>" + brFull + "</b>" + josa(brFull, "은", "는") + " <b>" + gInner + "</b> 기운으로 들어와요. " +
+        G_O.outer + " " + G_I.inner + " " +
+        "오늘은 <b>" + bestDef.short + "</b>에 힘을 싣고 <b>" + worstDef.short + "</b>" + josa(worstDef.short, "은", "는") + " 한 박자 쉬어 가면 좋아요. " + G_O.advice,
+      iljin: {
+        day: gz + "(" + gzH + ")일",
+        meHanja: stO.hanja, meKo: stO.ko + " · " + stO.nick,
+        todayHanja: gzH, todaySub: "천간 " + gOuter + " · 지지 " + gInner
+      },
+      best: best, worst: worst, bestShort: bestDef.short, worstShort: worstDef.short,
+      caution: AREA_WARN[worst],
+      lucky: { color: color, dir: dir, time: time, item: item },
+      mission: mission
+    };
+  }
+
+  /* =======================================================================
      DETERMINISTIC FORTUNE  (date + sign -> same result everywhere)
      ======================================================================= */
   function getFortune(type, key, dk) {
+    if (type === "saju") return getSajuFortune(key, dk);
     var rng = makeRng("cozy-daily-fortune|v1|" + dk + "|" + type + "|" + key);
 
     var score = 60 + Math.floor(rng() * 40);            /* 60 ~ 99 */
@@ -986,6 +1568,8 @@
     var color = COLORS[Math.floor(rng() * COLORS.length)];
     var menu = MENUS[Math.floor(rng() * MENUS.length)];
     var noble = NOBLES[Math.floor(rng() * NOBLES.length)];
+    /* 한 줄 더: 같은 날 같은 결과를 유지하면서 흐름 문장을 풍성하게 */
+    var extra = pick(rng, FLOW_EXTRA[tier]);
     /* the daily mission is the same for everyone today, whichever sign you pick */
     var mission = MISSIONS[Math.floor(makeRng("cozy-daily-mission|v1|" + dk)() * MISSIONS.length)];
 
@@ -1006,7 +1590,7 @@
       gauges: g,
       line: line,
       mood: mood,
-      flow: "타고난 " + sign.trait + josa(sign.trait, "이", "가") + " 오늘은 " + mood + " 하루예요. " + HIGH[best],
+      flow: "타고난 " + sign.trait + josa(sign.trait, "이", "가") + " 오늘은 " + mood + " 하루예요. " + HIGH[best] + " " + extra,
       best: best,
       worst: worst,
       lucky: { time: time, color: color, menu: menu, noble: noble },
@@ -1015,6 +1599,7 @@
   }
 
   function findSign(type, key) {
+    if (type === "saju") return sajuSign(key);
     var list = SIGNS[type];
     if (!list) return null;
     for (var i = 0; i < list.length; i++) if (list[i].key === key) return list[i];
@@ -1043,7 +1628,7 @@
       var d = JSON.parse(raw);
       if (!d || typeof d !== "object") return empty;
       return {
-        type: (d.type === "zodiac" || d.type === "star") ? d.type : null,
+        type: (d.type === "zodiac" || d.type === "star" || d.type === "saju") ? d.type : null,
         sign: typeof d.sign === "string" ? d.sign : null,
         streak: typeof d.streak === "number" ? d.streak : 0,
         lastDone: typeof d.lastDone === "string" ? d.lastDone : null,
@@ -1084,14 +1669,20 @@
     start: document.getElementById("screen-start"),
     result: document.getElementById("screen-result"),
     myCard: document.getElementById("myCard"),
+    myKicker: document.getElementById("myKicker"),
     myEmo: document.getElementById("myEmo"),
     myName: document.getElementById("myName"),
     mySub: document.getElementById("mySub"),
     myGo: document.getElementById("myGo"),
     tabZodiac: document.getElementById("tabZodiac"),
     tabStar: document.getElementById("tabStar"),
+    tabSaju: document.getElementById("tabSaju"),
     pickHint: document.getElementById("pickHint"),
     signGrid: document.getElementById("signGrid"),
+    sajuPanel: document.getElementById("sajuPanel"),
+    sajuBirth: document.getElementById("sajuBirth"),
+    sajuGo: document.getElementById("sajuGo"),
+    sajuErr: document.getElementById("sajuErr"),
 
     resIco: document.getElementById("resIco"),
     resName: document.getElementById("resName"),
@@ -1100,9 +1691,19 @@
     ringFg: document.getElementById("ringFg"),
     verdict: document.getElementById("verdict"),
     resLine: document.getElementById("resLine"),
+    flowLabel: document.getElementById("flowLabel"),
     flowText: document.getElementById("flowText"),
+    sajuIljin: document.getElementById("sajuIljin"),
+    iljinDay: document.getElementById("iljinDay"),
+    iljinMe: document.getElementById("iljinMe"),
+    iljinMeKo: document.getElementById("iljinMeKo"),
+    iljinToday: document.getElementById("iljinToday"),
+    iljinTodayKo: document.getElementById("iljinTodayKo"),
     gauges: document.getElementById("gauges"),
     warnBox: document.getElementById("warnBox"),
+    sajuAreaLabel: document.getElementById("sajuAreaLabel"),
+    sajuAreas: document.getElementById("sajuAreas"),
+    luckyLabel: document.getElementById("luckyLabel"),
     lucky: document.getElementById("lucky"),
     missionCard: document.getElementById("missionCard"),
     mDay: document.getElementById("mDay"),
@@ -1152,10 +1753,25 @@
   function renderTabs() {
     el.tabZodiac.setAttribute("aria-selected", state.tab === "zodiac" ? "true" : "false");
     el.tabStar.setAttribute("aria-selected", state.tab === "star" ? "true" : "false");
+    el.tabSaju.setAttribute("aria-selected", state.tab === "saju" ? "true" : "false");
+    var isSaju = state.tab === "saju";
+    el.signGrid.hidden = isSaju;
+    el.sajuPanel.hidden = !isSaju;
+    if (isSaju) {
+      el.sajuBirth.max = todayKey();
+      var d = readStore();
+      if (d.type === "saju" && parseBirth(d.sign)) el.sajuBirth.value = d.sign;
+      el.sajuErr.hidden = true;
+      el.pickHint.textContent = "생년월일을 넣으면 오늘 일진과 내 일간을 맞춰 오늘의 사주를 바로 열어 드려요.";
+      return;
+    }
     el.signGrid.setAttribute("aria-label", state.tab === "zodiac" ? "띠 선택" : "별자리 선택");
+    var dd = readStore();
+    if (!(dd.type === state.tab && dd.sign)) el.pickHint.textContent = "한 번 고르면 다음부터는 원터치로 오늘 운세가 열려요.";
   }
 
   function renderGrid() {
+    if (state.tab === "saju") { el.signGrid.innerHTML = ""; return; }
     var d = readStore();
     var list = SIGNS[state.tab];
     var frag = document.createDocumentFragment();
@@ -1203,15 +1819,22 @@
     el.myEmo.textContent = signIcon(s);
     el.myEmo.className = "my-emo" + (s.glyph && !s.emo ? " glyph" : "");
     el.myName.textContent = s.ko;
+    el.myKicker.textContent = d.type === "saju" ? "MY SAJU" : "MY SIGN";
 
     var streak = liveStreak(d);
     var bits = [];
+    if (d.type === "saju") {
+      var b = s.birth || parseBirth(d.sign);
+      if (b) bits.push(b.y + "." + pad2(b.m) + "." + pad2(b.d) + "생");
+    }
     if (d.done && d.done[todayKey()]) bits.push("오늘 미션 완료 ✨");
     else bits.push("오늘 미션 아직이에요");
     if (streak > 0) bits.push("연속 " + streak + "일째");
     el.mySub.textContent = bits.join(" · ");
 
-    el.pickHint.textContent = "다른 " + (d.type === "zodiac" ? "띠" : "별자리") + "로 바꾸려면 아래에서 골라 주세요.";
+    if (state.tab !== "saju" && d.type === state.tab) {
+      el.pickHint.textContent = "다른 " + (d.type === "zodiac" ? "띠" : "별자리") + "로 바꾸려면 아래에서 골라 주세요.";
+    }
   }
 
   function renderStart() {
@@ -1230,6 +1853,28 @@
     state.tab = "star";
     renderStart();
   });
+  el.tabSaju.addEventListener("click", function () {
+    if (state.tab === "saju") return;
+    state.tab = "saju";
+    renderStart();
+  });
+
+  function trySajuOpen() {
+    var v = el.sajuBirth.value;
+    var b = parseBirth(v);
+    if (!b) {
+      el.sajuErr.hidden = false;
+      el.sajuErr.textContent = v
+        ? "생년월일을 다시 확인해 주세요. 아직 오지 않은 날짜는 볼 수 없어요."
+        : "생년월일을 먼저 선택해 주세요.";
+      return;
+    }
+    el.sajuErr.hidden = true;
+    choose("saju", b.ymd);
+  }
+
+  el.sajuBirth.addEventListener("change", trySajuOpen);
+  el.sajuGo.addEventListener("click", trySajuOpen);
 
   el.myGo.addEventListener("click", function () {
     var d = readStore();
@@ -1276,6 +1921,14 @@
   function renderResult(type, key) {
     var sign = findSign(type, key);
     if (!sign) return;
+    if (type === "saju") { renderSajuResult(key); return; }
+
+    /* 띠·별자리 모드에서는 사주 전용 블록을 숨긴다 */
+    el.sajuIljin.hidden = true;
+    el.sajuAreaLabel.hidden = true;
+    el.sajuAreas.hidden = true;
+    el.flowLabel.textContent = "오늘의 흐름";
+    el.luckyLabel.textContent = "오늘의 럭키 세트";
 
     var now = new Date();
     var dt = dayStart(now);
@@ -1356,6 +2009,118 @@
 
     /* change button label */
     el.changeBtn.textContent = "내 " + (type === "zodiac" ? "띠" : "별자리") + " 바꾸기";
+
+    tickCountdown();
+  }
+
+  /* =======================================================================
+     SAJU RESULT RENDER
+     ======================================================================= */
+  function renderSajuResult(birth) {
+    var sign = findSign("saju", birth);
+    if (!sign) return;
+
+    var now = new Date();
+    var dt = dayStart(now);
+    var dk = dateKey(dt);
+    var f = getSajuFortune(birth, dk);
+    if (!f) return;
+
+    state.current = { type: "saju", key: birth, sign: sign, f: f, dt: dt };
+
+    el.resIco.textContent = sign.glyph;
+    el.resIco.className = "b-ico glyph";
+    el.resName.textContent = sign.ko;
+    el.resDate.textContent = dateLabelKo(dt);
+
+    /* score ring */
+    el.scoreNum.textContent = String(f.score);
+    el.ringFg.setAttribute("stroke-dasharray", String(RING_C));
+    el.ringFg.setAttribute("stroke-dashoffset", String(RING_C));
+    void el.ringFg.getBoundingClientRect();
+    window.setTimeout(function () {
+      el.ringFg.setAttribute("stroke-dashoffset", String(RING_C * (1 - f.score / 100)));
+    }, 60);
+
+    el.verdict.textContent = verdictOf(f.score);
+    el.resLine.textContent = "“" + f.line + "”";
+
+    /* today's iljin */
+    el.sajuIljin.hidden = false;
+    el.iljinDay.textContent = f.iljin.day;
+    el.iljinMe.textContent = f.iljin.meHanja;
+    el.iljinMeKo.textContent = f.iljin.meKo;
+    el.iljinToday.textContent = f.iljin.todayHanja;
+    el.iljinTodayKo.textContent = f.iljin.todaySub;
+
+    /* flow */
+    el.flowLabel.textContent = "오늘의 사주 총운";
+    el.flowText.innerHTML = f.flowHtml;
+
+    /* gauges */
+    el.gauges.innerHTML = "";
+    SAJU_GAUGES.forEach(function (g) {
+      var v = f.gauges[g.key];
+      var row = document.createElement("div");
+      row.className = "gauge";
+      row.innerHTML =
+        '<div class="gauge-top">' +
+          '<span class="gauge-name">' + g.ko + '<i>' + g.en + '</i></span>' +
+          '<span class="gauge-val">' + gaugeWord(v) + ' <b>' + v + '</b></span>' +
+        '</div>' +
+        '<div class="gauge-bar" role="progressbar" aria-label="' + g.ko + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + v + '">' +
+          '<div class="gauge-fill" style="background:linear-gradient(90deg,' + g.from + ',' + g.to + ')"></div>' +
+        '</div>';
+      el.gauges.appendChild(row);
+      var fill = row.querySelector(".gauge-fill");
+      window.setTimeout(function () { fill.style.width = v + "%"; }, 80);
+    });
+
+    /* caution point */
+    var worstDef = SAJU_GAUGES.filter(function (g) { return g.key === f.worst; })[0];
+    el.warnBox.innerHTML = "";
+    var wb = document.createElement("b");
+    wb.textContent = "주의 포인트 · " + worstDef.ko;
+    el.warnBox.appendChild(wb);
+    el.warnBox.appendChild(document.createElement("br"));
+    el.warnBox.appendChild(document.createTextNode(f.caution));
+
+    /* area readings */
+    el.sajuAreaLabel.hidden = false;
+    el.sajuAreas.hidden = false;
+    el.sajuAreas.innerHTML = "";
+    SAJU_GAUGES.forEach(function (g) {
+      var card = document.createElement("div");
+      card.className = "sa-card";
+      card.innerHTML =
+        '<div class="sa-head">' +
+          '<span class="sa-ico" aria-hidden="true">' + g.ico + '</span>' +
+          '<span class="sa-name">' + g.ko + '</span>' +
+          '<span class="sa-score">' + f.gauges[g.key] + '점</span>' +
+        '</div>' +
+        '<p class="sa-text">' + f.areas[g.key] + '</p>';
+      el.sajuAreas.appendChild(card);
+    });
+
+    /* lucky points */
+    el.luckyLabel.textContent = "오늘의 행운 포인트";
+    el.lucky.innerHTML = "";
+    el.lucky.appendChild(luckyCard("LUCKY COLOR", f.lucky.color.name, f.lucky.color.why, f.lucky.color.hex, null));
+    el.lucky.appendChild(luckyCard("LUCKY DIRECTION", f.lucky.dir.name, f.lucky.dir.why, null, "🧭"));
+    el.lucky.appendChild(luckyCard("LUCKY TIME", f.lucky.time.label, f.lucky.time.why, null, "🕰"));
+    el.lucky.appendChild(luckyCard("LUCKY ITEM", f.lucky.item.name, f.lucky.item.why, null, f.lucky.item.ico));
+
+    /* mission */
+    renderMissionState();
+    el.mDay.textContent = "TODAY · " + shortDateKo(dt);
+
+    /* streak + countdown */
+    renderStreak();
+
+    /* 7 day chart */
+    renderWeek("saju", birth, dt);
+
+    el.changeBtn.textContent = "생년월일 바꾸기";
 
     tickCountdown();
   }
@@ -1593,6 +2358,24 @@
     if (!cur) return "";
     var f = cur.f, s = cur.sign;
     var lines = [];
+    if (cur.type === "saju") {
+      lines.push("🔮 " + dateLabelKo(cur.dt) + " 오늘의 사주 운세");
+      lines.push(s.glyph + " " + s.ko + " · " + s.birth.y + "년 " + s.birth.m + "월 " + s.birth.d + "일생 · 총운 " + f.score + "점");
+      lines.push("");
+      lines.push("“" + f.line + "”");
+      lines.push("");
+      lines.push("오늘의 일진 " + f.iljin.day + " · " + f.iljin.todaySub);
+      lines.push("일·학업 " + f.gauges.work + " · 재물 " + f.gauges.money + " · 연애·관계 " + f.gauges.love + " · 컨디션 " + f.gauges.health);
+      lines.push("행운의 색 " + f.lucky.color.name + " · 행운의 방위 " + f.lucky.dir.name);
+      lines.push("행운의 시간 " + f.lucky.time.label);
+      lines.push("행운의 아이템 " + f.lucky.item.name);
+      lines.push("");
+      lines.push("오늘의 럭키 미션 " + f.mission.ico + " " + f.mission.text);
+      lines.push("");
+      lines.push(shareUrl());
+      lines.push("코지 테스트 랩 · 오늘의 운세");
+      return lines.join("\n");
+    }
     lines.push("🔮 " + dateLabelKo(cur.dt) + " 오늘의 운세");
     lines.push(signIcon(s) + " " + s.ko + " · 총운 " + f.score + "점");
     lines.push("");
