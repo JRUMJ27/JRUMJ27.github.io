@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F5F7FA">
-<meta name="description" content="코지 테스트 랩(Cozy Test Lab) — 30초면 끝나는 고바이럴 심리·성향 테스트와 계산기 24종, 정보성 가이드·칼럼 10편. 2026 연봉 실수령액 계산기, 예금·적금 만기 이자 계산기, 알바 주휴수당·프리랜서 3.3% 실수령, 사주·오행 2027 신년운세, 서양 별자리·점성술 리포트, 오늘의 타로·운세까지 무료로 즐겨요.">
-<title>코지 테스트 랩 (Cozy Test Lab) — 2026 연봉 실수령액 · 사주·오행 신년운세 · 테스트·계산기 24종</title>
+<meta name="description" content="코지 테스트 랩(Cozy Test Lab) — 30초면 끝나는 고바이럴 심리·성향 테스트와 계산기 25종, 정보성 가이드·칼럼 10편. 2026 연봉 실수령액 계산기, 예금·적금 만기 이자 계산기, 알바 주휴수당·프리랜서 3.3% 실수령, 사주·오행 2027 신년운세, 서양 별자리·점성술 리포트, 오늘의 타로·운세, 임밍아웃·젠더리빌 링크까지 무료로 즐겨요.">
+<title>코지 테스트 랩 (Cozy Test Lab) — 2026 연봉 실수령액 · 사주·오행 신년운세 · 테스트·계산기 25종</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='3' y='3' width='42' height='42' rx='13' fill='%23F1EEFF'/%3E%3Ccircle cx='23' cy='25' r='9.6' fill='%237A5CFF'/%3E%3Ccircle cx='27.6' cy='21.6' r='8.6' fill='%23F1EEFF'/%3E%3C/svg%3E">
 <meta name="naver-site-verification" content="515517dd961fdeaed4bec8e76b50c0d6675889af" />
 <meta name="google-adsense-account" content="ca-pub-4377727390374183">
@@ -21,8 +21,8 @@
 <link rel="canonical" href="https://jrumj27.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="코지 테스트 랩">
-<meta property="og:title" content="코지 테스트 랩 (Cozy Test Lab) — 테스트·계산기 24종 · 가이드 10편">
-<meta property="og:description" content="30초면 끝나는 심리·성향 테스트와 계산기 24종, 정보성 가이드 10편. 오늘의 타로·운세, 사주 신년운세, 서양 별자리 리포트까지 한곳에서.">
+<meta property="og:title" content="코지 테스트 랩 (Cozy Test Lab) — 테스트·계산기 25종 · 가이드 10편">
+<meta property="og:description" content="30초면 끝나는 심리·성향 테스트와 계산기 25종, 정보성 가이드 10편. 오늘의 타로·운세, 사주 신년운세, 서양 별자리 리포트, 임밍아웃·젠더리빌 링크까지 한곳에서.">
 <meta property="og:url" content="https://jrumj27.github.io/">
 <link rel="stylesheet" href="assets/cozy-v2.css">
 <style>
@@ -245,6 +245,54 @@ body{
 .cz-sub-more:active{background:var(--soft);}
 .cz-sub-more .cz-sub-arr{color:var(--acc); opacity:1;}
 
+/* ===== 이벤트 · 서프라이즈 (단독 배너) ===== */
+.cz-fx{margin:0 0 16px;}
+.cz-fx-head{display:flex; align-items:baseline; gap:8px; padding:0 4px 9px;}
+.cz-fx-t{font-size:15.5px; font-weight:800; letter-spacing:-0.04em; color:var(--cz-ink);}
+.cz-fx-en{font-family:'JetBrains Mono',ui-monospace,monospace; font-size:8.5px; font-weight:700; letter-spacing:.18em; color:#DF7FA6;}
+.cz-fx-card{
+  --fx:#D6518A; --fx-soft:#FFEDF4; --fx-tint:#FFF9FC; --fx-bd:rgba(214,81,138,.16);
+  display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-areas:"art body" ". go";
+  column-gap:13px; row-gap:9px; align-items:start;
+  padding:12px 14px 13px 12px;
+  text-decoration:none; color:var(--cz-ink);
+  background:linear-gradient(135deg, var(--fx-soft) 0%, #FFFFFF 54%, var(--fx-tint) 100%);
+  border:1px solid var(--fx-bd);
+  border-radius:24px;
+  box-shadow:var(--cz-shadow);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.cz-fx-card:hover{transform:translateY(-2px); box-shadow:0 20px 36px -24px rgba(60,70,140,.5), 0 1px 2px rgba(24,27,34,.03);}
+.cz-fx-card:active{transform:translateY(0);}
+.cz-fx-art{
+  grid-area:art; width:64px; height:64px; border-radius:18px;
+  display:grid; place-items:center; overflow:hidden;
+  background:linear-gradient(150deg,#FFE8F3 0%,#EDE8FF 54%,#E2F1FF 100%);
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 10px 20px -14px rgba(60,70,140,.45), inset 0 1px 0 rgba(255,255,255,.9);
+}
+.cz-fx-art svg{display:block; width:88%; height:88%;}
+.cz-fx-body{grid-area:body; min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:3px;}
+.cz-fx-title{display:flex; align-items:center; flex-wrap:wrap; gap:6px; font-size:16.5px; font-weight:800; letter-spacing:-0.04em; line-height:1.3; color:var(--cz-ink);}
+.cz-fx-new{flex:0 0 auto; font-size:9.5px; font-weight:800; letter-spacing:.02em; line-height:1.3; padding:2.5px 7px; border-radius:999px; color:#3B78E0; background:#E8F2FF;}
+.cz-fx-desc{font-size:12px; line-height:1.55; color:var(--cz-ink-2); letter-spacing:-0.015em;}
+.cz-fx-desc .fx-nw{white-space:nowrap;}
+.cz-fx-go{
+  grid-area:go; justify-self:start; display:inline-flex; align-items:center; gap:1px;
+  padding:5px 11px 5px 12px; border-radius:999px;
+  font-size:12px; font-weight:800; letter-spacing:-0.01em; color:var(--fx);
+  background:#FFFFFF; border:1px solid var(--fx-bd);
+  box-shadow:0 6px 14px -10px rgba(214,81,138,.55);
+}
+.cz-fx-go .arr{font-size:15px; line-height:1; margin:-1px 0 0 1px;}
+.cz-fx-card:hover .cz-fx-go .arr{transform:translateX(2px); transition:transform .18s ease;}
+.cz-fx-grid{display:grid; grid-template-columns:minmax(0,1fr); gap:10px;}
+.cz-fx-grid .cz-fx-card{height:100%;}
+.cz-fx-card[data-fx="letter"]{--fx:#BF832D; --fx-soft:#FFF4E0; --fx-tint:#FFFBF4; --fx-bd:rgba(191,131,45,.18);}
+.cz-fx-card[data-fx="letter"] .cz-fx-art{background:linear-gradient(150deg,#FFEED2 0%,#FFE4E9 54%,#EFE8FF 100%);}
+.cz-fx-card[data-fx="letter"] .cz-fx-go{box-shadow:0 6px 14px -10px rgba(191,131,45,.55);}
+.cz-fx-card[data-fx="letter"]:hover{box-shadow:0 20px 36px -24px rgba(140,100,50,.45), 0 1px 2px rgba(24,27,34,.03);}
+
 .cz-foot{
   margin-top:28px; padding-top:14px; border-top:1px solid var(--cz-line);
   display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:0 2px;
@@ -278,9 +326,16 @@ body{
   .cz-card-wide .cz-sub{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); column-gap:24px;}
   .cz-card-wide .cz-sub li:nth-last-child(2){border-bottom:0;}
   .cz-card-wide .cz-sub-more{border-radius:16px;}
+  .cz-fx{margin-bottom:22px;}
+  .cz-fx-grid{grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px;}
+  .cz-fx-grid .cz-fx-card{grid-template-columns:auto minmax(0,1fr); grid-template-areas:"art body" ". go"; align-items:start; column-gap:12px; row-gap:9px; padding:12px 14px 13px 12px;}
+  .cz-fx-grid .cz-fx-art{width:64px; height:64px; border-radius:18px;}
+  .cz-fx-grid .cz-fx-title{font-size:16px;}
+  .cz-fx-grid .cz-fx-desc{font-size:12px;}
+  .cz-fx-grid .cz-fx-go{justify-self:start; padding:5px 11px 5px 12px; font-size:12px;}
 }
 @media (prefers-reduced-motion: reduce){
-  .cz-card-head,.cz-sub-item,.cz-pick,.cz-sub-arr,.cz-pick-go i{transition:none;}
+  .cz-card-head,.cz-sub-item,.cz-pick,.cz-sub-arr,.cz-pick-go i,.cz-fx-card,.cz-fx-go .arr{transition:none;}
   .cz-spark{animation:none; opacity:.55;}
 }
 </style>
@@ -300,7 +355,7 @@ body{
       <span class="cz-brand-t">COZY TEST LAB</span>
     </span>
     <h1 class="cz-hero-t">코지 테스트 랩</h1>
-    <p class="cz-hero-s">30초면 끝나는 <b>테스트 24종</b> · 읽어두면 좋은 <b>가이드 10편</b></p>
+    <p class="cz-hero-s">30초면 끝나는 <b>테스트 25종</b> · 읽어두면 좋은 <b>가이드 10편</b></p>
     <p class="cz-hero-sub">오늘 기분에 딱 맞는 작은 테스트로, 나를 한 겹 더 알아 가는 곳</p>
   </header>
 
@@ -342,6 +397,78 @@ body{
     </div>
   </section>
 
+  <!-- ===== 이벤트 · 서프라이즈 (단독 배너) ===== -->
+  <section class="cz-fx" aria-label="이벤트 · 서프라이즈">
+    <div class="cz-fx-head">
+      <span class="cz-fx-t">이벤트 · 서프라이즈</span>
+      <span class="cz-fx-en">EVENT · SURPRISE</span>
+    </div>
+    <div class="cz-fx-grid">
+      <a class="cz-fx-card" href="gender-reveal.html">
+        <span class="cz-fx-art" aria-hidden="true">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <defs>
+              <linearGradient id="fxRib" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFA9CC"/><stop offset=".52" stop-color="#B7A4FF"/><stop offset="1" stop-color="#93C0FF"/></linearGradient>
+              <linearGradient id="fxBal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3D2"/><stop offset="1" stop-color="#E7C680"/></linearGradient>
+            </defs>
+            <path d="M100 47 q6 13 -4 25" fill="none" stroke="#D9C08C" stroke-width="1.8" stroke-linecap="round"/>
+            <ellipse cx="100" cy="27" rx="13" ry="17" fill="url(#fxBal)"/>
+            <path d="M100 42.5 l-3.2 5.6 h6.4 z" fill="#DDBE7C"/>
+            <ellipse cx="95.8" cy="20.6" rx="3" ry="5" fill="#fff" opacity=".65" transform="rotate(-22 95.8 20.6)"/>
+            <rect x="8" y="44" width="78" height="60" rx="13" fill="#FFFFFF" stroke="#DDD5F6" stroke-width="2"/>
+            <path d="M11 52 L47 79 L83 52" fill="none" stroke="#D6CDF3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="42" y="44" width="10" height="60" fill="url(#fxRib)" opacity=".94"/>
+            <path d="M47 47 C37 33 24 37 30 46 C34 51 41 51 47 47 Z" fill="url(#fxRib)"/>
+            <path d="M47 47 C57 33 70 37 64 46 C60 51 53 51 47 47 Z" fill="url(#fxRib)"/>
+            <circle cx="47" cy="47" r="3.6" fill="#fff" stroke="#C4B1FF" stroke-width="1.6"/>
+            <path d="M104 82 l1.4 3.6 3.6 1.4 -3.6 1.4 -1.4 3.6 -1.4 -3.6 -3.6 -1.4 3.6 -1.4z" fill="#E7BE6E" opacity=".9"/>
+            <circle cx="109" cy="56" r="1.7" fill="#FFB3D0"/>
+            <circle cx="20" cy="27" r="2" fill="#B7A4FF" opacity=".8"/>
+          </svg>
+        </span>
+        <span class="cz-fx-body">
+          <span class="cz-fx-title">모바일 젠더리빌 링크 만들기</span>
+          <span class="cz-fx-desc">풍선·스크래치·선물상자 3종 연출 · 스포일러 0% <span class="fx-nw">카톡 공유</span></span>
+        </span>
+        <span class="cz-fx-go">보러 가기<span class="arr" aria-hidden="true">›</span></span>
+      </a>
+      <a class="cz-fx-card" data-fx="letter" href="letter.html">
+        <span class="cz-fx-art" aria-hidden="true">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <defs>
+              <linearGradient id="fxLRib" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB0C4"/><stop offset=".52" stop-color="#FFC492"/><stop offset="1" stop-color="#BCA6FF"/></linearGradient>
+              <linearGradient id="fxLEnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFEFB"/><stop offset="1" stop-color="#FBEDD9"/></linearGradient>
+            </defs>
+            <rect x="26" y="12" width="68" height="44" rx="9" fill="#FFFDF8" stroke="#F0DCC4" stroke-width="1.8"/>
+            <g fill="#E7B96A">
+              <ellipse cx="43" cy="34" rx="3.4" ry="4.8" transform="rotate(-10 43 34)"/>
+              <circle cx="40" cy="28.2" r="1.3"/><circle cx="42.8" cy="27.4" r="1.1"/><circle cx="45.2" cy="27.8" r="1"/><circle cx="47" cy="29" r=".9"/>
+            </g>
+            <g fill="#F0A3B4">
+              <ellipse cx="77" cy="34" rx="3.4" ry="4.8" transform="rotate(10 77 34)"/>
+              <circle cx="80" cy="28.2" r="1.3"/><circle cx="77.2" cy="27.4" r="1.1"/><circle cx="74.8" cy="27.8" r="1"/><circle cx="73" cy="29" r=".9"/>
+            </g>
+            <path d="M60 38 c-1.8 -3.2 -6.4 -2 -6.4 1.9 c0 3.2 4.2 5.8 6.4 7.4 c2.2 -1.6 6.4 -4.2 6.4 -7.4 c0 -3.9 -4.6 -5.1 -6.4 -1.9 z" fill="#FF9DB4"/>
+            <rect x="10" y="44" width="100" height="64" rx="13" fill="url(#fxLEnv)" stroke="#EFDAC0" stroke-width="2"/>
+            <path d="M13 54 L60 86 L107 54" fill="none" stroke="#EBD3B4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="54" y="44" width="12" height="64" fill="url(#fxLRib)" opacity=".94"/>
+            <path d="M60 48 C50 36 40 41 45 48 C48 52 55 52 60 48 Z" fill="url(#fxLRib)"/>
+            <path d="M60 48 C70 36 80 41 75 48 C72 52 65 52 60 48 Z" fill="url(#fxLRib)"/>
+            <circle cx="60" cy="48" r="3.4" fill="#fff" stroke="#F0B7C6" stroke-width="1.5"/>
+            <path d="M101 82 l1.4 3.6 3.6 1.4 -3.6 1.4 -1.4 3.6 -1.4 -3.6 -3.6 -1.4 3.6 -1.4z" fill="#E7BE6E" opacity=".9"/>
+            <circle cx="107" cy="28" r="1.7" fill="#FFB3D0"/>
+            <circle cx="16" cy="24" r="2" fill="#BCA6FF" opacity=".8"/>
+          </svg>
+        </span>
+        <span class="cz-fx-body">
+          <span class="cz-fx-title">모바일 임밍아웃 링크 만들기<span class="cz-fx-new">NEW</span></span>
+          <span class="cz-fx-desc">봉투·스크래치·선물상자 3종 연출 · 링크·미리보기까지 수수하게 <span class="fx-nw">카톡 공유</span></span>
+        </span>
+        <span class="cz-fx-go">보러 가기<span class="arr" aria-hidden="true">›</span></span>
+      </a>
+    </div>
+  </section>
+
   <!-- ===== 상단 AD 배너 자리 ===== -->
   <div class="adslot" role="complementary" aria-label="상단 광고 영역">
     <span class="ad-tag">AD</span>
@@ -351,11 +478,11 @@ body{
 
   <nav class="cz-grid" aria-label="카테고리">
     <article class="cz-card" data-cat="saju">
-      <a class="cz-card-head" href="saju-2027.html" aria-label="사주 · 운세 테스트 8종">
+      <a class="cz-card-head" href="saju-2027.html" aria-label="사주 · 운세 테스트 7종">
         <span class="cz-art"><img src="assets/cat/cat-saju.webp" alt="" width="480" height="480" loading="eager" decoding="async"></span>
         <span class="cz-card-headtxt">
           <span class="cz-card-t">사주 · 운세</span>
-          <span class="cz-card-n">테스트 8종</span>
+          <span class="cz-card-n">테스트 7종</span>
         </span>
         <span class="cz-card-more">전체 보기<span class="arr" aria-hidden="true">›</span></span>
       </a>
@@ -365,7 +492,6 @@ body{
       <li><a class="cz-sub-item" href="saju-match.html"><span class="cz-sub-t">사주·오행 케미 궁합</span><span class="cz-mini pop">인기</span><span class="cz-sub-arr" aria-hidden="true">›</span></a></li>
       <li><a class="cz-sub-item" href="saju-pregnancy.html"><span class="cz-sub-t">사주·오행 임신운 &amp; 아기천사</span><span class="cz-sub-arr" aria-hidden="true">›</span></a></li>
       <li><a class="cz-sub-item" href="saju-baby-gender.html"><span class="cz-sub-t">아들일까 딸일까? 성별 예측</span><span class="cz-sub-arr" aria-hidden="true">›</span></a></li>
-      <li><a class="cz-sub-item" href="gender-reveal.html"><span class="cz-sub-t">모바일 젠더리빌 링크 만들기</span><span class="cz-mini new">NEW</span><span class="cz-sub-arr" aria-hidden="true">›</span></a></li>
       <li><a class="cz-sub-item" href="daily-tarot.html"><span class="cz-sub-t">오늘의 타로 원카드</span><span class="cz-sub-arr" aria-hidden="true">›</span></a></li>
       <li><a class="cz-sub-item" href="daily-fortune.html"><span class="cz-sub-t">오늘의 운세 &amp; 데일리 럭키 미션</span><span class="cz-sub-arr" aria-hidden="true">›</span></a></li>
       </ul>
