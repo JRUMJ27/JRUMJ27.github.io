@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f5c63">
-<meta name="description" content="30초면 끝나는 해외 여행지 추천 테스트. 비행시간·이동 스타일·여행 목적·난이도·비자·동행 6가지만 고르면 인천 출발 기준 실제 해외 여행지 25곳 중 나에게 딱 맞는 한 곳과 대안 2곳을 추천해 드려요.">
+<meta name="description" content="30초면 끝나는 해외 여행지 추천 테스트. 비행시간·이동 스타일·여행 목적·난이도·비자·동행 6가지만 고르면 인천 출발 기준 실제 해외 여행지 50곳 중 나에게 딱 맞는 한 곳과 대안 2곳을 추천해 드려요.">
 <title>나만의 해외 여행지 추천 테스트 | 코지 테스트 랩</title>
 <style>
   :root{
@@ -418,6 +418,47 @@
   }
   .toast.show{opacity:1; transform:translate(-50%, 0);}
 
+
+  /* ---------- 권역별 50곳 도감 (details) — #travelDex 스코프로 .gz 스타일 덮어쓰기 ---------- */
+  #travelDex{
+    margin:20px 0 6px; border:1px solid var(--line); border-radius:16px; overflow:hidden;
+    background:linear-gradient(180deg,#FFFFFF 0%, var(--paper-2) 100%);
+    box-shadow:0 14px 30px -28px rgba(20,55,60,.3);
+    font-family:var(--font-body);
+  }
+  #travelDex summary{
+    list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    padding:14px 15px; -webkit-tap-highlight-color:transparent; margin:0;
+  }
+  #travelDex summary::-webkit-details-marker{display:none;}
+  #travelDex summary:hover{background:rgba(15,92,99,.05);}
+  #travelDex .bdex-k{font-family:var(--font-label); font-size:9px; letter-spacing:.18em; color:var(--gold);}
+  #travelDex summary b{font-size:14px; font-weight:800; color:var(--ink); letter-spacing:-.02em; line-height:1.45;}
+  #travelDex .bdex-ar{margin-left:auto; width:20px; height:20px; border-radius:50%; border:1px solid var(--line); position:relative; flex:0 0 auto; background:#fff;}
+  #travelDex .bdex-ar::before, #travelDex .bdex-ar::after{content:""; position:absolute; left:50%; top:50%; width:8px; height:1.5px; border-radius:2px; background:var(--gold); transform:translate(-50%,-50%);}
+  #travelDex .bdex-ar::after{transform:translate(-50%,-50%) rotate(90deg); transition:transform .2s ease;}
+  #travelDex[open] .bdex-ar::after{transform:translate(-50%,-50%) rotate(0deg);}
+  #travelDex .bdex-body{padding:2px 15px 16px; border-top:1px dashed var(--line);}
+  #travelDex .bdex-lead{margin:12px 0 2px; font-size:12px; color:var(--ink-3); line-height:1.65;}
+  #travelDex .bdex-cat{margin-top:16px;}
+  #travelDex .bdex-cat h4{
+    margin:0 0 7px; font-size:12.5px; font-weight:800; letter-spacing:-.02em; color:var(--accent);
+    display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; line-height:1.5;
+  }
+  #travelDex .bdex-cat h4 em{font-style:normal; font-family:var(--font-label); font-size:9.5px; color:var(--ink-3); font-weight:600;}
+  #travelDex .bdex-cat ul{margin:0; padding:0; list-style:none; display:grid; gap:6px;}
+  #travelDex .bdex-cat ul li{
+    position:relative; margin:0; padding:9px 11px; border:1px solid var(--line); border-radius:10px;
+    background:var(--paper); min-width:0; overflow-wrap:anywhere; word-break:keep-all; color:var(--ink-2);
+  }
+  #travelDex .bdex-cat ul li::before{content:none; display:none;}
+  #travelDex .bdx-top{display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; line-height:1.45;}
+  #travelDex .bdx-top b{font-size:13px; font-weight:800; color:var(--ink); letter-spacing:-.01em;}
+  #travelDex .bdx-top em{font-style:normal; font-size:10.5px; color:var(--accent); font-weight:700;}
+  #travelDex p.bdx-meta{margin:2px 0 0; font-size:10.5px; line-height:1.55; color:var(--ink-3);}
+  #travelDex p.bdx-one{margin:4px 0 0; font-size:12px; line-height:1.55; color:var(--ink-2);}
+  #travelDex p.bdx-kw{margin:2px 0 0; font-size:10.5px; line-height:1.55; color:var(--gold); letter-spacing:.01em;}
+
   @media (min-width: 420px){
     .recs-grid{grid-template-columns:1fr 1fr;}
   }
@@ -546,7 +587,7 @@
       <section class="screen on" id="screen-start">
         <div class="kicker">Overseas Travel Match</div>
         <h1 class="title"><span class="l1">30초면 끝나는 해외 여행지 테스트</span>나만의 해외 여행지<br>추천 테스트</h1>
-        <p class="lede">비행시간·이동 스타일부터 여행 목적, 난이도, 비자, 동행까지.<br>6가지만 고르면 <b>인천 출발 실제 해외 여행지 25곳</b> 중<br>나에게 딱 맞는 <b>한 곳과 대안 2곳</b>을 골라 드려요.</p>
+        <p class="lede">비행시간·이동 스타일부터 여행 목적, 난이도, 비자, 동행까지.<br>6가지만 고르면 <b>인천 출발 실제 해외 여행지 50곳</b> 중<br>나에게 딱 맞는 <b>한 곳과 대안 2곳</b>을 골라 드려요.</p>
 
         <div class="hero">
           <svg class="hero-svg" viewBox="0 0 180 180" role="img" aria-label="지구본과 비행기, 여행 핀 일러스트">
@@ -567,7 +608,7 @@
         </div>
 
         <div class="facts">
-          <span>총 6문항</span><i></i><span>약 30초</span><i></i><span>실제 여행지 25곳</span>
+          <span>총 6문항</span><i></i><span>약 30초</span><i></i><span>실제 여행지 50곳</span>
         </div>
 
         <button class="btn" id="startBtn" type="button">내 여행지 추천받기</button>
@@ -689,13 +730,344 @@
 <section class="gz gz-light" aria-labelledby="gz-title">
   <span class="gz-kicker">TEST GUIDE · 이 테스트 안내</span>
   <h2 id="gz-title">해외 여행지 추천 테스트 — 이 테스트 안내</h2>
-  <p>6가지 질문으로 나와 잘 맞는 해외 여행지와 여행 시기·예산·비자 정보를 알아보는 추천 테스트예요.</p>
+  <p>6가지 질문으로 나와 잘 맞는 해외 여행지와 여행 시기·예산·비자 정보를 알아보는 추천 테스트예요. 인천 출발 기준 실제 해외 여행지 <b>50곳</b>을 다섯 권역으로 나눠 담았어요.</p>
   <p>비행시간·비자·환율 정보는 2026년 12월 기준 한국 일반여권 기준이며, 출발 전 공식 공지를 다시 확인해 주세요.</p>
-  <p class="gz-extra-text">추천 결과의 비행시간·비자·물가 정보는 2026년 12월 기준 대략값이에요. 여권 유효기간(일반적으로 6개월 이상)과 전자여행허가 여부를 출발 전에 꼭 다시 확인하세요.</p>
+  <p class="gz-extra-text">여행지 50곳은 <b>동아시아 12곳(일본·중국·대만·홍콩) · 동남아시아 12곳 · 유럽 12곳 · 미주 7곳 · 대양주·중동·아프리카·인도양 휴양 7곳</b>으로 구성했어요. 각 여행지에는 인천 출발 비행시간, 비자·입국, 추천 시즌, 1인 예산대, 꼭 해볼 것·먹거리, 이동 팁이 함께 들어 있어요. 비자 유형은 무비자(여권만) / 전자 허가(ESTA·ETA·eTA·NZeTA·TWAC·TDAC·MDAC·SGAC·e-VOA·e-비자 등 온라인 절차) / 일반 비자로 나눠요. 추천 결과의 비행시간·비자·물가 정보는 2026년 12월 기준 대략값이에요. 여권 유효기간(일반적으로 6개월 이상)과 전자여행허가 여부를 출발 전에 꼭 다시 확인하세요.</p>
   <h3>해석 포인트</h3>
-  <ul><li>여행지 추천은 여행 기간·예산·선호 분위기를 함께 반영해요.</li><li>비자·전자여행허가(ESTA·ETA 등)는 공식 정부 사이트에서 확인하세요.</li><li>가격은 시즌·항공사에 따라 달라질 수 있어요.</li></ul>
+  <ul><li>여행지 추천은 비행시간대(근거리·중거리·장거리), 이동 스타일(직항·환승), 여행 목적(휴양·관광·미식·자연), 난이도, 비자, 동행 6가지에 각각 다른 비중을 두고 합산해 고릅니다.</li><li>비자 질문에서 ‘ESTA·ETA·전자비자 정도는 OK’를 고르면 온라인 전자 허가가 필요한 여행지에 약간의 가점이 붙고, ‘무비자·여권만’을 고르면 무비자 여행지가 우선이에요.</li><li>결과 화면의 ‘예산대’는 3박4일·1인·항공+숙박+식비 기준의 대략 범위이고, 장거리·휴양지는 4박6일이나 4박 기준으로 적었어요. 가격은 시즌·항공사에 따라 달라질 수 있어요.</li><li>비자·전자여행허가(ESTA·ETA·NZeTA 등)는 공식 정부 사이트에서 확인하세요.</li><li>점수가 같으면 목록에서 먼저 소개한 여행지를 1순위로 골라요. 같은 답에는 항상 같은 결과가 나와요.</li><li>선택한 조건을 모두 만족하는 여행지가 없을 때(예: 근거리 + 환승 + 모험 난이도)는 조건에 가장 가깝게 맞는 곳을 차선책으로 고르고, 대안 2곳과 함께 비교할 수 있게 보여 줘요.</li></ul>
   <h3>자주 묻는 질문 (FAQ)</h3>
-  <dl class="gz-faq"><dt>비자 정보는 정확한가요?</dt><dd>2026년 12월 기준 공개 정보이며 변동될 수 있어 출발 전 다시 확인해야 해요.</dd><dt>예산은 어느 정도인가요?</dt><dd>여행지·계절에 따라 다르므로 결과의 대략 범위를 참고해 주세요.</dd><dt>국내 여행지는 없나요?</dt><dd>국내는 ‘나만의 국내 여행지 추천 테스트’에서 볼 수 있어요.</dd></dl>
+  <dl class="gz-faq"><dt>비자 정보는 정확한가요?</dt><dd>2026년 12월 기준 공개 정보이며 변동될 수 있어 출발 전 다시 확인해야 해요.</dd><dt>예산은 어느 정도인가요?</dt><dd>여행지·계절에 따라 다르므로 결과의 ‘예산대’와 아래 도감의 대략 범위를 참고해 주세요.</dd><dt>국내 여행지는 없나요?</dt><dd>국내는 ‘나만의 국내 여행지 추천 테스트’에서 볼 수 있어요.</dd><dt>여행지는 모두 몇 곳인가요?</dt><dd>다섯 권역의 실제 해외 여행지 50곳이에요. 아래 ‘권역별 해외 여행지 50곳 한눈에 보기’를 펼치면 전체 목록과 비행시간·비자·예산대를 한눈에 볼 수 있어요.</dd><dt>같은 답을 고르면 결과가 같은가요?</dt><dd>네, 같은 선택에는 항상 같은 여행지가 나와요. 답을 바꾸면 추천도 달라져요.</dd></dl>
+<details class="bdex" id="travelDex">
+  <summary><span class="bdex-k">50 DESTINATIONS</span><b>권역별 해외 여행지 50곳 한눈에 보기</b><i class="bdex-ar" aria-hidden="true"></i></summary>
+  <div class="bdex-body">
+    <p class="bdex-lead">이 테스트에 담긴 실제 해외 여행지 50곳을 5개 권역으로 정리했어요. 비행시간은 인천 출발 기준, 예산대는 1인 항공+숙박+식비 기준의 대략 범위예요.</p>
+    <section class="bdex-cat" data-z="east-asia">
+      <h4>① 동아시아 · 일본·중국·대만·홍콩 <em>12곳</em></h4>
+      <ul>
+        <li>
+          <div class="bdx-top"><b>후쿠오카</b><em>일본</em></div>
+          <p class="bdx-meta">약 1시간 20분 (직항) · 무비자 90일 · 3박4일 1인 약 60~90만 원</p>
+          <p class="bdx-one">1시간 20분이면 닿는 라멘·온천 미식 도시</p>
+          <p class="bdx-kw">#하카타라멘 #유후인 #쇼핑</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>오사카·교토</b><em>일본</em></div>
+          <p class="bdx-meta">약 1시간 50분~2시간 (직항) · 무비자 90일 · 3박4일 1인 약 70~110만 원</p>
+          <p class="bdx-one">도톤보리 먹거리와 교토 사원을 한 번에</p>
+          <p class="bdx-kw">#도톤보리 #교토 #유니버설</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>삿포로·홋카이도</b><em>일본</em></div>
+          <p class="bdx-meta">약 2시간 40분 (직항) · 무비자 90일 · 3박4일 1인 약 80~130만 원</p>
+          <p class="bdx-one">여름엔 자연, 겨울엔 눈 축제와 스키</p>
+          <p class="bdx-kw">#눈축제 #비에이 #스키</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>타이베이·지우펀</b><em>대만</em></div>
+          <p class="bdx-meta">약 2시간 30분 (직항) · 무비자 90일 + TWAC · 3박4일 1인 약 50~80만 원</p>
+          <p class="bdx-one">2시간 반, 야시장 미식과 온천의 도시</p>
+          <p class="bdx-kw">#야시장 #스린 #지우펀</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>칭다오</b><em>중국</em></div>
+          <p class="bdx-meta">약 1시간 25분 (직항) · 무비자 30일 · 3박4일 1인 약 45~70만 원</p>
+          <p class="bdx-one">바다와 생맥주, 싱싱한 해산물의 가까운 중국</p>
+          <p class="bdx-kw">#생맥주 #잔교 #해산물</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>상하이</b><em>중국</em></div>
+          <p class="bdx-meta">약 2시간 (직항) · 무비자 30일 · 3박4일 1인 약 60~95만 원</p>
+          <p class="bdx-one">와이탄 야경과 샤오롱바오, 화려한 대도시</p>
+          <p class="bdx-kw">#와이탄 #동방명주 #야경</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>홍콩·마카오</b><em>중국</em></div>
+          <p class="bdx-meta">약 3시간 45분 (직항) · 무비자 90일 · 3박4일 1인 약 90~140만 원</p>
+          <p class="bdx-one">빅토리아 야경과 딤섬, 배 타는 재미</p>
+          <p class="bdx-kw">#빅토리아피크 #딤섬 #스타페리</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>도쿄</b><em>일본</em></div>
+          <p class="bdx-meta">약 2시간 10분~2시간 30분 (직항) · 무비자 90일 · 3박4일 1인 약 90~140만 원</p>
+          <p class="bdx-one">라멘·스시·쇼핑·야경까지 하루가 모자란 일본의 수도</p>
+          <p class="bdx-kw">#야경 #쇼핑 #스시</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>오키나와</b><em>일본</em></div>
+          <p class="bdx-meta">약 2시간 20분~2시간 40분 (직항) · 무비자 90일 · 3박4일 1인 약 80~130만 원</p>
+          <p class="bdx-one">2시간 반이면 닿는 에메랄드빛 일본 휴양섬</p>
+          <p class="bdx-kw">#해변 #리조트 #가족</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>베이징</b><em>중국</em></div>
+          <p class="bdx-meta">약 2시간~2시간 15분 (직항) · 무비자 30일 · 3박4일 1인 약 65~100만 원</p>
+          <p class="bdx-one">자금성과 만리장성이 함께 있는 천년의 수도</p>
+          <p class="bdx-kw">#만리장성 #자금성 #역사</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>시안</b><em>중국</em></div>
+          <p class="bdx-meta">약 3시간~3시간 20분 (직항) · 무비자 30일 · 3박4일 1인 약 65~100만 원</p>
+          <p class="bdx-one">병마용과 성벽, 면 요리 천국의 옛 중국 수도</p>
+          <p class="bdx-kw">#병마용 #성벽 #면요리</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>장가계</b><em>중국</em></div>
+          <p class="bdx-meta">약 3시간 20분 (직항) · 무비자 30일 · 3박4일 1인 약 70~110만 원</p>
+          <p class="bdx-one">구름 위 사암 기둥이 만든 영화 속 판도라 절경</p>
+          <p class="bdx-kw">#사암봉 #케이블카 #트레킹</p>
+        </li>
+      </ul>
+    </section>
+    <section class="bdex-cat" data-z="se-asia">
+      <h4>② 동남아시아 · 태국·베트남·싱가포르·발리·필리핀·말레이시아·캄보디아 <em>12곳</em></h4>
+      <ul>
+        <li>
+          <div class="bdx-top"><b>다낭·호이안</b><em>베트남</em></div>
+          <p class="bdx-meta">약 4시간 30분~5시간 (직항) · 무비자 45일 · 4박5일 1인 약 60~95만 원</p>
+          <p class="bdx-one">미케 비치와 호이안 등불, 5시간의 휴양</p>
+          <p class="bdx-kw">#미케비치 #호이안 #바나힐</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>나트랑</b><em>베트남</em></div>
+          <p class="bdx-meta">약 5시간~5시간 30분 (직항) · 무비자 45일 · 4박5일 1인 약 60~95만 원</p>
+          <p class="bdx-one">해변 리조트와 머드 온천의 베트남 휴양</p>
+          <p class="bdx-kw">#해변 #머드온천 #케이블카</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>방콕</b><em>태국</em></div>
+          <p class="bdx-meta">약 6시간 (직항) · 무비자 90일 + TDAC · 3박4일 1인 약 60~95만 원</p>
+          <p class="bdx-one">황금 사원과 야시장, 강 위 수상보트</p>
+          <p class="bdx-kw">#왕궁 #짜오프라야 #야시장</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>치앙마이·치앙라이</b><em>태국</em></div>
+          <p class="bdx-meta">약 6시간 (직항) · 무비자 90일 + TDAC · 3박4일 1인 약 55~90만 원</p>
+          <p class="bdx-one">산과 사원, 카페가 느긋한 북부 태국</p>
+          <p class="bdx-kw">#도이수텝 #올드시티 #카페</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>발리·누사페니다</b><em>인도네시아</em></div>
+          <p class="bdx-meta">약 7시간~7시간 20분 (직항) · 도착비자(e-VOA) 30일 · 4박5일 1인 약 90~150만 원</p>
+          <p class="bdx-one">계단식 논과 절벽 사원, 휴양+모험 섬</p>
+          <p class="bdx-kw">#누사페니다 #우붓 #울루와투</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>싱가포르</b><em>싱가포르</em></div>
+          <p class="bdx-meta">약 6시간 20분~6시간 35분 (직항) · 무비자 90일 + SGAC · 3박4일 1인 약 110~170만 원</p>
+          <p class="bdx-one">가든스 바이 더 베이와 호커센터, 깔끔 도시</p>
+          <p class="bdx-kw">#마리나베이 #센토사 #호커센터</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>코타키나발루</b><em>말레이시아</em></div>
+          <p class="bdx-meta">약 5시간 20분 (직항) · 무비자 90일 + MDAC · 4박5일 1인 약 70~110만 원</p>
+          <p class="bdx-one">일몰 명소와 열대우림, 가성비 해양 휴양</p>
+          <p class="bdx-kw">#탄중아루 #일몰 #해양공원</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>세부·보홀</b><em>필리핀</em></div>
+          <p class="bdx-meta">약 4시간 30분~5시간 (직항) · 무비자 30일 + eTravel · 4박5일 1인 약 65~100만 원</p>
+          <p class="bdx-one">고래상어 투어와 보홀 초콜릿힐</p>
+          <p class="bdx-kw">#오슬롭 #보홀 #고래상어</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>하노이·하롱베이</b><em>베트남</em></div>
+          <p class="bdx-meta">약 4시간 50분~5시간 10분 (직항) · 무비자 45일 · 3박4일 1인 약 60~95만 원</p>
+          <p class="bdx-one">구시가지 에그커피와 하롱베이 크루즈의 북부 베트남</p>
+          <p class="bdx-kw">#하롱베이 #에그커피 #크루즈</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>푸켓</b><em>태국</em></div>
+          <p class="bdx-meta">약 5시간 40분~6시간 (직항) · 무비자 90일 + TDAC · 3박4일 1인 약 80~130만 원</p>
+          <p class="bdx-one">피피섬 스피드보트와 해변 리조트의 태국 휴양섬</p>
+          <p class="bdx-kw">#피피섬 #해변 #리조트</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>쿠알라룸푸르</b><em>말레이시아</em></div>
+          <p class="bdx-meta">약 6시간 20분~6시간 40분 (직항) · 무비자 90일 + MDAC · 3박4일 1인 약 70~110만 원</p>
+          <p class="bdx-one">페트로나스 타워와 길거리 미식이 즐비한 다문화 도시</p>
+          <p class="bdx-kw">#페트로나스 #야시장 #길거리음식</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>씨엠립·앙코르</b><em>캄보디아</em></div>
+          <p class="bdx-meta">약 5시간 10분~5시간 40분 (직항) · e-비자 $30 (온라인) · 3박4일 1인 약 65~100만 원</p>
+          <p class="bdx-one">일출이 빛나는 앙코르와트와 정글 속 사원들</p>
+          <p class="bdx-kw">#앙코르와트 #유적 #일출</p>
+        </li>
+      </ul>
+    </section>
+    <section class="bdex-cat" data-z="europe">
+      <h4>③ 유럽 · 서유럽·남유럽·중부·북유럽 <em>12곳</em></h4>
+      <ul>
+        <li>
+          <div class="bdx-top"><b>파리</b><em>프랑스</em></div>
+          <p class="bdx-meta">약 14시간 30분 (직항) · 무비자 90일 (솅겐) · 4박6일 1인 약 250~400만 원</p>
+          <p class="bdx-one">에펠탑·루브르·세느강, 낭만의 교과서</p>
+          <p class="bdx-kw">#에펠탑 #루브르 #세느강</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>바르셀로나</b><em>스페인</em></div>
+          <p class="bdx-meta">약 14시간 55분 (직항) · 무비자 90일 (솅겐) · 4박6일 1인 약 220~350만 원</p>
+          <p class="bdx-one">가우디 건축과 지중해 해변, 타파스</p>
+          <p class="bdx-kw">#사그라다파밀리아 #구엘공원 #타파스</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>인터라켄·융프라우</b><em>스위스</em></div>
+          <p class="bdx-meta">약 13~14시간 (취리히 직항) · 무비자 90일 (솅겐) · 4박6일 1인 약 280~430만 원</p>
+          <p class="bdx-one">알프스와 에메랄드 호수, 기차 여행의 정점</p>
+          <p class="bdx-kw">#융프라우 #알프스 #유람선</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>로마·아말피 해안</b><em>이탈리아</em></div>
+          <p class="bdx-meta">약 13시간 30분 (로마 직항) · 무비자 90일 (솅겐) · 4박6일 1인 약 250~400만 원</p>
+          <p class="bdx-one">콜로세움과 아말피 해안 절경을 한 여행에</p>
+          <p class="bdx-kw">#콜로세움 #아말피 #젤라토</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>산토리니</b><em>그리스</em></div>
+          <p class="bdx-meta">인천→아테네 경유 약 15~17시간 · 무비자 90일 (솅겐) · 4박6일 1인 약 250~420만 원</p>
+          <p class="bdx-one">하얀 마을과 에게해, 세계적인 일몰</p>
+          <p class="bdx-kw">#이아일몰 #피라 #에게해</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>런던</b><em>영국</em></div>
+          <p class="bdx-meta">약 14시간 30분 (직항) · ETA £20 · 4박6일 1인 약 280~450만 원</p>
+          <p class="bdx-one">빅벤·대영박물관·뮤지컬, 세계적 도시</p>
+          <p class="bdx-kw">#빅벤 #대영박물관 #뮤지컬</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>리스본·신트라</b><em>포르투갈</em></div>
+          <p class="bdx-meta">약 14시간 (직항 · 주 4회) · 무비자 90일 (솅겐) · 4박6일 1인 약 220~350만 원</p>
+          <p class="bdx-one">노란 트램과 아줄레주, 대서양 끝 미식 도시</p>
+          <p class="bdx-kw">#트램28 #신트라 #에그타르트</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>프라하</b><em>체코</em></div>
+          <p class="bdx-meta">약 13시간 (직항) · 무비자 90일 (솅겐) · 4박6일 1인 약 190~310만 원</p>
+          <p class="bdx-one">카를교와 붉은 지붕, 중세가 그대로 남은 동화 도시</p>
+          <p class="bdx-kw">#카를교 #천문시계 #중세</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>비엔나·잘츠부르크</b><em>오스트리아</em></div>
+          <p class="bdx-meta">약 13시간 (직항 · 주 4회) · 무비자 90일 (솅겐) · 4박6일 1인 약 230~360만 원</p>
+          <p class="bdx-one">궁전과 클래식, 카페 멜랑주가 있는 음악의 도시</p>
+          <p class="bdx-kw">#쇤브룬 #클래식 #카페</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>암스테르담</b><em>네덜란드</em></div>
+          <p class="bdx-meta">약 13시간~13시간 30분 (직항) · 무비자 90일 (솅겐) · 4박6일 1인 약 230~370만 원</p>
+          <p class="bdx-one">운하와 자전거, 미술관이 물결처럼 이어지는 도시</p>
+          <p class="bdx-kw">#운하 #자전거 #미술관</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>베르겐·피오르드</b><em>노르웨이</em></div>
+          <p class="bdx-meta">약 16~18시간 (경유) · 무비자 90일 (솅겐) · 4박6일 1인 약 280~450만 원</p>
+          <p class="bdx-one">절벽과 폭포, 기차와 배로 들어가는 피오르드</p>
+          <p class="bdx-kw">#피오르드 #산악열차 #북유럽</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>라플란드·로바니에미</b><em>핀란드</em></div>
+          <p class="bdx-meta">약 11시간 30분 (헬싱키 직항) · 무비자 90일 (솅겐) · 4박6일 1인 약 300~480만 원</p>
+          <p class="bdx-one">오로라와 산타 마을, 겨울왕국 같은 북극의 설원</p>
+          <p class="bdx-kw">#오로라 #산타마을 #스노모빌</p>
+        </li>
+      </ul>
+    </section>
+    <section class="bdex-cat" data-z="americas">
+      <h4>④ 미주 · 미국·캐나다·멕시코·페루 <em>7곳</em></h4>
+      <ul>
+        <li>
+          <div class="bdx-top"><b>하와이 호놀룰루</b><em>미국</em></div>
+          <p class="bdx-meta">약 7시간 50분~8시간 (직항) · ESTA $40.62 (무비자 90일) · 4박6일 1인 약 300~450만 원</p>
+          <p class="bdx-one">와이키키 서핑과 다이아몬드 헤드, 미국 휴양</p>
+          <p class="bdx-kw">#와이키키 #서핑 #다이아몬드헤드</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>밴쿠버</b><em>캐나다</em></div>
+          <p class="bdx-meta">약 9시간 50분~10시간 (직항) · eTA CAD 7 · 4박6일 1인 약 220~350만 원</p>
+          <p class="bdx-one">바다와 산이 감싼 자연 친화 도시</p>
+          <p class="bdx-kw">#스탠리파크 #캐필라노 #휘슬러</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>뉴욕</b><em>미국</em></div>
+          <p class="bdx-meta">약 14시간~14시간 30분 (직항) · ESTA $40.62 (무비자 90일) · 4박6일 1인 약 280~450만 원</p>
+          <p class="bdx-one">미술관·공연·야경·베이글까지 잠들지 않는 도시</p>
+          <p class="bdx-kw">#자유의여신상 #브로드웨이 #센트럴파크</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>로스앤젤레스</b><em>미국</em></div>
+          <p class="bdx-meta">약 11시간~11시간 30분 (직항) · ESTA $40.62 (무비자 90일) · 4박6일 1인 약 250~400만 원</p>
+          <p class="bdx-one">해변과 할리우드, 천문대로 이어지는 태평양의 도시</p>
+          <p class="bdx-kw">#할리우드 #산타모니카 #해변</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>밴프·로키산맥</b><em>캐나다</em></div>
+          <p class="bdx-meta">약 10시간 (밴쿠버 직항) · eTA CAD 7 · 4박6일 1인 약 250~400만 원</p>
+          <p class="bdx-one">비취빛 레이크 루이스와 로키 봉우리의 국립공원</p>
+          <p class="bdx-kw">#레이크루이스 #로키 #곤돌라</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>칸쿤</b><em>멕시코</em></div>
+          <p class="bdx-meta">약 19~22시간 (2회 경유) · 무비자 180일 · 4박6일 1인 약 280~450만 원</p>
+          <p class="bdx-one">카리브 청록빛 바다와 세노테, 마야 유적의 휴양지</p>
+          <p class="bdx-kw">#카리브해 #세노테 #올인클루시브</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>페루·마추픽추</b><em>페루</em></div>
+          <p class="bdx-meta">약 24~28시간 (2~3회 경유) · 무비자 90일 · 7박9일 1인 약 450~700만 원</p>
+          <p class="bdx-one">안데스 위 공중 도시 마추픽추와 잉카의 비밀</p>
+          <p class="bdx-kw">#마추픽추 #쿠스코 #잉카</p>
+        </li>
+      </ul>
+    </section>
+    <section class="bdex-cat" data-z="oceania">
+      <h4>⑤ 대양주·중동·아프리카·인도양 휴양 <em>7곳</em></h4>
+      <ul>
+        <li>
+          <div class="bdx-top"><b>괌</b><em>미국</em></div>
+          <p class="bdx-meta">약 4시간 20분 (직항) · 무비자 45일 + G-CNMI ETA · 3박4일 1인 약 110~170만 원</p>
+          <p class="bdx-one">4시간이면 미국령, 에메랄드빛 리조트 휴양</p>
+          <p class="bdx-kw">#투몬비치 #리조트 #선셋크루즈</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>시드니</b><em>호주</em></div>
+          <p class="bdx-meta">약 10시간 30분 (직항) · ETA AUD 20 · 4박6일 1인 약 200~330만 원</p>
+          <p class="bdx-one">오페라하우스와 하버 페리, 본다이 해변</p>
+          <p class="bdx-kw">#오페라하우스 #하버브리지 #본다이</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>멜버른</b><em>호주</em></div>
+          <p class="bdx-meta">약 10시간 40분~11시간 (직항) · ETA AUD 20 · 4박6일 1인 약 200~330만 원</p>
+          <p class="bdx-one">커피와 브런치, 그레이트 오션 로드의 멋쟁이 도시</p>
+          <p class="bdx-kw">#커피 #브런치 #그레이트오션로드</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>퀸스타운</b><em>뉴질랜드</em></div>
+          <p class="bdx-meta">약 11시간 40분 (오클랜드 직항) · NZeTA NZ$117 (IVL 포함) · 4박6일 1인 약 250~420만 원</p>
+          <p class="bdx-one">호수와 설산, 제트보트와 벙지가 있는 모험의 수도</p>
+          <p class="bdx-kw">#밀포드사운드 #벙지 #제트보트</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>두바이</b><em>아랍에미리트</em></div>
+          <p class="bdx-meta">약 9시간 30분~10시간 (직항) · 무비자 90일 · 4박6일 1인 약 150~260만 원</p>
+          <p class="bdx-one">부르즈 할리파와 사막 사파리, 사막 위 미래 도시</p>
+          <p class="bdx-kw">#부르즈할리파 #사막사파리 #야경</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>몰디브</b><em>몰디브</em></div>
+          <p class="bdx-meta">약 8시간 40분~9시간 (직항) · 무비자 30일 · 4박 1인 약 280~500만 원 (리조트 이동비 별도)</p>
+          <p class="bdx-one">수상 빌라와 투명한 라군, 아무것도 안 해도 완성되는 휴양</p>
+          <p class="bdx-kw">#수상빌라 #스노클링 #허니문</p>
+        </li>
+        <li>
+          <div class="bdx-top"><b>마라케시·모로코</b><em>모로코</em></div>
+          <p class="bdx-meta">약 18~21시간 (경유) · 무비자 90일 · 5박7일 1인 약 280~450만 원</p>
+          <p class="bdx-one">붉은 메디나 미로와 사하라 사막, 이국적인 향과 색</p>
+          <p class="bdx-kw">#메디나 #사하라 #타진</p>
+        </li>
+      </ul>
+    </section>
+  </div>
+</details>
   <div class="gz-links"><a href="guides/travel-planning-checklist.html">📖 여행 스타일별 일정 짜는 법 — 해외·국내 자유여행 체크리스트 <span>가이드 읽기</span></a><a href="guides/wine-beginner-guide.html">📖 와인 입문자를 위한 품종·바디감·산도 선택 가이드 <span>가이드 읽기</span></a></div>
   <p class="gz-note">이 테스트는 재미와 참고를 위한 콘텐츠이며, 결과는 브라우저 안에서만 계산됩니다.</p>
 </section>
@@ -717,10 +1089,10 @@
 (function () {
   "use strict";
 
-  /* ---------------- overseas destination database (실제 해외 여행지 25곳, 2026-12 기준) ---------------- */
+  /* ---------------- overseas destination database (실제 해외 여행지 50곳, 2026-12 기준) ---------------- */
   var DESTINATIONS = [
     {
-      id: "fukuoka", city: "후쿠오카", country: "일본", en: "Fukuoka, Japan", region: "근거리",
+      id: "fukuoka", city: "후쿠오카", country: "일본", en: "Fukuoka, Japan", region: "근거리", zone: "east-asia",
       hours: 1.3, flight: "약 1시간 20분 (직항)", direct: 5, transfer: 3.2,
       visaType: "free", visaBadge: "무비자 90일",
       visa: "한국 여권 무비자 90일. 사전 등록 없이 여권만 들고 입국할 수 있고, 비짓 재팬 웹(Visit Japan Web)은 선택이에요.",
@@ -733,11 +1105,12 @@
       food: "하카타 라멘, 명란젓, 모츠나베, 호텔 조식 뷔페",
       tip: "인천에서 직항 1시간 20분. 부산에서는 뉴카멜리아호 페리로 밤새 6~9시간이면 하카타에 닿아요. 후쿠오카 공항은 지하철로 시내까지 5분.",
       why: "1시간 20분이면 닿는 가까운 미식 도시. 무비자에 치안·교통까지 편해서 첫 해외여행이나 부모님과의 가족 여행에 부담이 없어요.",
-      icon: "#tr-food"
+      icon: "#tr-food",
+      budget: "3박4일 1인 약 60~90만 원", one: "1시간 20분이면 닿는 라멘·온천 미식 도시", kw: ["하카타라멘", "유후인", "쇼핑"]
     },
     {
-      id: "osaka", city: "오사카·교토", country: "일본", en: "Osaka & Kyoto, Japan", region: "근거리",
-      hours: 1.9, flight: "약 1시간 50분~2시간 (직항)", direct: 5, transfer: 3.6,
+      id: "osaka", city: "오사카·교토", country: "일본", en: "Osaka & Kyoto, Japan", region: "근거리", zone: "east-asia",
+      hours: 1.9, flight: "약 1시간 50분~2시간 (직항)", direct: 5, transfer: 4.0,
       visaType: "free", visaBadge: "무비자 90일",
       visa: "한국 여권 무비자 90일. 사전 등록 없이 여권만 들고 입국할 수 있고, 비짓 재팬 웹(Visit Japan Web)은 선택이에요.",
       difficulty: 1, diffLabel: "입문·쉬움",
@@ -749,58 +1122,62 @@
       food: "다코야키, 오코노미야키, 쿠시카츠, 교토 말차 디저트",
       tip: "인천 직항 약 2시간. 부산에서는 팬스타크루즈(약 18시간)로 오사카항까지 갈 수 있고, 간사이공항→난바는 난카이 전철로 40분.",
       why: "먹거리와 볼거리가 촘촘한 간사이 여행의 중심. 지하철과 전철이 편해 초보도 부담 없이 다니고, 교토까지 30분이면 이어져요.",
-      icon: "#tr-temple"
+      icon: "#tr-temple",
+      budget: "3박4일 1인 약 70~110만 원", one: "도톤보리 먹거리와 교토 사원을 한 번에", kw: ["도톤보리", "교토", "유니버설"]
     },
     {
-      id: "sapporo", city: "삿포로·홋카이도", country: "일본", en: "Sapporo, Japan", region: "근거리",
-      hours: 2.7, flight: "약 2시간 40분 (직항)", direct: 5, transfer: 2.6,
+      id: "sapporo", city: "삿포로·홋카이도", country: "일본", en: "Sapporo, Japan", region: "근거리", zone: "east-asia",
+      hours: 2.7, flight: "약 2시간 40분 (직항)", direct: 5, transfer: 4.0,
       visaType: "free", visaBadge: "무비자 90일",
       visa: "한국 여권 무비자 90일. 사전 등록 없이 여권만 들고 입국할 수 있고, 비짓 재팬 웹(Visit Japan Web)은 선택이에요.",
       difficulty: 1, diffLabel: "입문·쉬움",
       themes: { relax: 2, sight: 3, food: 4, nature: 4 },
-      companions: { solo: 4, couple: 4, family: 4 },
+      companions: { solo: 4, couple: 4, family: 5 },
       energy: 3, cost: 3, diffGauge: 1, sat: 5,
       season: "12~2월 눈 축제·스키, 7~8월 시원한 여름",
       mustDo: "오도리 공원·삿포로 TV타워, 비에이·후라노, 니세코 스키, 조잔케이 온천",
       food: "삿포로 미소 라멘, 징기스칸, 스프카레, 게·성게·연어알 덮밥",
       tip: "인천에서 직항 약 2시간 40분. 시내는 지하철과 시영전차로 다닐 수 있고, 홋카이도 여행은 JR 패스가 편해요.",
       why: "여름엔 시원한 자연, 겨울엔 눈 축제와 스키. 계절마다 얼굴이 바뀌는 홋카이도 여행의 관문이에요.",
-      icon: "#tr-mountain"
+      icon: "#tr-mountain",
+      budget: "3박4일 1인 약 80~130만 원", one: "여름엔 자연, 겨울엔 눈 축제와 스키", kw: ["눈축제", "비에이", "스키"]
     },
     {
-      id: "taipei", city: "타이베이·지우펀", country: "대만", en: "Taipei, Taiwan", region: "근거리",
+      id: "taipei", city: "타이베이·지우펀", country: "대만", en: "Taipei, Taiwan", region: "근거리", zone: "east-asia",
       hours: 2.5, flight: "약 2시간 30분 (직항)", direct: 5, transfer: 3,
       visaType: "electronic", visaBadge: "무비자 90일 + TWAC",
       visa: "무비자 90일(여권 잔여 6개월 이상). 도착 7일 전부터 TWAC 온라인 입국신고(무료)를 제출하면 돼요.",
       difficulty: 1, diffLabel: "입문·쉬움",
-      themes: { relax: 2, sight: 4, food: 5, nature: 3 },
-      companions: { solo: 5, couple: 4, family: 4 },
+      themes: { relax: 2, sight: 4, food: 5, nature: 4 },
+      companions: { solo: 5, couple: 5, family: 5 },
       energy: 3, cost: 2, diffGauge: 1, sat: 5,
       season: "10~12월 선선한 가을, 3~5월 봄",
       mustDo: "타이베이 101, 스린 야시장, 지우펀·스펀 천등, 베이터우 온천",
       food: "뉴러우멘(소고기국수), 샤오롱바오, 망고빙수, 지우펀 효자빵",
       tip: "인천 직항 약 2시간 30분. 공항철도로 시내까지 약 40분, 타이베이 101·지우펀은 MRT와 버스로 갈 수 있어요.",
       why: "2시간 반이면 닿는 야시장 미식 천국. 깔끔한 지하철과 저렴한 택시 덕분에 처음 가는 해외여행지로도 부담이 적어요.",
-      icon: "#tr-temple"
+      icon: "#tr-temple",
+      budget: "3박4일 1인 약 50~80만 원", one: "2시간 반, 야시장 미식과 온천의 도시", kw: ["야시장", "스린", "지우펀"]
     },
     {
-      id: "qingdao", city: "칭다오", country: "중국", en: "Qingdao, China", region: "근거리",
+      id: "qingdao", city: "칭다오", country: "중국", en: "Qingdao, China", region: "근거리", zone: "east-asia",
       hours: 1.4, flight: "약 1시간 25분 (직항)", direct: 5, transfer: 1.8,
       visaType: "free", visaBadge: "무비자 30일",
       visa: "한국 일반여권 무비자 30일(2028년 12월 31일까지). 관광·친지 방문·경유 목적이며, 귀국 항공권과 숙소 정보를 준비하세요.",
       difficulty: 2, diffLabel: "보통",
-      themes: { relax: 3, sight: 3, food: 4, nature: 2 },
-      companions: { solo: 4, couple: 4, family: 3 },
+      themes: { relax: 4, sight: 3, food: 4, nature: 2 },
+      companions: { solo: 5, couple: 5, family: 4 },
       energy: 2, cost: 2, diffGauge: 2, sat: 4,
       season: "5~6월, 9~10월",
       mustDo: "잔교(자들의 다리), 팔대관, 칭다오 맥주박물관, 노산",
       food: "칭다오 생맥주, 조개구이, 해산물 요리, 물만두",
       tip: "인천 직항 약 1시간 25분. 공항에서 지하철로 시내까지 갈 수 있어요. 결제는 위챗페이·알리페이를 미리 준비하면 편해요.",
       why: "1시간 30분이면 중국 대륙! 바다와 맥주, 싱싱한 해산물을 가볍게 즐기기 좋은 가까운 여행지예요.",
-      icon: "#tr-beach"
+      icon: "#tr-beach",
+      budget: "3박4일 1인 약 45~70만 원", one: "바다와 생맥주, 싱싱한 해산물의 가까운 중국", kw: ["생맥주", "잔교", "해산물"]
     },
     {
-      id: "shanghai", city: "상하이", country: "중국", en: "Shanghai, China", region: "근거리",
+      id: "shanghai", city: "상하이", country: "중국", en: "Shanghai, China", region: "근거리", zone: "east-asia",
       hours: 2.0, flight: "약 2시간 (직항)", direct: 5, transfer: 2.6,
       visaType: "free", visaBadge: "무비자 30일",
       visa: "한국 일반여권 무비자 30일(2028년 12월 31일까지). 관광·친지 방문·경유 목적이며, 귀국 항공권과 숙소 정보를 준비하세요.",
@@ -813,10 +1190,11 @@
       food: "샤오롱바오, 생선탕면, 훠궈, 양즈간차이",
       tip: "인천 직항 약 2시간. 공항→시내는 자기부상열차와 지하철이 빠르고, 와이탄 유람선 야경 코스를 추천해요.",
       why: "2시간이면 21세기 대도시의 화려한 야경과 미식이 펼쳐져요. 직항으로 부담 없이 다녀올 수 있는 대표 도시 여행지예요.",
-      icon: "#tr-city"
+      icon: "#tr-city",
+      budget: "3박4일 1인 약 60~95만 원", one: "와이탄 야경과 샤오롱바오, 화려한 대도시", kw: ["와이탄", "동방명주", "야경"]
     },
     {
-      id: "hongkong", city: "홍콩·마카오", country: "중국", en: "Hong Kong & Macau, China", region: "근거리",
+      id: "hongkong", city: "홍콩·마카오", country: "중국", en: "Hong Kong & Macau, China", region: "근거리", zone: "east-asia",
       hours: 3.75, flight: "약 3시간 45분 (직항)", direct: 5, transfer: 5,
       visaType: "free", visaBadge: "무비자 90일",
       visa: "한국 여권은 홍콩·마카오 모두 무비자 90일. 사전 등록 없이 여권만 들고 입국해요.",
@@ -829,14 +1207,100 @@
       food: "딤섬, 완탕면, 에그와플, 포르투갈식 에그타르트",
       tip: "빅토리아항 스타페리는 약 8분, 홍콩섬 셩완 순탁센터에서 마카오행 고속페리를 타면 약 1시간(편도 약 192~242홍콩달러)이에요.",
       why: "야경·미식·쇼핑이 한 보따리. 스타페리와 마카오행 고속페리까지, 배 타는 재미가 살아 있는 도시 여행의 정석이에요.",
-      icon: "#tr-harbor"
+      icon: "#tr-harbor",
+      budget: "3박4일 1인 약 90~140만 원", one: "빅토리아 야경과 딤섬, 배 타는 재미", kw: ["빅토리아피크", "딤섬", "스타페리"]
     },
     {
-      id: "danang", city: "다낭·호이안", country: "베트남", en: "Da Nang & Hoi An, Vietnam", region: "중거리",
-      hours: 4.5, flight: "약 4시간 30분~5시간 (직항)", direct: 5, transfer: 3,
+      id: "tokyo", city: "도쿄", country: "일본", en: "Tokyo, Japan", region: "근거리", zone: "east-asia",
+      hours: 2.2, flight: "약 2시간 10분~2시간 30분 (직항)", direct: 5, transfer: 4.0,
+      visaType: "free", visaBadge: "무비자 90일",
+      visa: "한국 여권 무비자 90일. 사전 등록 없이 여권만 들고 입국할 수 있고, 비짓 재팬 웹(Visit Japan Web)은 선택이에요.",
+      difficulty: 1, diffLabel: "입문·쉬움",
+      themes: { relax: 3, sight: 5, food: 4, nature: 2 },
+      companions: { solo: 5, couple: 5, family: 5 },
+      energy: 3, cost: 4, diffGauge: 1, sat: 5,
+      season: "3~4월 벚꽃, 10~11월 단풍·12월 일루미네이션",
+      mustDo: "아사쿠사 센소지·도쿄 스카이트리, 시부야 스크램블·신주쿠, 메이지 신궁·하라주쿠, 도쿄 디즈니리조트",
+      food: "스시·오마카세, 라멘, 몬자야키, 백화점 식품관 디저트",
+      tip: "인천 직항 약 2시간 15분. 나리타·하네다에서 시내까지 전철 40~60분, 시내는 지하철 패스로 다니고 신칸센으로 요코하마·닛코 당일치기까지 이어져요.",
+      why: "미식과 쇼핑, 미술관과 오래된 동네가 촘촘하게 모인 대도시. 지하철만 타도 하루가 알차게 채워져 첫 일본 여행이나 커플·가족 여행 모두 무난해요.",
+      icon: "#tr-city",
+      budget: "3박4일 1인 약 90~140만 원", one: "라멘·스시·쇼핑·야경까지 하루가 모자란 일본의 수도", kw: ["야경", "쇼핑", "스시"]
+    },
+    {
+      id: "okinawa", city: "오키나와", country: "일본", en: "Okinawa, Japan", region: "근거리", zone: "east-asia",
+      hours: 2.4, flight: "약 2시간 20분~2시간 40분 (직항)", direct: 5, transfer: 4.2,
+      visaType: "free", visaBadge: "무비자 90일",
+      visa: "한국 여권 무비자 90일. 사전 등록 없이 여권만 들고 입국할 수 있고, 비짓 재팬 웹(Visit Japan Web)은 선택이에요.",
+      difficulty: 1, diffLabel: "입문·쉬움",
+      themes: { relax: 5, sight: 3, food: 3, nature: 3 },
+      companions: { solo: 4, couple: 5, family: 5 },
+      energy: 3, cost: 3, diffGauge: 1, sat: 5,
+      season: "4~6월, 10~11월 (7~9월 태풍 주의)",
+      mustDo: "에메랄드 비치, 추라우미 수족관, 만좌모 절벽, 미국촌·국제거리",
+      food: "오키나와 소바, 타코라이스, 아구(돼지) 요리, 블루씰 아이스크림",
+      tip: "인천 직항 약 2시간 30분. 시내는 유이레일(모노레일)로, 해변과 수족관은 렌터카나 투어 버스가 편해요.",
+      why: "에메랄드빛 바다와 아름다운 절벽, 리조트가 한 섬에 모여 있어요. 비행시간 2시간 반이면 닿아 아이와 부모님을 모시고도 부담 없는 휴양지예요.",
+      icon: "#tr-beach",
+      budget: "3박4일 1인 약 80~130만 원", one: "2시간 반이면 닿는 에메랄드빛 일본 휴양섬", kw: ["해변", "리조트", "가족"]
+    },
+    {
+      id: "beijing", city: "베이징", country: "중국", en: "Beijing, China", region: "근거리", zone: "east-asia",
+      hours: 2.1, flight: "약 2시간~2시간 15분 (직항)", direct: 5, transfer: 3.0,
+      visaType: "free", visaBadge: "무비자 30일",
+      visa: "한국 일반여권 무비자 30일(2028년 12월 31일까지). 관광·친지 방문·경유 목적이며, 귀국 항공권과 숙소 정보를 준비하세요.",
+      difficulty: 2, diffLabel: "보통",
+      themes: { relax: 2, sight: 5, food: 4, nature: 2 },
+      companions: { solo: 4, couple: 4, family: 5 },
+      energy: 4, cost: 3, diffGauge: 2, sat: 4,
+      season: "4~5월, 9~10월 (봄철 황사·미세먼지 주의)",
+      mustDo: "자금성·천안문, 만리장성(팔달령), 이화원, 천단공원",
+      food: "북경오리구이, 자장면, 훠궈, 탕후루",
+      tip: "인천 직항 약 2시간. 공항철도·지하철로 시내까지 1시간 안팎, 지도 앱과 위챗페이·알리페이를 미리 준비하면 편해요.",
+      why: "황제의 궁궐과 만리장성이 도시를 감싼 역사의 수도. 웅장한 유적을 걸어서 만끽하고 싶은 관광·역사 여행에 잘 맞아요.",
+      icon: "#tr-history",
+      budget: "3박4일 1인 약 65~100만 원", one: "자금성과 만리장성이 함께 있는 천년의 수도", kw: ["만리장성", "자금성", "역사"]
+    },
+    {
+      id: "xian", city: "시안", country: "중국", en: "Xi'an, China", region: "근거리", zone: "east-asia",
+      hours: 3.2, flight: "약 3시간~3시간 20분 (직항)", direct: 5, transfer: 2.8,
+      visaType: "free", visaBadge: "무비자 30일",
+      visa: "한국 일반여권 무비자 30일(2028년 12월 31일까지). 관광·친지 방문·경유 목적이며, 귀국 항공권과 숙소 정보를 준비하세요.",
+      difficulty: 2, diffLabel: "보통",
+      themes: { relax: 1, sight: 5, food: 5, nature: 2 },
+      companions: { solo: 4, couple: 5, family: 4 },
+      energy: 4, cost: 2, diffGauge: 2, sat: 4,
+      season: "4~5월, 9~10월",
+      mustDo: "병마용갱, 시안 성벽 자전거, 대안탑, 회민가 야시장",
+      food: "비앙비앙면, 러우지아모, 양러우포, 후피탕",
+      tip: "인천 직항 약 3시간 10분. 공항에서 시내까지 공항버스·택시 약 1시간, 시내는 지하철과 도보로 돌아다녀요.",
+      why: "진시황의 병마용과 2,000년 성벽, 그리고 탄탄한 면 요리까지. 역사와 미식을 좋아한다면 시안만큼 진한 곳이 없어요.",
+      icon: "#tr-history",
+      budget: "3박4일 1인 약 65~100만 원", one: "병마용과 성벽, 면 요리 천국의 옛 중국 수도", kw: ["병마용", "성벽", "면요리"]
+    },
+    {
+      id: "zhangjiajie", city: "장가계", country: "중국", en: "Zhangjiajie, China", region: "근거리", zone: "east-asia",
+      hours: 3.3, flight: "약 3시간 20분 (직항)", direct: 4.5, transfer: 2.4,
+      visaType: "free", visaBadge: "무비자 30일",
+      visa: "한국 일반여권 무비자 30일(2028년 12월 31일까지). 관광·친지 방문·경유 목적이며, 귀국 항공권과 숙소 정보를 준비하세요.",
+      difficulty: 3, diffLabel: "고수용",
+      themes: { relax: 2, sight: 4, food: 2, nature: 5 },
+      companions: { solo: 4, couple: 5, family: 4 },
+      energy: 5, cost: 2, diffGauge: 3, sat: 5,
+      season: "4~6월, 9~10월 (성수기엔 안개·혼잡)",
+      mustDo: "원가계·양가계·천자산 케이블카, 대협곡 유리다리, 천문산 천문동, 금붕계",
+      food: "상서 토가 요리, 연로구이, 만두·국수",
+      tip: "인천 직항 약 3시간 20분(운항 요일 확인). 공원 안은 셔틀버스와 케이블카로 이동하고, 입장권은 날짜·시간 예약제예요.",
+      why: "하늘을 찌르는 사암 기둥이 구름 위로 솟은 계단식 절경. 영화 속 판도라 세계의 실제 배경으로, 대자연과 트레킹을 좋아하면 잊지 못할 곳이에요.",
+      icon: "#tr-mountain",
+      budget: "3박4일 1인 약 70~110만 원", one: "구름 위 사암 기둥이 만든 영화 속 판도라 절경", kw: ["사암봉", "케이블카", "트레킹"]
+    },
+    {
+      id: "danang", city: "다낭·호이안", country: "베트남", en: "Da Nang & Hoi An, Vietnam", region: "중거리", zone: "se-asia",
+      hours: 4.5, flight: "약 4시간 30분~5시간 (직항)", direct: 5, transfer: 4.0,
       visaType: "free", visaBadge: "무비자 45일",
       visa: "한국 여권 무비자 45일(2028년 3월 14일까지, 여권 잔여 6개월 이상). 별도 전자신고 없이 입국해요.",
-      difficulty: 2, diffLabel: "보통",
+      difficulty: 1, diffLabel: "입문·쉬움",
       themes: { relax: 4, sight: 4, food: 5, nature: 3 },
       companions: { solo: 4, couple: 5, family: 4 },
       energy: 2, cost: 2, diffGauge: 2, sat: 5,
@@ -845,26 +1309,28 @@
       food: "미꽝, 반쎄오, 꼬이(찜 닭), 아보카도 스무디",
       tip: "인천 직항 약 4시간 30분~5시간. 공항이 시내에서 15분 거리라 이동이 짧고, 호이안은 택시로 약 45분이에요.",
       why: "바다와 옛 마을, 미식이 한 세트. 공항이 시내 가까워 5시간 비행 뒤에도 바로 휴양 모드로 들어갈 수 있어요.",
-      icon: "#tr-beach"
+      icon: "#tr-beach",
+      budget: "4박5일 1인 약 60~95만 원", one: "미케 비치와 호이안 등불, 5시간의 휴양", kw: ["미케비치", "호이안", "바나힐"]
     },
     {
-      id: "nhatrang", city: "나트랑", country: "베트남", en: "Nha Trang, Vietnam", region: "중거리",
-      hours: 5.0, flight: "약 5시간~5시간 30분 (직항)", direct: 4.5, transfer: 3.2,
+      id: "nhatrang", city: "나트랑", country: "베트남", en: "Nha Trang, Vietnam", region: "중거리", zone: "se-asia",
+      hours: 5.0, flight: "약 5시간~5시간 30분 (직항)", direct: 5.0, transfer: 4.0,
       visaType: "free", visaBadge: "무비자 45일",
       visa: "한국 여권 무비자 45일(2028년 3월 14일까지, 여권 잔여 6개월 이상). 별도 전자신고 없이 입국해요.",
-      difficulty: 2, diffLabel: "보통",
+      difficulty: 1, diffLabel: "입문·쉬움",
       themes: { relax: 5, sight: 2, food: 3, nature: 4 },
-      companions: { solo: 3, couple: 5, family: 4 },
+      companions: { solo: 4, couple: 5, family: 5 },
       energy: 2, cost: 2, diffGauge: 2, sat: 4,
       season: "1~8월 건기 (9~12월 우기)",
       mustDo: "냐짱 해변, 빈펄 혼쩨 섬 케이블카, 머드 온천, 섬 호핑투어",
       food: "분까, 반쎄오, 해산물구이, 열대 과일",
       tip: "인천 직항 약 5시간. 시내 해변은 걸어서 다닐 수 있고, 혼쩨 섬은 케이블카나 보트로 이동해요.",
       why: "리조트와 해변, 온천이 한 골목에 모인 베트남의 대표 휴양지. 호캉스만 해도 만족도가 높아요.",
-      icon: "#tr-beach"
+      icon: "#tr-beach",
+      budget: "4박5일 1인 약 60~95만 원", one: "해변 리조트와 머드 온천의 베트남 휴양", kw: ["해변", "머드온천", "케이블카"]
     },
     {
-      id: "bangkok", city: "방콕", country: "태국", en: "Bangkok, Thailand", region: "중거리",
+      id: "bangkok", city: "방콕", country: "태국", en: "Bangkok, Thailand", region: "중거리", zone: "se-asia",
       hours: 5.9, flight: "약 6시간 (직항)", direct: 5, transfer: 4.2,
       visaType: "electronic", visaBadge: "무비자 90일 + TDAC",
       visa: "한국 여권 무비자 90일(한-태 비자면제협정). 도착 3일 전부터 TDAC 온라인 입국신고(무료)를 제출하세요.",
@@ -877,31 +1343,33 @@
       food: "팟타이, 똠얌꿍, 모닝글로리, 카오산 길거리 음식",
       tip: "인천 직항 약 6시간. 짜오프라야 익스프레스 보트로 사원과 시장을 잇고, BTS·MRT로 이동하면 막힘을 피할 수 있어요.",
       why: "화려한 사원과 야시장, 강 위를 달리는 보트까지. 관광과 미식을 동시에 원한다면 방콕만 한 곳이 없어요.",
-      icon: "#tr-temple"
+      icon: "#tr-temple",
+      budget: "3박4일 1인 약 60~95만 원", one: "황금 사원과 야시장, 강 위 수상보트", kw: ["왕궁", "짜오프라야", "야시장"]
     },
     {
-      id: "chiangmai", city: "치앙마이·치앙라이", country: "태국", en: "Chiang Mai, Thailand", region: "중거리",
-      hours: 5.9, flight: "약 6시간 (직항)", direct: 4.2, transfer: 2.8,
+      id: "chiangmai", city: "치앙마이·치앙라이", country: "태국", en: "Chiang Mai, Thailand", region: "중거리", zone: "se-asia",
+      hours: 5.9, flight: "약 6시간 (직항)", direct: 4.2, transfer: 4.0,
       visaType: "electronic", visaBadge: "무비자 90일 + TDAC",
       visa: "한국 여권 무비자 90일(한-태 비자면제협정). 도착 3일 전부터 TDAC 온라인 입국신고(무료)를 제출하세요.",
       difficulty: 2, diffLabel: "보통",
-      themes: { relax: 3, sight: 4, food: 4, nature: 4 },
-      companions: { solo: 4, couple: 4, family: 3 },
+      themes: { relax: 3, sight: 4, food: 4, nature: 5 },
+      companions: { solo: 5, couple: 4, family: 3 },
       energy: 3, cost: 2, diffGauge: 2, sat: 4,
       season: "11~2월 (3~4월 연무·소각 주의)",
       mustDo: "도이수텝 사원, 올드시티 사원 투어, 코끼리 보호소, 반믄마켓",
       food: "까오소이, 사이우아, 북부 음식 세트, 로컬 커피",
       tip: "인천 직항 약 6시간(계절에 따라 항공사가 달라요). 시내는 썽태우·그랩이 편하고, 산악 지역은 투어로 다니는 게 좋아요.",
       why: "방콕보다 한적하게 산과 사원, 카페가 어우러진 북부 태국. 조금 느긋하고 이국적인 여행을 원할 때 잘 맞아요.",
-      icon: "#tr-temple"
+      icon: "#tr-temple",
+      budget: "3박4일 1인 약 55~90만 원", one: "산과 사원, 카페가 느긋한 북부 태국", kw: ["도이수텝", "올드시티", "카페"]
     },
     {
-      id: "bali", city: "발리·누사페니다", country: "인도네시아", en: "Bali & Nusa Penida, Indonesia", region: "중거리",
+      id: "bali", city: "발리·누사페니다", country: "인도네시아", en: "Bali & Nusa Penida, Indonesia", region: "중거리", zone: "se-asia",
       hours: 7.2, flight: "약 7시간~7시간 20분 (직항)", direct: 5, transfer: 4.5,
-      visaType: "visa", visaBadge: "도착비자(e-VOA) 30일",
+      visaType: "electronic", visaBadge: "도착비자(e-VOA) 30일",
       visa: "한국 일반여권은 무비자 대상이 아니라 도착비자(e-VOA, 30일)가 필요해요. 수수료 500,000루피아, 1회 30일 연장 가능. All Indonesia 도착신고(무료)와 발리 관광세 150,000루피아(Love Bali)도 준비하세요.",
       difficulty: 3, diffLabel: "고수용",
-      themes: { relax: 5, sight: 4, food: 4, nature: 5 },
+      themes: { relax: 5, sight: 4, food: 4, nature: 4 },
       companions: { solo: 4, couple: 5, family: 4 },
       energy: 3, cost: 3, diffGauge: 4, sat: 5,
       season: "4~10월 건기 (7~8월 성수기)",
@@ -909,10 +1377,11 @@
       food: "나시고렝, 바비 굴링, 사테, 아보카도 주스",
       tip: "인천 직항 약 7시간. 산우르에서 누사페니다행 스피드보트를 타면 약 30~45분. 지역 이동은 차량 기사나 앱 호출을 이용하세요.",
       why: "휴양과 모험을 동시에! 누사페니다 스피드보트와 계단식 논, 절벽 사원까지 다채로운 섬 여행의 대명사예요.",
-      icon: "#tr-beach"
+      icon: "#tr-beach",
+      budget: "4박5일 1인 약 90~150만 원", one: "계단식 논과 절벽 사원, 휴양+모험 섬", kw: ["누사페니다", "우붓", "울루와투"]
     },
     {
-      id: "singapore", city: "싱가포르", country: "싱가포르", en: "Singapore", region: "중거리",
+      id: "singapore", city: "싱가포르", country: "싱가포르", en: "Singapore", region: "중거리", zone: "se-asia",
       hours: 6.4, flight: "약 6시간 20분~6시간 35분 (직항)", direct: 5, transfer: 3.4,
       visaType: "electronic", visaBadge: "무비자 90일 + SGAC",
       visa: "무비자 90일. 도착 3일 전부터 SG Arrival Card(무료)를 온라인으로 제출하세요.",
@@ -925,11 +1394,12 @@
       food: "칠리크랩, 하이난 치킨라이스, 라크사, 카야 토스트",
       tip: "인천 직항 약 6시간 30분. 공항에서 MRT로 시내까지 30~40분, 센토사는 모노레일·케이블카로 들어가요.",
       why: "치안·위생·교통이 최고 수준인 도시 국가. 처음 떠나는 해외여행지로 온 가족이 편하게 즐기기 좋아요.",
-      icon: "#tr-city"
+      icon: "#tr-city",
+      budget: "3박4일 1인 약 110~170만 원", one: "가든스 바이 더 베이와 호커센터, 깔끔 도시", kw: ["마리나베이", "센토사", "호커센터"]
     },
     {
-      id: "kotakinabalu", city: "코타키나발루", country: "말레이시아", en: "Kota Kinabalu, Malaysia", region: "중거리",
-      hours: 5.3, flight: "약 5시간 20분 (직항)", direct: 4.5, transfer: 3.5,
+      id: "kotakinabalu", city: "코타키나발루", country: "말레이시아", en: "Kota Kinabalu, Malaysia", region: "중거리", zone: "se-asia",
+      hours: 5.3, flight: "약 5시간 20분 (직항)", direct: 4.5, transfer: 4.0,
       visaType: "electronic", visaBadge: "무비자 90일 + MDAC",
       visa: "무비자 90일. 도착 3일 전부터 MDAC(디지털 입국카드, 무료)를 제출하세요.",
       difficulty: 2, diffLabel: "보통",
@@ -941,42 +1411,96 @@
       food: "해산물 BBQ, 필리피노 마켓 길거리 음식, 열대 과일",
       tip: "인천 직항 약 5시간 20분. 시내는 그랩이 편하고, 섬 투어·리버 크루즈는 보트로 이동해요.",
       why: "일몰 명소와 섬, 열대우림을 한 번에. 비행시간 대비 해양 액티비티 만족도가 높은 가성비 휴양지예요.",
-      icon: "#tr-beach"
+      icon: "#tr-beach",
+      budget: "4박5일 1인 약 70~110만 원", one: "일몰 명소와 열대우림, 가성비 해양 휴양", kw: ["탄중아루", "일몰", "해양공원"]
     },
     {
-      id: "guam", city: "괌", country: "미국", en: "Guam, USA", region: "중거리",
-      hours: 4.3, flight: "약 4시간 20분 (직항)", direct: 5, transfer: 2.2,
-      visaType: "electronic", visaBadge: "무비자 45일 + G-CNMI ETA",
-      visa: "한국 여권은 괌-CNMI 비자면제 대상이에요. 출발 5일 전까지 G-CNMI ETA(최대 45일)를 받으세요. 미 국토안보부는 ETA 수수료를 무료로 안내하지만, 신청 화면에서 결제 여부를 한 번 확인하세요. 유효한 ESTA($40.62, 90일)가 있으면 ETA는 필요 없어요. 괌 전자세관신고(EDF)도 준비하세요.",
-      difficulty: 2, diffLabel: "보통",
-      themes: { relax: 5, sight: 2, food: 3, nature: 3 },
-      companions: { solo: 3, couple: 5, family: 5 },
-      energy: 2, cost: 4, diffGauge: 2, sat: 5,
-      season: "1~5월 건기 (6~11월 우기·태풍)",
-      mustDo: "투몬 비치 리조트, 러버스 포인트 전망대, 차모로 빌리지, 선셋 디너 크루즈",
-      food: "차모로 BBQ, 레드라이스, 코코넛 디저트, 해산물",
-      tip: "인천 직항 약 4시간 20분. 투몬 지역은 도보·트롤리로 다닐 수 있고, 렌터카를 빌리면 남부 해변까지 편해요.",
-      why: "4시간이면 미국령의 에메랄드빛 바다로! 리조트에 머물며 느긋하게 쉬기 좋은 대표 휴양지예요.",
-      icon: "#tr-beach"
-    },
-    {
-      id: "cebu", city: "세부·보홀", country: "필리핀", en: "Cebu & Bohol, Philippines", region: "중거리",
-      hours: 4.6, flight: "약 4시간 30분~5시간 (직항)", direct: 4.5, transfer: 4.2,
+      id: "cebu", city: "세부·보홀", country: "필리핀", en: "Cebu & Bohol, Philippines", region: "중거리", zone: "se-asia",
+      hours: 4.6, flight: "약 4시간 30분~5시간 (직항)", direct: 4.5, transfer: 4.0,
       visaType: "electronic", visaBadge: "무비자 30일 + eTravel",
       visa: "무비자 30일(귀국 항공권·여권 잔여 6개월 이상). 도착 72시간 전부터 eTravel 등록(무료) 후 QR 코드를 준비하세요.",
       difficulty: 3, diffLabel: "고수용",
-      themes: { relax: 5, sight: 3, food: 3, nature: 4 },
-      companions: { solo: 3, couple: 5, family: 4 },
+      themes: { relax: 5, sight: 3, food: 3, nature: 5 },
+      companions: { solo: 4, couple: 5, family: 4 },
       energy: 3, cost: 2, diffGauge: 3, sat: 4,
       season: "12~5월 건기 (6~11월 태풍·비)",
       mustDo: "막탄 리조트, 오슬롭 고래상어 투어, 보홀 초콜릿힐스·안경원숭이, 세부↔보홀 고속페리",
       food: "렉렉, 시니강, 망고 빙수, 해산물",
       tip: "인천 직항 약 4시간 30분~5시간. 세부→보홀은 오션젯 등 고속페리로 약 2시간(터미널 이동 포함).",
       why: "바다와 리조트, 액티비티가 풍부한 필리핀 휴양 중심지. 세부에서 배로 이어지는 보홀의 자연까지 함께 즐겨요.",
-      icon: "#tr-harbor"
+      icon: "#tr-harbor",
+      budget: "4박5일 1인 약 65~100만 원", one: "고래상어 투어와 보홀 초콜릿힐", kw: ["오슬롭", "보홀", "고래상어"]
     },
     {
-      id: "paris", city: "파리", country: "프랑스", en: "Paris, France", region: "장거리",
+      id: "hanoi", city: "하노이·하롱베이", country: "베트남", en: "Hanoi & Halong Bay, Vietnam", region: "중거리", zone: "se-asia",
+      hours: 4.9, flight: "약 4시간 50분~5시간 10분 (직항)", direct: 5, transfer: 4.0,
+      visaType: "free", visaBadge: "무비자 45일",
+      visa: "한국 여권 무비자 45일(2028년 3월 14일까지, 여권 잔여 6개월 이상). 별도 전자신고 없이 입국해요.",
+      difficulty: 2, diffLabel: "보통",
+      themes: { relax: 2, sight: 4, food: 5, nature: 4 },
+      companions: { solo: 4, couple: 5, family: 4 },
+      energy: 3, cost: 2, diffGauge: 2, sat: 4,
+      season: "10~4월 건기 (6~8월 무더위·우기)",
+      mustDo: "하노이 구시가지·호안끼엠, 기찻길 카페, 하롱베이 1박 크루즈, 닌빈 당일치기",
+      food: "분짜·퍼보, 에그커피, 반미, 분짜탄",
+      tip: "인천 직항 약 4시간 50분. 하롱베이까지는 차로 2시간 30분이라 1박 크루즈 일정이 여유로워요.",
+      why: "오래된 호수와 구시가지, 에메랄드빛 하롱베이까지 한 세트. 베트남 북부의 미식과 풍경을 함께 담을 수 있어요.",
+      icon: "#tr-harbor",
+      budget: "3박4일 1인 약 60~95만 원", one: "구시가지 에그커피와 하롱베이 크루즈의 북부 베트남", kw: ["하롱베이", "에그커피", "크루즈"]
+    },
+    {
+      id: "phuket", city: "푸켓", country: "태국", en: "Phuket, Thailand", region: "중거리", zone: "se-asia",
+      hours: 5.8, flight: "약 5시간 40분~6시간 (직항)", direct: 4.5, transfer: 4.6,
+      visaType: "electronic", visaBadge: "무비자 90일 + TDAC",
+      visa: "한국 여권 무비자 90일(한-태 비자면제협정). 도착 3일 전부터 TDAC 온라인 입국신고(무료)를 제출하세요.",
+      difficulty: 2, diffLabel: "보통",
+      themes: { relax: 5, sight: 3, food: 4, nature: 4 },
+      companions: { solo: 4, couple: 5, family: 5 },
+      energy: 3, cost: 3, diffGauge: 2, sat: 5,
+      season: "11~4월 건기 (5~10월 우기·몬순)",
+      mustDo: "파통·카타 해변, 피피섬 스피드보트 투어, 제임스본드섬, 올드타운 카페 거리",
+      food: "쏨땀, 뿌팟퐁커리(게 카레), 열대 과일, 해변 씨푸드",
+      tip: "인천 직항 약 5시간 50분. 공항에서 파통까지 차로 45분~1시간, 피피섬·제임스본드섬은 스피드보트 투어로 다녀와요.",
+      why: "작은 섬들이 둘러싼 에메랄드빛 바다와 해변 리조트. 섬 투어와 호캉스를 함께 즐기고 싶은 커플·가족 휴양에 잘 맞아요.",
+      icon: "#tr-beach",
+      budget: "3박4일 1인 약 80~130만 원", one: "피피섬 스피드보트와 해변 리조트의 태국 휴양섬", kw: ["피피섬", "해변", "리조트"]
+    },
+    {
+      id: "kualalumpur", city: "쿠알라룸푸르", country: "말레이시아", en: "Kuala Lumpur, Malaysia", region: "중거리", zone: "se-asia",
+      hours: 6.4, flight: "약 6시간 20분~6시간 40분 (직항)", direct: 5, transfer: 4.0,
+      visaType: "electronic", visaBadge: "무비자 90일 + MDAC",
+      visa: "무비자 90일. 도착 3일 전부터 MDAC(디지털 입국카드, 무료)를 제출하세요.",
+      difficulty: 1, diffLabel: "입문·쉬움",
+      themes: { relax: 3, sight: 4, food: 5, nature: 2 },
+      companions: { solo: 4, couple: 4, family: 5 },
+      energy: 3, cost: 3, diffGauge: 1, sat: 4,
+      season: "5~7월, 12~2월 (연중 소나기 잦음)",
+      mustDo: "페트로나스 타워 전망대, 바투 동굴, 메르데카 광장, 장안알로 야시장",
+      food: "나시르막, 사테, 라크사, 로티 카나이",
+      tip: "인천 직항 약 6시간 30분. 공항에서 KLIA 익스프레스로 시내까지 30분, 시내는 전철·그랩이 편해요.",
+      why: "높은 타워와 다문화 거리, 세계적인 길거리 음식이 한 도시에. 비행 6시간대에 가성비 좋은 도시 여행을 원할 때 잘 맞아요.",
+      icon: "#tr-city",
+      budget: "3박4일 1인 약 70~110만 원", one: "페트로나스 타워와 길거리 미식이 즐비한 다문화 도시", kw: ["페트로나스", "야시장", "길거리음식"]
+    },
+    {
+      id: "siemreap", city: "씨엠립·앙코르", country: "캄보디아", en: "Siem Reap & Angkor, Cambodia", region: "중거리", zone: "se-asia",
+      hours: 5.4, flight: "약 5시간 10분~5시간 40분 (직항)", direct: 4.5, transfer: 3.4,
+      visaType: "electronic", visaBadge: "e-비자 $30 (온라인)",
+      visa: "무비자 대상이 아니라 온라인 e-비자($30, 처리 약 3영업일) 또는 도착비자($30)가 필요해요. e-비자를 미리 받아 두면 입국이 빠르고, 여권 잔여 기간 6개월 이상이어야 해요.",
+      difficulty: 2, diffLabel: "보통",
+      themes: { relax: 2, sight: 5, food: 3, nature: 5 },
+      companions: { solo: 4, couple: 5, family: 5 },
+      energy: 4, cost: 2, diffGauge: 2, sat: 5,
+      season: "11~2월 건기 (3~5월 무더위, 9~10월 우기)",
+      mustDo: "앙코르와트 일출, 바욘 사원·탑프롬, 반테스레이, 똔레삽 호수",
+      food: "암묵(피시 아목), 록락, 프라이드 라이스, 열대 과일 스무디",
+      tip: "인천 직항 약 5시간 20분. 앙코르 유적은 뚝뚝(삼륜차) 기사나 투어차로 돌고, 입장권은 온라인으로 미리 사 두면 편해요.",
+      why: "세계 7대 불가사의 앙코르와트와 거대한 얼굴 부조, 정글에 잠긴 사원들. 압도적인 유적을 천천히 둘러보고 싶은 여행에 잘 맞아요.",
+      icon: "#tr-temple",
+      budget: "3박4일 1인 약 65~100만 원", one: "일출이 빛나는 앙코르와트와 정글 속 사원들", kw: ["앙코르와트", "유적", "일출"]
+    },
+    {
+      id: "paris", city: "파리", country: "프랑스", en: "Paris, France", region: "장거리", zone: "europe",
       hours: 14.5, flight: "약 14시간 30분 (직항)", direct: 5, transfer: 4,
       visaType: "free", visaBadge: "무비자 90일 (솅겐)",
       visa: "솅겐 지역 무비자 90일(180일 중). ETIAS는 2026년 12월 기준 아직 시행 전이라 여권만 있으면 돼요. 첫 입국 때 EES 생체정보 등록이 있어요.",
@@ -989,15 +1513,16 @@
       food: "크루아상·바게트, 스테이크 프리트, 마카롱, 카페 크레마",
       tip: "인천 직항 약 14시간 30분. 시내는 메트로로 이동하고, 세느강 유람선은 저녁 야경 코스가 인기예요.",
       why: "미술관과 카페, 세느강이 만드는 낭만의 도시. 걷기만 해도 명소가 이어지는 관광·미식의 교과서예요.",
-      icon: "#tr-city"
+      icon: "#tr-city",
+      budget: "4박6일 1인 약 250~400만 원", one: "에펠탑·루브르·세느강, 낭만의 교과서", kw: ["에펠탑", "루브르", "세느강"]
     },
     {
-      id: "barcelona", city: "바르셀로나", country: "스페인", en: "Barcelona, Spain", region: "장거리",
+      id: "barcelona", city: "바르셀로나", country: "스페인", en: "Barcelona, Spain", region: "장거리", zone: "europe",
       hours: 14.9, flight: "약 14시간 55분 (직항)", direct: 5, transfer: 3.5,
       visaType: "free", visaBadge: "무비자 90일 (솅겐)",
       visa: "솅겐 지역 무비자 90일(180일 중). ETIAS는 2026년 12월 기준 아직 시행 전이라 여권만 있으면 돼요. 첫 입국 때 EES 생체정보 등록이 있어요.",
       difficulty: 2, diffLabel: "보통",
-      themes: { relax: 3, sight: 5, food: 4, nature: 2 },
+      themes: { relax: 3, sight: 5, food: 5, nature: 2 },
       companions: { solo: 4, couple: 5, family: 4 },
       energy: 4, cost: 4, diffGauge: 2, sat: 5,
       season: "5~6월, 9~10월",
@@ -1005,10 +1530,11 @@
       food: "타파스, 파에야, 하몽, 츄러스와 초콜릿",
       tip: "인천 직항 약 14시간 55분. 시내는 메트로·도보로 충분하고, 몬세라트는 산악열차로 당일치기가 가능해요.",
       why: "가우디 건축과 지중해 해변, 타파스 문화가 공존하는 스페인의 보석. 볼거리와 휴식의 균형이 좋아요.",
-      icon: "#tr-city"
+      icon: "#tr-city",
+      budget: "4박6일 1인 약 220~350만 원", one: "가우디 건축과 지중해 해변, 타파스", kw: ["사그라다파밀리아", "구엘공원", "타파스"]
     },
     {
-      id: "interlaken", city: "인터라켄·융프라우", country: "스위스", en: "Interlaken, Switzerland", region: "장거리",
+      id: "interlaken", city: "인터라켄·융프라우", country: "스위스", en: "Interlaken, Switzerland", region: "장거리", zone: "europe",
       hours: 13.5, flight: "약 13~14시간 (취리히 직항) + 기차 2시간 15분", direct: 3.2, transfer: 5,
       visaType: "free", visaBadge: "무비자 90일 (솅겐)",
       visa: "솅겐 지역 무비자 90일(180일 중). ETIAS는 2026년 12월 기준 아직 시행 전이라 여권만 있으면 돼요. 첫 입국 때 EES 생체정보 등록이 있어요.",
@@ -1021,10 +1547,11 @@
       food: "퐁듀, 뢰스티, 스위스 초콜릿, 알프스 치즈",
       tip: "인천→취리히 직항 뒤 공항역에서 인터라켄 오스트까지 기차로 약 2시간 15분. 융프라우행 산악열차와 호수 유람선까지 기차·배로 이어져요.",
       why: "눈 덮인 알프스와 에메랄드빛 호수, 기차로 이어지는 환상적인 풍경. 기차·배·케이블카를 갈아타는 재미까지 있어요.",
-      icon: "#tr-mountain"
+      icon: "#tr-mountain",
+      budget: "4박6일 1인 약 280~430만 원", one: "알프스와 에메랄드 호수, 기차 여행의 정점", kw: ["융프라우", "알프스", "유람선"]
     },
     {
-      id: "rome-amalfi", city: "로마·아말피 해안", country: "이탈리아", en: "Rome & Amalfi Coast, Italy", region: "장거리",
+      id: "rome-amalfi", city: "로마·아말피 해안", country: "이탈리아", en: "Rome & Amalfi Coast, Italy", region: "장거리", zone: "europe",
       hours: 13.5, flight: "약 13시간 30분 (로마 직항) + 기차·페리", direct: 4, transfer: 5,
       visaType: "free", visaBadge: "무비자 90일 (솅겐)",
       visa: "솅겐 지역 무비자 90일(180일 중). ETIAS는 2026년 12월 기준 아직 시행 전이라 여권만 있으면 돼요. 첫 입국 때 EES 생체정보 등록이 있어요.",
@@ -1037,74 +1564,28 @@
       food: "로마 카르보나라·카초 에 페페, 나폴리 피자, 레몬 젤라토, 해산물 파스타",
       tip: "인천 직항 약 13시간 30분. 로마→나폴리 고속열차 1시간 10분, 나폴리→소렌토 1시간 10분, 소렌토→포지타노·아말피는 페리로 30~50분(4~10월 운항)이에요.",
       why: "고대 로마의 유적과 아말피 해안의 절경을 한 여행에. 고속열차와 페리를 갈아타며 이탈리아 남부까지 즐길 수 있어요.",
-      icon: "#tr-history"
+      icon: "#tr-history",
+      budget: "4박6일 1인 약 250~400만 원", one: "콜로세움과 아말피 해안 절경을 한 여행에", kw: ["콜로세움", "아말피", "젤라토"]
     },
     {
-      id: "santorini", city: "산토리니", country: "그리스", en: "Santorini, Greece", region: "장거리",
+      id: "santorini", city: "산토리니", country: "그리스", en: "Santorini, Greece", region: "장거리", zone: "europe",
       hours: 15.5, flight: "인천→아테네 경유 약 15~17시간 + 국내선 50분 (또는 페리 5~8시간)", direct: 1.5, transfer: 5,
       visaType: "free", visaBadge: "무비자 90일 (솅겐)",
       visa: "솅겐 지역 무비자 90일(180일 중). ETIAS는 2026년 12월 기준 아직 시행 전이라 여권만 있으면 돼요. 첫 입국 때 EES 생체정보 등록이 있어요.",
       difficulty: 3, diffLabel: "고수용",
       themes: { relax: 4, sight: 5, food: 3, nature: 4 },
-      companions: { solo: 3, couple: 5, family: 3 },
+      companions: { solo: 4, couple: 5, family: 4 },
       energy: 4, cost: 4, diffGauge: 4, sat: 5,
       season: "5~10월 (7~8월 최성수기)",
       mustDo: "피라·이아 마을 절벽 산책, 이아 일몰, 아테네→산토리니 페리(고속 5시간/일반 8시간), 카마리 검은 모래 해변",
       food: "그리스 샐러드, 기로스, 해산물, 화이트 와인",
       tip: "인천에서 아테네까지 직항이 없어 이스탄불·도하 등에서 한 번 갈아타요. 아테네→산토리니는 국내선 45~55분 또는 피레우스항 페리 5~8시간이에요.",
       why: "하얀 마을과 에게해의 파란 바다, 세계적인 일몰. 페리를 타고 섬에 들어가는 그 순간부터 특별한 여행이 돼요.",
-      icon: "#tr-harbor"
+      icon: "#tr-harbor",
+      budget: "4박6일 1인 약 250~420만 원", one: "하얀 마을과 에게해, 세계적인 일몰", kw: ["이아일몰", "피라", "에게해"]
     },
     {
-      id: "hawaii", city: "하와이 호놀룰루", country: "미국", en: "Honolulu, Hawaii, USA", region: "장거리",
-      hours: 7.9, flight: "약 7시간 50분~8시간 (직항)", direct: 5, transfer: 2.4,
-      visaType: "electronic", visaBadge: "ESTA $40.62 (무비자 90일)",
-      visa: "미국 비자면제 프로그램(ESTA) 승인이 필요해요. 수수료 $40.62, 최대 90일 체류. 출발 72시간 전까지 신청을 권장하고, 전자여권이 필요해요.",
-      difficulty: 1, diffLabel: "입문·쉬움",
-      themes: { relax: 5, sight: 3, food: 3, nature: 4 },
-      companions: { solo: 3, couple: 5, family: 5 },
-      energy: 3, cost: 5, diffGauge: 1, sat: 5,
-      season: "연중 (4~10월 건기, 12~3월 큰 파도)",
-      mustDo: "와이키키 해변, 다이아몬드 헤드 트레킹, 하나우마만 스노클링, 노스쇼어 드라이브",
-      food: "포케, 로코모코, 쉐이브 아이스, 갈비 플레이트",
-      tip: "인천 직항 약 7시간 50분~8시간. 와이키키는 도보나 트롤리로 다니고, 렌터카로 섬 한 바퀴 드라이브가 추천 코스예요.",
-      why: "직항 8시간 안팎으로 떠나는 미국의 대표 휴양지. 서핑과 트레킹, 리조트 휴양을 한 번에 즐길 수 있어요.",
-      icon: "#tr-beach"
-    },
-    {
-      id: "sydney", city: "시드니", country: "호주", en: "Sydney, Australia", region: "장거리",
-      hours: 10.5, flight: "약 10시간 30분 (직항)", direct: 5, transfer: 4.5,
-      visaType: "electronic", visaBadge: "ETA AUD 20",
-      visa: "호주 ETA(전자여행허가, subclass 601)가 필요해요. Australian ETA 앱으로만 신청하며 수수료는 AUD 20이에요. 승인 후 12개월 유효, 한 번에 최대 3개월 체류할 수 있어요.",
-      difficulty: 1, diffLabel: "입문·쉬움",
-      themes: { relax: 3, sight: 5, food: 4, nature: 5 },
-      companions: { solo: 5, couple: 5, family: 5 },
-      energy: 3, cost: 4, diffGauge: 1, sat: 5,
-      season: "10~4월 봄·여름 (6~8월 겨울)",
-      mustDo: "오페라하우스·하버브리지, 서큘러키→맨리 페리, 본다이 비치, 블루마운틴",
-      food: "미트파이, 피시앤칩스, 브런치 카페, 오스트레일리아 스테이크",
-      tip: "인천 직항 약 10시간 30분. 시드니 페리(오팔카드)로 서큘러키·맨리·타롱가 동물원을 잇고, 블루마운틴은 기차로 당일치기가 가능해요.",
-      why: "하버의 페리와 해변, 온화한 기후까지. 도시와 자연을 모두 즐기고 싶은 여행자에게 안성맞춤인 도시예요.",
-      icon: "#tr-harbor"
-    },
-    {
-      id: "vancouver", city: "밴쿠버", country: "캐나다", en: "Vancouver, Canada", region: "장거리",
-      hours: 9.9, flight: "약 9시간 50분~10시간 (직항)", direct: 5, transfer: 3.5,
-      visaType: "electronic", visaBadge: "eTA CAD 7",
-      visa: "캐나다 eTA(전자여행허가)가 필요해요. 온라인으로 신청하고 수수료는 CAD 7이에요. 승인 후 최대 5년(여권 만료일까지) 유효, 최대 6개월 체류할 수 있어요.",
-      difficulty: 1, diffLabel: "입문·쉬움",
-      themes: { relax: 3, sight: 4, food: 3, nature: 5 },
-      companions: { solo: 4, couple: 5, family: 5 },
-      energy: 3, cost: 4, diffGauge: 1, sat: 5,
-      season: "6~9월 여름 (12~3월 스키)",
-      mustDo: "스탠리 파크·그랜빌 아일랜드, 캐필라노 현수교, 그라우스 마운틴, 휘슬러 당일치기",
-      food: "연어 요리, 푸틴, 메이플 시럽 디저트, 시장 스낵",
-      tip: "인천 직항 약 9시간 50분~10시간. 시내는 SkyTrain과 SeaBus 페리로 다니고, 가스타운·차이나타운은 도보로 이어져요.",
-      why: "바다와 산이 도시를 감싼 자연 친화 도시. 쾌적한 여름 날씨에 트레킹과 시장 구경, 카페 시간을 함께 즐겨요.",
-      icon: "#tr-mountain"
-    },
-    {
-      id: "london", city: "런던", country: "영국", en: "London, UK", region: "장거리",
+      id: "london", city: "런던", country: "영국", en: "London, UK", region: "장거리", zone: "europe",
       hours: 14.4, flight: "약 14시간 30분 (직항)", direct: 5, transfer: 4.2,
       visaType: "electronic", visaBadge: "ETA £20",
       visa: "영국 ETA(전자여행허가)가 필요해요. 수수료 £20, 최대 6개월 체류, 2년 유효. 2026년 2월 25일부터 의무화됐어요.",
@@ -1117,7 +1598,348 @@
       food: "피시앤칩스, 애프터눈 티, 인디언 커리, 스콘",
       tip: "인천 직항 약 14시간 30분. 템스강 크루즈와 더블데커 버스, 지하철로 주요 명소를 이어요.",
       why: "박물관과 왕실, 뮤지컬이 모인 세계적 도시. 템스강 페리와 버스만으로도 여행이 충분해요.",
-      icon: "#tr-city"
+      icon: "#tr-city",
+      budget: "4박6일 1인 약 280~450만 원", one: "빅벤·대영박물관·뮤지컬, 세계적 도시", kw: ["빅벤", "대영박물관", "뮤지컬"]
+    },
+    {
+      id: "lisbon", city: "리스본·신트라", country: "포르투갈", en: "Lisbon & Sintra, Portugal", region: "장거리", zone: "europe",
+      hours: 14.0, flight: "약 14시간 (직항 · 주 4회)", direct: 4.5, transfer: 4.5,
+      visaType: "free", visaBadge: "무비자 90일 (솅겐)",
+      visa: "솅겐 지역 무비자 90일(180일 중). ETIAS는 2026년 12월 기준 아직 시행 전이라 여권만 있으면 돼요. 첫 입국 때 EES 생체정보 등록이 있어요.",
+      difficulty: 2, diffLabel: "보통",
+      themes: { relax: 3, sight: 4, food: 5, nature: 3 },
+      companions: { solo: 4, couple: 5, family: 4 },
+      energy: 3, cost: 3, diffGauge: 2, sat: 5,
+      season: "4~6월, 9~10월",
+      mustDo: "알파마 28번 트램, 벨렝 탑·제로니무스 수도원, 신트라 페냐 궁전, 카스카이스 해변",
+      food: "파스텔 드 나타, 바칼라우, 해산물 요리, 포트와인",
+      tip: "인천 직항 약 14시간(월·수·금·일). 시내는 트램과 도보로, 신트라는 로시우역에서 기차로 40분, 카스카이스는 기차로 30분이에요.",
+      why: "노란 트램이 오르는 언덕과 파란 아줄레주, 대서양의 해변과 신트라 궁전까지. 미식과 낭만을 좋은 물가로 즐기기 좋은 도시예요.",
+      icon: "#tr-harbor",
+      budget: "4박6일 1인 약 220~350만 원", one: "노란 트램과 아줄레주, 대서양 끝 미식 도시", kw: ["트램28", "신트라", "에그타르트"]
+    },
+    {
+      id: "prague", city: "프라하", country: "체코", en: "Prague, Czechia", region: "장거리", zone: "europe",
+      hours: 13.2, flight: "약 13시간 (직항)", direct: 5, transfer: 4.5,
+      visaType: "free", visaBadge: "무비자 90일 (솅겐)",
+      visa: "솅겐 지역 무비자 90일(180일 중). ETIAS는 2026년 12월 기준 아직 시행 전이라 여권만 있으면 돼요. 첫 입국 때 EES 생체정보 등록이 있어요.",
+      difficulty: 2, diffLabel: "보통",
+      themes: { relax: 2, sight: 5, food: 3, nature: 2 },
+      companions: { solo: 5, couple: 5, family: 4 },
+      energy: 3, cost: 3, diffGauge: 2, sat: 5,
+      season: "4~6월, 9~10월, 12월 크리스마스 마켓",
+      mustDo: "카를교, 프라하 성·성 비투스 대성당, 구시가지 광장 천문시계, 체스키크롬로프 당일치기",
+      food: "트르들로(베이컨 빵), 스비치코바, 굴라시, 체코 맥주",
+      tip: "인천 직항 약 13시간. 공항에서 버스·지하철로 시내까지 40분, 구시가지는 걸어서 돌고 트램이 보완해 줘요.",
+      why: "중세 성곽과 붉은 지붕, 카를교의 노을이 그림처럼 남는 도시. 걷기만 해도 동화책 속을 지나가는 기분이 드는 관광지예요.",
+      icon: "#tr-history",
+      budget: "4박6일 1인 약 190~310만 원", one: "카를교와 붉은 지붕, 중세가 그대로 남은 동화 도시", kw: ["카를교", "천문시계", "중세"]
+    },
+    {
+      id: "vienna", city: "비엔나·잘츠부르크", country: "오스트리아", en: "Vienna & Salzburg, Austria", region: "장거리", zone: "europe",
+      hours: 13.0, flight: "약 13시간 (직항 · 주 4회)", direct: 4.5, transfer: 4.2,
+      visaType: "free", visaBadge: "무비자 90일 (솅겐)",
+      visa: "솅겐 지역 무비자 90일(180일 중). ETIAS는 2026년 12월 기준 아직 시행 전이라 여권만 있으면 돼요. 첫 입국 때 EES 생체정보 등록이 있어요.",
+      difficulty: 1, diffLabel: "입문·쉬움",
+      themes: { relax: 3, sight: 5, food: 4, nature: 2 },
+      companions: { solo: 4, couple: 5, family: 4 },
+      energy: 3, cost: 4, diffGauge: 1, sat: 5,
+      season: "4~6월, 9~10월, 12월 크리스마스 마켓",
+      mustDo: "쇤브룬 궁전, 슈테판 대성당·호프부르크, 벨베데레 미술관, 잘츠부르크 당일치기",
+      food: "비너 슈니첼, 자허토르테, 아펠슈트루델, 빈 카페 멜랑주",
+      tip: "인천 직항 약 13시간(월·수·금·일). 시내는 지하철·트램으로, 잘츠부르크는 기차로 2시간 20분, 할슈타트는 열차·페리로 이어져요.",
+      why: "합스부르크 궁전과 클래식 음악, 카페 문화가 반듯하게 정돈된 도시. 처음 유럽을 간다면 동선이 편한 오스트리아가 부담이 적어요.",
+      icon: "#tr-history",
+      budget: "4박6일 1인 약 230~360만 원", one: "궁전과 클래식, 카페 멜랑주가 있는 음악의 도시", kw: ["쇤브룬", "클래식", "카페"]
+    },
+    {
+      id: "amsterdam", city: "암스테르담", country: "네덜란드", en: "Amsterdam, Netherlands", region: "장거리", zone: "europe",
+      hours: 13.4, flight: "약 13시간~13시간 30분 (직항)", direct: 5, transfer: 4.2,
+      visaType: "free", visaBadge: "무비자 90일 (솅겐)",
+      visa: "솅겐 지역 무비자 90일(180일 중). ETIAS는 2026년 12월 기준 아직 시행 전이라 여권만 있으면 돼요. 첫 입국 때 EES 생체정보 등록이 있어요.",
+      difficulty: 1, diffLabel: "입문·쉬움",
+      themes: { relax: 4, sight: 5, food: 3, nature: 3 },
+      companions: { solo: 5, couple: 4, family: 4 },
+      energy: 3, cost: 4, diffGauge: 1, sat: 5,
+      season: "4~5월 튤립, 6~9월 여름",
+      mustDo: "국립미술관·반 고흐 미술관, 운하 크루즈, 안네 프랑크의 집, 잔세스칸스 풍차마을",
+      food: "스트룹와플, 하링(청어), 비터발렌, 치즈",
+      tip: "인천 직항 약 13시간(화·수·목·토·일). 공항에서 기차로 중앙역까지 20분, 시내는 자전거·트램·운하 보트로 다녀요.",
+      why: "운하를 따라 자전거와 미술관, 아늑한 카페가 이어지는 도시. 혼자 걷고 구경하기 편해서 첫 유럽 혼행지로도 잘 맞아요.",
+      icon: "#tr-city",
+      budget: "4박6일 1인 약 230~370만 원", one: "운하와 자전거, 미술관이 물결처럼 이어지는 도시", kw: ["운하", "자전거", "미술관"]
+    },
+    {
+      id: "bergen", city: "베르겐·피오르드", country: "노르웨이", en: "Bergen & Fjords, Norway", region: "장거리", zone: "europe",
+      hours: 16.5, flight: "약 16~18시간 (경유) + 피오르드 투어", direct: 1.5, transfer: 5.0,
+      visaType: "free", visaBadge: "무비자 90일 (솅겐)",
+      visa: "솅겐 지역 무비자 90일(180일 중). ETIAS는 2026년 12월 기준 아직 시행 전이라 여권만 있으면 돼요. 첫 입국 때 EES 생체정보 등록이 있어요.",
+      difficulty: 2, diffLabel: "보통",
+      themes: { relax: 3, sight: 4, food: 3, nature: 5 },
+      companions: { solo: 4, couple: 5, family: 4 },
+      energy: 4, cost: 5, diffGauge: 2, sat: 5,
+      season: "5~9월 (6~8월 백야·피오르드 성수기)",
+      mustDo: "뇌뢰이피오르드 크루즈, 플롬 산악열차, 브뤼겐 부두, 플뢰엔산 케이블카",
+      food: "해산물·연어 요리, 피쉬케이크, 시나몬 번",
+      tip: "인천에서 직항이 없어 헬싱키·암스테르담 등에서 한 번 갈아타요. 베르겐→플롬·오슬로는 노르웨이 국철 열차와 페리로 이어지고, 피오르드 투어는 배로 다녀요.",
+      why: "절벽과 폭포, 깊은 피오르드가 겹겹이 펼쳐지는 북유럽의 풍경. 기차와 배를 갈아타며 천천히 자연 속으로 들어가는 여행이에요.",
+      icon: "#tr-mountain",
+      budget: "4박6일 1인 약 280~450만 원", one: "절벽과 폭포, 기차와 배로 들어가는 피오르드", kw: ["피오르드", "산악열차", "북유럽"]
+    },
+    {
+      id: "lapland", city: "라플란드·로바니에미", country: "핀란드", en: "Lapland & Rovaniemi, Finland", region: "장거리", zone: "europe",
+      hours: 13.0, flight: "약 11시간 30분 (헬싱키 직항) + 국내선 1시간 20분", direct: 3.6, transfer: 4.8,
+      visaType: "free", visaBadge: "무비자 90일 (솅겐)",
+      visa: "솅겐 지역 무비자 90일(180일 중). ETIAS는 2026년 12월 기준 아직 시행 전이라 여권만 있으면 돼요. 첫 입국 때 EES 생체정보 등록이 있어요.",
+      difficulty: 2, diffLabel: "보통",
+      themes: { relax: 3, sight: 2, food: 2, nature: 5 },
+      companions: { solo: 4, couple: 5, family: 5 },
+      energy: 4, cost: 5, diffGauge: 2, sat: 5,
+      season: "12~3월 오로라·설원 (6~7월 백야)",
+      mustDo: "산타클로스 마을, 오로라 헌팅 투어, 허스키·스노모빌 사파리, 아크티쿰(북극 과학관)",
+      food: "연어 수프(로히케이토), 순록고기 요리, 베리 주스, 시나몬 롤",
+      tip: "인천→헬싱키 직항 약 11시간 30분 뒤 국내선으로 로바니에미까지 1시간 20분. 겨울 이동은 산타특급(야간열차)이나 투어 차량이 편해요.",
+      why: "하늘 가득 오로라와 눈 덮인 소나무 숲, 산타 마을. 겨울왕국 같은 풍경 속에서 해 보고 싶은 액티비티가 가득한 여행지예요.",
+      icon: "#tr-mountain",
+      budget: "4박6일 1인 약 300~480만 원", one: "오로라와 산타 마을, 겨울왕국 같은 북극의 설원", kw: ["오로라", "산타마을", "스노모빌"]
+    },
+    {
+      id: "hawaii", city: "하와이 호놀룰루", country: "미국", en: "Honolulu, Hawaii, USA", region: "장거리", zone: "americas",
+      hours: 7.9, flight: "약 7시간 50분~8시간 (직항)", direct: 5, transfer: 2.4,
+      visaType: "electronic", visaBadge: "ESTA $40.62 (무비자 90일)",
+      visa: "미국 비자면제 프로그램(ESTA) 승인이 필요해요. 수수료 $40.62, 최대 90일 체류. 출발 72시간 전까지 신청을 권장하고, 전자여권이 필요해요.",
+      difficulty: 1, diffLabel: "입문·쉬움",
+      themes: { relax: 5, sight: 3, food: 3, nature: 4 },
+      companions: { solo: 4, couple: 5, family: 5 },
+      energy: 3, cost: 5, diffGauge: 1, sat: 5,
+      season: "연중 (4~10월 건기, 12~3월 큰 파도)",
+      mustDo: "와이키키 해변, 다이아몬드 헤드 트레킹, 하나우마만 스노클링, 노스쇼어 드라이브",
+      food: "포케, 로코모코, 쉐이브 아이스, 갈비 플레이트",
+      tip: "인천 직항 약 7시간 50분~8시간. 와이키키는 도보나 트롤리로 다니고, 렌터카로 섬 한 바퀴 드라이브가 추천 코스예요.",
+      why: "직항 8시간 안팎으로 떠나는 미국의 대표 휴양지. 서핑과 트레킹, 리조트 휴양을 한 번에 즐길 수 있어요.",
+      icon: "#tr-beach",
+      budget: "4박6일 1인 약 300~450만 원", one: "와이키키 서핑과 다이아몬드 헤드, 미국 휴양", kw: ["와이키키", "서핑", "다이아몬드헤드"]
+    },
+    {
+      id: "vancouver", city: "밴쿠버", country: "캐나다", en: "Vancouver, Canada", region: "장거리", zone: "americas",
+      hours: 9.9, flight: "약 9시간 50분~10시간 (직항)", direct: 5, transfer: 3.5,
+      visaType: "electronic", visaBadge: "eTA CAD 7",
+      visa: "캐나다 eTA(전자여행허가)가 필요해요. 온라인으로 신청하고 수수료는 CAD 7이에요. 승인 후 최대 5년(여권 만료일까지) 유효, 최대 6개월 체류할 수 있어요.",
+      difficulty: 1, diffLabel: "입문·쉬움",
+      themes: { relax: 3, sight: 4, food: 3, nature: 5 },
+      companions: { solo: 4, couple: 5, family: 5 },
+      energy: 3, cost: 4, diffGauge: 1, sat: 5,
+      season: "6~9월 여름 (12~3월 스키)",
+      mustDo: "스탠리 파크·그랜빌 아일랜드, 캐필라노 현수교, 그라우스 마운틴, 휘슬러 당일치기",
+      food: "연어 요리, 푸틴, 메이플 시럽 디저트, 시장 스낵",
+      tip: "인천 직항 약 9시간 50분~10시간. 시내는 SkyTrain과 SeaBus 페리로 다니고, 가스타운·차이나타운은 도보로 이어져요.",
+      why: "바다와 산이 도시를 감싼 자연 친화 도시. 쾌적한 여름 날씨에 트레킹과 시장 구경, 카페 시간을 함께 즐겨요.",
+      icon: "#tr-mountain",
+      budget: "4박6일 1인 약 220~350만 원", one: "바다와 산이 감싼 자연 친화 도시", kw: ["스탠리파크", "캐필라노", "휘슬러"]
+    },
+    {
+      id: "newyork", city: "뉴욕", country: "미국", en: "New York, USA", region: "장거리", zone: "americas",
+      hours: 14.3, flight: "약 14시간~14시간 30분 (직항)", direct: 5, transfer: 3.8,
+      visaType: "electronic", visaBadge: "ESTA $40.62 (무비자 90일)",
+      visa: "미국 비자면제 프로그램(ESTA) 승인이 필요해요. 수수료 $40.62, 최대 90일 체류. 출발 72시간 전까지 신청을 권장하고, 전자여권이 필요해요.",
+      difficulty: 2, diffLabel: "보통",
+      themes: { relax: 2, sight: 5, food: 5, nature: 2 },
+      companions: { solo: 5, couple: 4, family: 4 },
+      energy: 5, cost: 5, diffGauge: 2, sat: 5,
+      season: "4~6월, 9~10월, 12월 크리스마스",
+      mustDo: "자유의 여신상·엘리스 아일랜드 페리, 센트럴 파크, 타임스스퀘어·브로드웨이, 메트로폴리탄 미술관",
+      food: "뉴욕 스트리트 피자, 베이글, 스테이크, 첼시 마켓",
+      tip: "인천 직항 약 14시간. 공항에서 에어트레인·지하철로 시내까지 1시간, 맨해튼은 지하철과 도보로 충분해요.",
+      why: "세계의 문화와 자본, 공연과 미술관이 한 섬에 모인 도시. 밤낮없이 걸어 다니며 보고 먹는 여행을 좋아한다면 뉴욕이 정답이에요.",
+      icon: "#tr-city",
+      budget: "4박6일 1인 약 280~450만 원", one: "미술관·공연·야경·베이글까지 잠들지 않는 도시", kw: ["자유의여신상", "브로드웨이", "센트럴파크"]
+    },
+    {
+      id: "losangeles", city: "로스앤젤레스", country: "미국", en: "Los Angeles, USA", region: "장거리", zone: "americas",
+      hours: 11.3, flight: "약 11시간~11시간 30분 (직항)", direct: 5, transfer: 3.2,
+      visaType: "electronic", visaBadge: "ESTA $40.62 (무비자 90일)",
+      visa: "미국 비자면제 프로그램(ESTA) 승인이 필요해요. 수수료 $40.62, 최대 90일 체류. 출발 72시간 전까지 신청을 권장하고, 전자여권이 필요해요.",
+      difficulty: 2, diffLabel: "보통",
+      themes: { relax: 4, sight: 4, food: 4, nature: 4 },
+      companions: { solo: 4, couple: 5, family: 5 },
+      energy: 4, cost: 4, diffGauge: 2, sat: 4,
+      season: "3~5월, 9~11월 (연중 맑음)",
+      mustDo: "할리우드·유니버설 스튜디오, 산타모니카 해변, 그리피스 천문대 야경, 게티 센터",
+      food: "인앤아웃 버거, 타코, 알리차(멕시코 해산물), 한식타운",
+      tip: "인천 직항 약 11시간 20분. 도시가 넓어 렌터카나 우버·메트로가 필요하고, 공항에서 다운타운까지는 차로 30~50분이에요.",
+      why: "해변과 할리우드, 천문대와 미술관이 하루에 다 담기는 도시. 태평양의 햇살 아래 여유롭게 쉬고 즐기기 좋은 미서부의 관문이에요.",
+      icon: "#tr-city",
+      budget: "4박6일 1인 약 250~400만 원", one: "해변과 할리우드, 천문대로 이어지는 태평양의 도시", kw: ["할리우드", "산타모니카", "해변"]
+    },
+    {
+      id: "banff", city: "밴프·로키산맥", country: "캐나다", en: "Banff, Canada", region: "장거리", zone: "americas",
+      hours: 11.5, flight: "약 10시간 (밴쿠버 직항) + 국내선·버스 1시간 30분", direct: 3.2, transfer: 4.8,
+      visaType: "electronic", visaBadge: "eTA CAD 7",
+      visa: "캐나다 eTA(전자여행허가)가 필요해요. 온라인으로 신청하고 수수료는 CAD 7이에요. 승인 후 최대 5년(여권 만료일까지) 유효, 최대 6개월 체류할 수 있어요.",
+      difficulty: 1, diffLabel: "입문·쉬움",
+      themes: { relax: 3, sight: 4, food: 2, nature: 5 },
+      companions: { solo: 4, couple: 5, family: 5 },
+      energy: 4, cost: 5, diffGauge: 2, sat: 5,
+      season: "6~9월 트레킹·호수, 12~3월 스키",
+      mustDo: "레이크 루이스·모레인 레이크, 밴프 곤돌라, 존스턴 캐니언, 아이스필드 파크웨이 드라이브",
+      food: "알버타 스테이크, 푸틴, 메이플 디저트",
+      tip: "인천→밴쿠버 직항 약 10시간 뒤 캘거리·밴프로 국내선과 버스·기차를 갈아타요. 성수기 레이크 루이스 셔틀은 미리 예약하는 게 좋아요.",
+      why: "비취빛 호수와 눈 덮인 로키 봉우리, 야생동물이 살아 움직이는 국립공원. 세상에 이런 풍경이 있나 싶은 대자연을 제대로 느낄 수 있어요.",
+      icon: "#tr-mountain",
+      budget: "4박6일 1인 약 250~400만 원", one: "비취빛 레이크 루이스와 로키 봉우리의 국립공원", kw: ["레이크루이스", "로키", "곤돌라"]
+    },
+    {
+      id: "cancun", city: "칸쿤", country: "멕시코", en: "Cancun, Mexico", region: "장거리", zone: "americas",
+      hours: 19.5, flight: "약 19~22시간 (2회 경유) + 호텔존 차량 30분", direct: 1.5, transfer: 4.2,
+      visaType: "free", visaBadge: "무비자 180일",
+      visa: "한국 여권 무비자 180일(사증면제협정). 입국 시 왕복 항공권과 숙소 정보를 준비하고, 자동입국심사대를 이용하면 디지털 FMM(체류허가서)을 내려받아 휴대전화에 저장하세요.",
+      difficulty: 2, diffLabel: "보통",
+      themes: { relax: 5, sight: 3, food: 3, nature: 4 },
+      companions: { solo: 4, couple: 5, family: 5 },
+      energy: 3, cost: 4, diffGauge: 2, sat: 5,
+      season: "12~4월 건기 (6~11월 허리케인 시즌)",
+      mustDo: "호텔존 비치, 세노테(천연 우물) 스노클링, 치첸이트사 유적, 이슬라 무헤레스 페리",
+      food: "타코 알 파스토르, 세비체, 과카몰리, 마르가리타",
+      tip: "인천에서 직항이 없어 멕시코시티·로스앤젤레스·댈러스 등에서 갈아타요. 호텔존은 버스·셔틀로, 이슬라 무헤레스는 페리로 20분이에요.",
+      why: "카리브해의 청록빛 바다와 올인클루시브 리조트, 세노테와 마야 유적까지. 멀리 떠나온 만큼 푹 쉬고 싶은 휴양 여행에 잘 맞아요.",
+      icon: "#tr-beach",
+      budget: "4박6일 1인 약 280~450만 원", one: "카리브 청록빛 바다와 세노테, 마야 유적의 휴양지", kw: ["카리브해", "세노테", "올인클루시브"]
+    },
+    {
+      id: "peru", city: "페루·마추픽추", country: "페루", en: "Cusco & Machu Picchu, Peru", region: "장거리", zone: "americas",
+      hours: 25.0, flight: "약 24~28시간 (2~3회 경유) + 쿠스코 기차·버스", direct: 1.0, transfer: 5.0,
+      visaType: "free", visaBadge: "무비자 90일",
+      visa: "한-페루 사증면제협정으로 무비자 90일(연간 최대 183일). 입국 시 여권에 도장을 찍지 않아 체류 기간을 페루 이민청 사이트에서 확인하고, 안데스 출입국카드(TAM)를 출국까지 보관하세요. 여권 잔여 6개월 이상.",
+      difficulty: 3, diffLabel: "고수용",
+      themes: { relax: 2, sight: 5, food: 3, nature: 5 },
+      companions: { solo: 4, couple: 5, family: 4 },
+      energy: 5, cost: 5, diffGauge: 3, sat: 5,
+      season: "5~9월 건기 (6~8월 성수기, 12~3월 우기)",
+      mustDo: "마추픽추(입장권 온라인 예약제), 쿠스코 구시가지·사크사이와만, 신성한 계곡(피사크·올란타이탐보), 우유니 소금사막 연계",
+      food: "세비체, 로모 살타도, 안데스 감자 요리, 피스코 사워",
+      tip: "인천에서 직항이 없어 로스앤젤레스·멕시코시티·리마 등에서 갈아타요. 쿠스코→아구아스칼리엔테스는 기차로 3시간 반, 마추픽추 입장권은 날짜·시간제 온라인 예약이 필수예요.",
+      why: "안데스 산맥 위에 잠든 잉카의 공중 도시. 높은 고도와 긴 여정을 뚫고 도착하면, 평생에 한 번 남을 풍경이 기다려요.",
+      icon: "#tr-history",
+      budget: "7박9일 1인 약 450~700만 원", one: "안데스 위 공중 도시 마추픽추와 잉카의 비밀", kw: ["마추픽추", "쿠스코", "잉카"]
+    },
+    {
+      id: "guam", city: "괌", country: "미국", en: "Guam, USA", region: "중거리", zone: "oceania",
+      hours: 4.3, flight: "약 4시간 20분 (직항)", direct: 5, transfer: 2.2,
+      visaType: "electronic", visaBadge: "무비자 45일 + G-CNMI ETA",
+      visa: "한국 여권은 괌-CNMI 비자면제 대상이에요. 출발 5일 전까지 G-CNMI ETA(최대 45일)를 받으세요. 미 국토안보부는 ETA 수수료를 무료로 안내하지만, 신청 화면에서 결제 여부를 한 번 확인하세요. 유효한 ESTA($40.62, 90일)가 있으면 ETA는 필요 없어요. 괌 전자세관신고(EDF)도 준비하세요.",
+      difficulty: 2, diffLabel: "보통",
+      themes: { relax: 5, sight: 2, food: 3, nature: 3 },
+      companions: { solo: 4, couple: 5, family: 5 },
+      energy: 2, cost: 4, diffGauge: 2, sat: 5,
+      season: "1~5월 건기 (6~11월 우기·태풍)",
+      mustDo: "투몬 비치 리조트, 러버스 포인트 전망대, 차모로 빌리지, 선셋 디너 크루즈",
+      food: "차모로 BBQ, 레드라이스, 코코넛 디저트, 해산물",
+      tip: "인천 직항 약 4시간 20분. 투몬 지역은 도보·트롤리로 다닐 수 있고, 렌터카를 빌리면 남부 해변까지 편해요.",
+      why: "4시간이면 미국령의 에메랄드빛 바다로! 리조트에 머물며 느긋하게 쉬기 좋은 대표 휴양지예요.",
+      icon: "#tr-beach",
+      budget: "3박4일 1인 약 110~170만 원", one: "4시간이면 미국령, 에메랄드빛 리조트 휴양", kw: ["투몬비치", "리조트", "선셋크루즈"]
+    },
+    {
+      id: "sydney", city: "시드니", country: "호주", en: "Sydney, Australia", region: "장거리", zone: "oceania",
+      hours: 10.5, flight: "약 10시간 30분 (직항)", direct: 5, transfer: 4.5,
+      visaType: "electronic", visaBadge: "ETA AUD 20",
+      visa: "호주 ETA(전자여행허가, subclass 601)가 필요해요. Australian ETA 앱으로만 신청하며 수수료는 AUD 20이에요. 승인 후 12개월 유효, 한 번에 최대 3개월 체류할 수 있어요.",
+      difficulty: 1, diffLabel: "입문·쉬움",
+      themes: { relax: 3, sight: 5, food: 4, nature: 5 },
+      companions: { solo: 5, couple: 5, family: 5 },
+      energy: 3, cost: 4, diffGauge: 1, sat: 5,
+      season: "10~4월 봄·여름 (6~8월 겨울)",
+      mustDo: "오페라하우스·하버브리지, 서큘러키→맨리 페리, 본다이 비치, 블루마운틴",
+      food: "미트파이, 피시앤칩스, 브런치 카페, 오스트레일리아 스테이크",
+      tip: "인천 직항 약 10시간 30분. 시드니 페리(오팔카드)로 서큘러키·맨리·타롱가 동물원을 잇고, 블루마운틴은 기차로 당일치기가 가능해요.",
+      why: "하버의 페리와 해변, 온화한 기후까지. 도시와 자연을 모두 즐기고 싶은 여행자에게 안성맞춤인 도시예요.",
+      icon: "#tr-harbor",
+      budget: "4박6일 1인 약 200~330만 원", one: "오페라하우스와 하버 페리, 본다이 해변", kw: ["오페라하우스", "하버브리지", "본다이"]
+    },
+    {
+      id: "melbourne", city: "멜버른", country: "호주", en: "Melbourne, Australia", region: "장거리", zone: "oceania",
+      hours: 10.9, flight: "약 10시간 40분~11시간 (직항)", direct: 5, transfer: 4.3,
+      visaType: "electronic", visaBadge: "ETA AUD 20",
+      visa: "호주 ETA(전자여행허가, subclass 601)가 필요해요. Australian ETA 앱으로만 신청하며 수수료는 AUD 20이에요. 승인 후 12개월 유효, 한 번에 최대 3개월 체류할 수 있어요.",
+      difficulty: 1, diffLabel: "입문·쉬움",
+      themes: { relax: 4, sight: 4, food: 5, nature: 4 },
+      companions: { solo: 5, couple: 5, family: 4 },
+      energy: 3, cost: 4, diffGauge: 1, sat: 5,
+      season: "10~4월 봄·여름 (6~8월 겨울)",
+      mustDo: "그레이트 오션 로드 드라이브, 시티 서클 무료 트램, 빅토리아 퀸 마켓, 필립섬 펭귄 퍼레이드",
+      food: "플랫 화이트, 브런치 카페, 퍼블릭 바 스테이크, 베이컨 앤 에그 롤",
+      tip: "인천 직항 약 11시간. 공항에서 스카이버스로 시내까지 30분, 시내는 무료 시티 서클 트램으로 다니고 그레이트 오션 로드는 차로 3시간이에요.",
+      why: "세계에서 커피가 가장 맛있는 도시 중 하나. 브런치와 스트리트 아트, 해안 도로 드라이브까지 여유롭게 즐길 수 있어요.",
+      icon: "#tr-food",
+      budget: "4박6일 1인 약 200~330만 원", one: "커피와 브런치, 그레이트 오션 로드의 멋쟁이 도시", kw: ["커피", "브런치", "그레이트오션로드"]
+    },
+    {
+      id: "queenstown", city: "퀸스타운", country: "뉴질랜드", en: "Queenstown, New Zealand", region: "장거리", zone: "oceania",
+      hours: 14.0, flight: "약 11시간 40분 (오클랜드 직항) + 국내선 1시간 50분", direct: 2.5, transfer: 5.0,
+      visaType: "electronic", visaBadge: "NZeTA NZ$117 (IVL 포함)",
+      visa: "한국 여권은 무비자(최대 3개월)이지만 출발 전 NZeTA(앱 NZ$17 + 국제 방문객 부담금 IVL NZ$100 = NZ$117)가 필요해요. 유효기간 2년, 처리 최대 72시간이며 도착 전 NZTD 여행자 신고서도 제출하세요.",
+      difficulty: 3, diffLabel: "고수용",
+      themes: { relax: 4, sight: 4, food: 3, nature: 5 },
+      companions: { solo: 4, couple: 5, family: 4 },
+      energy: 5, cost: 5, diffGauge: 3, sat: 5,
+      season: "12~2월 여름, 6~8월 스키 (4~5월 단풍)",
+      mustDo: "밀포드 사운드 크루즈, 스카이리 벙지·롯지, 카와라우 강 제트보트, 기번스턴 밸리 와이너리",
+      food: "페르그버거, 뉴질랜드 양고기, 소비뇽 블랑 와인, 허니 아이스크림",
+      tip: "인천→오클랜드 직항 약 11시간 40분 뒤 국내선으로 퀸스타운까지 1시간 50분. 밀포드 사운드는 버스·투어로 당일치기하거나 1박 일정이 좋아요.",
+      why: "호수와 설산, 협곡 위를 나는 제트보트와 번지점프까지. 세계의 모험 수도라 불리는 만큼 자연 속 액티비티가 가득해요.",
+      icon: "#tr-mountain",
+      budget: "4박6일 1인 약 250~420만 원", one: "호수와 설산, 제트보트와 벙지가 있는 모험의 수도", kw: ["밀포드사운드", "벙지", "제트보트"]
+    },
+    {
+      id: "dubai", city: "두바이", country: "아랍에미리트", en: "Dubai, UAE", region: "장거리", zone: "oceania",
+      hours: 9.6, flight: "약 9시간 30분~10시간 (직항)", direct: 5, transfer: 4.0,
+      visaType: "free", visaBadge: "무비자 90일",
+      visa: "한국 여권 무비자 90일. 사전 등록 없이 여권만 들고 입국할 수 있어요.",
+      difficulty: 1, diffLabel: "입문·쉬움",
+      themes: { relax: 3, sight: 5, food: 4, nature: 2 },
+      companions: { solo: 4, couple: 4, family: 5 },
+      energy: 4, cost: 5, diffGauge: 1, sat: 5,
+      season: "11~3월 (여름은 40°C 이상)",
+      mustDo: "부르즈 할리파 전망대, 두바이 몰·분수 쇼, 사막 사파리·BBQ, 구시가지 아브라 보트",
+      food: "샤와르마, 후무스·팔라펠, 카라크 차이, 브런치 뷔페",
+      tip: "인천 직항 약 9시간 40분. 시내는 메트로와 아브라(수상택시)로 다니고, 사막 투어는 반나절 일정으로 예약해요.",
+      why: "세계에서 가장 높은 빌딩과 인공 해변, 사막 사파리까지. 미래 도시의 화려한 볼거리를 짧은 비행으로 만날 수 있어요.",
+      icon: "#tr-city",
+      budget: "4박6일 1인 약 150~260만 원", one: "부르즈 할리파와 사막 사파리, 사막 위 미래 도시", kw: ["부르즈할리파", "사막사파리", "야경"]
+    },
+    {
+      id: "maldives", city: "몰디브", country: "몰디브", en: "Maldives", region: "장거리", zone: "oceania",
+      hours: 9.0, flight: "약 8시간 40분~9시간 (직항)", direct: 5, transfer: 5.0,
+      visaType: "free", visaBadge: "무비자 30일",
+      visa: "한국 여권 무비자 30일. 출발 96시간 전부터 IMUGA 온라인 입국신고(무료)를 제출하고, 리조트 예약 증빙과 귀국 항공권을 준비하세요.",
+      difficulty: 1, diffLabel: "입문·쉬움",
+      themes: { relax: 5, sight: 2, food: 3, nature: 4 },
+      companions: { solo: 4, couple: 5, family: 5 },
+      energy: 2, cost: 5, diffGauge: 1, sat: 5,
+      season: "11~4월 건기 (5~10월 우기)",
+      mustDo: "수상 빌라·프라이빗 비치, 스노클링·돌고래 투어, 수중 레스토랑, 일몰 요트",
+      food: "해산물 BBQ, 몰디브피시 커리, 코코넛 디저트",
+      tip: "인천 직항 약 9시간. 말레 공항에서 리조트까지 스피드보트(30~60분)나 수상비행기(30~45분)를 갈아타요. 리조트 이동비가 따로 드는 경우가 많아요.",
+      why: "물 위에 떠 있는 빌라와 투명한 라군, 끝없이 이어지는 산호초. 아무것도 하지 않고 쉬는 것만으로 완성되는 허니문·휴양지의 정석이에요.",
+      icon: "#tr-beach",
+      budget: "4박 1인 약 280~500만 원 (리조트 이동비 별도)", one: "수상 빌라와 투명한 라군, 아무것도 안 해도 완성되는 휴양", kw: ["수상빌라", "스노클링", "허니문"]
+    },
+    {
+      id: "marrakech", city: "마라케시·모로코", country: "모로코", en: "Marrakech, Morocco", region: "장거리", zone: "oceania",
+      hours: 19.0, flight: "약 18~21시간 (경유) + 공항→메디나 차량 20분", direct: 1.5, transfer: 4.5,
+      visaType: "free", visaBadge: "무비자 90일",
+      visa: "한국 여권 무비자 90일(여권 잔여 6개월 이상). 입국 시 숙소 주소와 귀국 항공권을 준비하세요.",
+      difficulty: 3, diffLabel: "고수용",
+      themes: { relax: 3, sight: 5, food: 5, nature: 3 },
+      companions: { solo: 4, couple: 5, family: 4 },
+      energy: 4, cost: 4, diffGauge: 3, sat: 5,
+      season: "3~5월, 9~11월 (7~8월 무더위)",
+      mustDo: "제마 엘 프나 광장, 메디나 수크 미로, 마조렐 정원·바히아 궁전, 아틀라스산·사하라 사막 투어",
+      food: "타진, 쿠스쿠스, 민트티, 오렌지 주스",
+      tip: "인천에서 직항이 없어 파리·이스탄불·도하 등에서 갈아타요. 메디나는 현지 가이드와 도는 투어가 좋고, 사막 캠프는 2박 일정이 많아요.",
+      why: "붉은 흙벽의 미로 같은 메디나와 활기 넘치는 광장, 아틀라스산 너머 사하라까지. 이국적인 색과 향, 미식이 가득한 모험형 여행지예요.",
+      icon: "#tr-history",
+      budget: "5박7일 1인 약 280~450만 원", one: "붉은 메디나 미로와 사하라 사막, 이국적인 향과 색", kw: ["메디나", "사하라", "타진"]
     }
   ];
 
@@ -1159,7 +1981,7 @@
       q: "비자·입국 준비는 어디까지 괜찮아요?",
       opts: [
         { t: "무비자·여권만 들고 바로", v: "free" },
-        { t: "ESTA·ETA·전자입국신고 정도는 OK", v: "etaOk" }
+        { t: "ESTA·ETA·전자비자·전자입국신고 정도는 OK", v: "etaOk" }
       ]
     },
     {
@@ -1183,6 +2005,11 @@
     qingdao: "직항 위주",
     shanghai: "직항 위주",
     hongkong: "직항 + 스타페리·마카오 페리",
+    tokyo: "직항 + 신칸센·지하철",
+    okinawa: "직항 + 모노레일·렌터카",
+    beijing: "직항 + 지하철·공항철도",
+    xian: "직항 + 지하철·공항버스",
+    zhangjiajie: "직항 + 셔틀·케이블카",
     danang: "직항 위주",
     nhatrang: "직항 위주",
     bangkok: "직항 + 수상보트",
@@ -1190,24 +2017,44 @@
     bali: "직항 + 스피드보트",
     singapore: "직항 위주",
     kotakinabalu: "직항 + 보트",
-    guam: "직항 위주",
     cebu: "직항 + 고속페리",
+    hanoi: "직항 + 하롱베이 크루즈선",
+    phuket: "직항 + 스피드보트",
+    kualalumpur: "직항 + 공항철도·전철",
+    siemreap: "직항 + 뚝뚝·투어차",
     paris: "직항 위주",
     barcelona: "직항 위주",
     interlaken: "항공 + 기차·케이블카",
     "rome-amalfi": "항공 + 고속열차·페리",
     santorini: "경유 항공 + 국내선·페리",
+    london: "직항 + 템스강 크루즈",
+    lisbon: "직항(주 4회) + 트램·기차",
+    prague: "직항 + 트램·기차",
+    vienna: "직항(주 4회) + 기차·트램",
+    amsterdam: "직항 + 운하 보트·기차",
+    bergen: "경유 항공 + 피오르드 페리·산악열차",
+    lapland: "헬싱키 직항 + 국내선·산타특급",
     hawaii: "직항 위주",
-    sydney: "직항 + 페리",
     vancouver: "직항 + SeaBus 페리",
-    london: "직항 + 템스강 크루즈"
+    newyork: "직항 + 지하철·페리",
+    losangeles: "직항 + 렌터카·메트로",
+    banff: "밴쿠버 직항 + 국내선·버스",
+    cancun: "2회 경유 + 페리·ADO 버스",
+    peru: "2~3회 경유 + 기차·버스",
+    guam: "직항 위주",
+    sydney: "직항 + 페리",
+    melbourne: "직항 + 무료 트램·드라이브",
+    queenstown: "오클랜드 직항 + 국내선·투어버스",
+    dubai: "직항 + 메트로·아브라 보트",
+    maldives: "직항 + 스피드보트·수상비행기",
+    marrakech: "경유 항공 + 사막 투어차"
   };
 
   var THEME_TAG_LABEL = { relax: "휴양", sight: "관광", food: "미식", nature: "자연·액티비티" };
   var MOVE_LABEL = { direct: "직항으로 바로", transfer: "배·페리·기차 타는 이동" };
   var THEME_LABEL = { relax: "완전 휴양·호캉스", sight: "관광·랜드마크·야경", food: "미식·맛집 투어", nature: "대자연·액티비티" };
   var DIFF_LABEL = { easy: "초보도 쉬운 난이도", normal: "적당히 이국적인 난이도", adventure: "모험형 난이도" };
-  var ENTRY_LABEL = { free: "무비자·여권만", etaOk: "ESTA·ETA·전자입국신고 OK" };
+  var ENTRY_LABEL = { free: "무비자·여권만", etaOk: "ESTA·ETA·전자비자·전자입국신고 OK" };
   var COMP_LABEL = { solo: "혼자 조용히", couple: "연인·친구와", family: "부모님·가족과" };
 
   var STORE_KEY = "cozyLab.overseasTravel.v1";
@@ -1304,11 +2151,11 @@
       return (5.5 - h) / 2.0;
     }
     if (pref === "mid") {
-      if (h <= 3.0) return 0.1;
-      if (h < 4.0) return 0.1 + 0.9 * (h - 3.0);
+      if (h <= 3.5) return 0.08;
+      if (h < 4.0) return 0.08 + 0.92 * (h - 3.5) / 0.5;
       if (h <= 8.0) return 1;
-      if (h < 9.5) return 1 - 0.85 * (h - 8.0) / 1.5;
-      return 0.05;
+      if (h < 8.5) return 1 - 0.9 * (h - 8.0) / 0.5;
+      return 0.1;
     }
     if (h <= 6.5) return 0;
     if (h >= 8.0) return 1;
@@ -1329,7 +2176,9 @@
       if (d.visaType === "electronic") return 0.45;
       return 0.05;
     }
+    /* etaOk: 전자 허가(ESTA·ETA·e-비자 등)는 1, 무비자는 그보다 아주 살짝 낮게, 일반 비자는 0.15 */
     if (d.visaType === "visa") return 0.15;
+    if (d.visaType === "free") return 0.85;
     return 1;
   }
 
@@ -1520,6 +2369,7 @@
           '<div><em>구간·환승</em>' + d.flight + '</div>' +
           '<div><em>비자·입국</em>' + d.visaBadge + '</div>' +
           '<div><em>추천 시즌</em>' + d.season + '</div>' +
+          '<div><em>예산대</em>' + d.budget + '</div>' +
         '</div>' +
       '</div>' +
     '</div>' + gaugeHTML(d);
@@ -1556,6 +2406,7 @@
     L.push("비자·입국: " + d.visaBadge + " — " + d.visa);
     L.push("여행 난이도: " + d.diffLabel);
     L.push("추천 시즌: " + d.season);
+    L.push("예산대: " + d.budget);
     L.push("테마: " + themeTags(d) + " · 이동 특성: " + moveTag(d));
     L.push("여행 궁합: " + pct + "%");
     L.push("체력소모 " + d.energy + "/5 · 비용 " + d.cost + "/5 · 난이도 " + d.diffGauge + "/5 · 만족도 " + d.sat + "/5");
@@ -1654,6 +2505,18 @@
       toast("공유 기능이 없어 결과를 복사했어요!");
     }
   });
+
+  /* ---------------- QA hook (읽기 전용, 화면 변화 없음) ---------------- */
+  window.__OVERSEAS_TRAVEL__ = {
+    DESTINATIONS: DESTINATIONS,
+    QUESTIONS: QUESTIONS,
+    MOVE_TAG: MOVE_TAG,
+    timeScore: timeScore,
+    visaScore: visaScore,
+    scoreDest: scoreDest,
+    rankDests: rankDests,
+    matchPercent: matchPercent
+  };
 
   /* ---------------- boot ---------------- */
   paintLastButton();

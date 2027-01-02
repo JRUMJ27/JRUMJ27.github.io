@@ -255,6 +255,65 @@
   }
   .maker-note{margin:10px 0 0; font-size:11.5px; color:var(--ink-3); text-align:center; line-height:1.6;}
 
+  /* 08 사진 업로드 (선택) — 점선 업로드 카드 */
+  .photo-zone{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+    width:100%; text-align:center;
+    padding:15px 12px 16px; border-radius:16px; cursor:pointer;
+    border:1.6px dashed rgba(255,143,168,.62);
+    background:
+      radial-gradient(120% 120% at 50% 0%, rgba(255,224,214,.34) 0%, rgba(255,255,255,0) 62%),
+      linear-gradient(180deg, #FFFBF9 0%, #FFF4F7 100%);
+    font-family:var(--font-body); color:var(--ink);
+    transition:border-color .16s ease, background .16s ease, box-shadow .16s ease, transform .12s ease;
+  }
+  .photo-zone:hover{border-color:#FF9DB4; box-shadow:0 12px 24px -22px rgba(255,120,140,.9);}
+  .photo-zone:active{transform:scale(.99);}
+  .photo-zone .pz-txt{min-width:0; display:block;}
+  .photo-zone .pz-txt b{display:block; font-size:14px; font-weight:800; line-height:1.45; color:#C9436A; letter-spacing:-.015em;}
+  .photo-zone .pz-txt small{display:block; margin-top:3px; font-size:11.5px; line-height:1.5; color:var(--ink-2); letter-spacing:-.01em;}
+  .photo-edit{
+    margin-top:11px; padding:11px; border-radius:14px; border:1px solid var(--line-soft); background:#FBFBFE;
+    display:flex; align-items:center; gap:12px;
+  }
+  .photo-thumb{
+    flex:0 0 96px; width:96px; height:96px; border-radius:12px; overflow:hidden;
+    background:#0d0e13; border:2px solid #fff;
+    box-shadow:0 8px 18px -10px rgba(60,50,40,.45), 0 0 0 1px rgba(24,27,34,.08);
+  }
+  .photo-thumb img{display:block; width:100%; height:100%; object-fit:contain;}
+  .photo-side{min-width:0; flex:1; display:flex; flex-direction:column; align-items:flex-start; gap:8px;}
+  .photo-switch{
+    display:inline-flex; align-items:center; gap:8px; cursor:pointer; user-select:none;
+    font-size:12px; font-weight:700; color:var(--ink); line-height:1.35;
+  }
+  .photo-switch input{position:absolute; opacity:0; width:1px; height:1px;}
+  .photo-switch .sw{
+    position:relative; display:block; width:38px; height:22px; flex:0 0 auto; border-radius:99px;
+    background:#D9DEE8; transition:background .18s ease;
+  }
+  .photo-switch .sw::after{
+    content:""; position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:50%;
+    background:#fff; box-shadow:0 2px 5px rgba(24,27,34,.25); transition:transform .18s ease;
+  }
+  .photo-switch input:checked + .sw{background:linear-gradient(135deg,#FF8FA8,#FFB585);}
+  .photo-switch input:checked + .sw::after{transform:translateX(16px);}
+  .photo-switch input:focus-visible + .sw{outline:2px solid rgba(255,127,158,.55); outline-offset:2px;}
+  .photo-remove{
+    border:1px solid var(--line); background:#fff; border-radius:99px; padding:6px 12px;
+    font-family:var(--font-body); font-size:11.5px; font-weight:700; color:var(--ink-2); cursor:pointer;
+    transition:border-color .15s ease, color .15s ease, background .15s ease;
+  }
+  .photo-remove:hover{border-color:#FFA9BE; color:#C9436A; background:#FFF4F6;}
+  .photo-status{
+    margin:9px 0 0; padding:7px 11px; border-radius:10px;
+    font-size:11.5px; line-height:1.55; color:#2B7760; background:#EEF9F3; border:1px solid #CBE9DB;
+    overflow-wrap:anywhere;
+  }
+  .photo-status.busy{color:#8C6A2E; background:#FFF8EA; border-color:#F1DFB8;}
+  .photo-status.err{color:#A8432A; background:#FFF3EE; border-color:#FFD9C9;}
+  .photo-note{margin:7px 0 0; font-size:11px; line-height:1.6; color:var(--ink-3);}
+
   /* 결과 패널 */
   .result{
     margin-top:18px; padding:16px 15px 14px; border-radius:20px;
@@ -592,6 +651,30 @@
   .rv-art .fa{fill:var(--rv);}
   .rv-art .fb{fill:var(--rv); opacity:.72;}
   .rv-art .fh{fill:var(--rv); opacity:.52;}
+  .rv-art-wrap{margin:2px auto 10px;}
+  .rv-polaroid{
+    position:relative; display:block; width:min(280px, 78vw); margin:6px auto 0; padding:9px 9px 10px;
+    border-radius:16px; background:linear-gradient(180deg,#FFFFFF 0%,#FFFDF9 100%);
+    outline:1px solid var(--rv-line, #FFC8D3);
+    box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 20px 36px -22px rgba(90,70,40,.55), 0 3px 8px rgba(90,70,40,.10);
+    transform:rotate(-1.4deg);
+    animation:rvPop .6s cubic-bezier(.2,1.4,.4,1) both;
+  }
+  .rv-polaroid::before{
+    content:""; position:absolute; top:-8px; left:50%; width:64px; height:17px; margin-left:-32px;
+    border-radius:3px; transform:rotate(2.2deg);
+    background:linear-gradient(90deg, rgba(255,205,150,.82), rgba(255,160,185,.82));
+    box-shadow:0 2px 5px rgba(120,90,40,.16);
+  }
+  .rv-photo-frame{
+    display:flex; align-items:center; justify-content:center;
+    aspect-ratio:4/3; border-radius:10px; overflow:hidden; background:#0d0e13;
+  }
+  .rv-photo{display:block; width:100%; height:100%; object-fit:contain;}
+  .rv-photo-cap{
+    margin:8px 2px 1px; text-align:center; font-family:var(--font-display); font-weight:700;
+    font-size:13px; line-height:1.35; color:var(--rv-deep); letter-spacing:.005em;
+  }
   .rv-title{
     font-family:var(--font-display); font-weight:700;
     font-size:clamp(26px, 7.6vw, 34px); line-height:1.3; letter-spacing:-.025em;
@@ -646,6 +729,8 @@
     .pcard .ptx{font-size:11.5px;}
     .rv-title{font-size:27px;}
     .tcard .tname{font-size:10px;}
+    .photo-edit{gap:10px; padding:10px;}
+    .photo-thumb{flex-basis:84px; width:84px; height:84px;}
   }
   @media (min-width:640px){
     body{padding-top:32px; padding-bottom:46px;}
@@ -731,7 +816,7 @@
           <p class="kicker">BABY NEWS &middot; 모바일 임밍아웃</p>
           <h1 class="title">링크 하나로 전하는<br><em>임밍아웃 서프라이즈</em></h1>
           <p class="lead">누구에게 보낼지, 태명과 한마디만 골라 담으면 <b>공유 링크가 뚝딱</b>! 받는 분은 봉투를 열거나 카드를 문지르거나 선물상자를 두드려 소식을 직접 확인해요.</p>
-          <div class="facts"><span>💌 3가지 오픈 연출</span><span>🎨 감성 카드 테마 3종</span><span>🔒 서버 저장 0</span></div>
+          <div class="facts"><span>💌 3가지 오픈 연출</span><span>🎨 감성 카드 테마 3종</span><span>📸 초음파 사진 (선택)</span><span>🔒 서버 저장 0</span></div>
         </header>
 
         <form id="makerForm" class="form" novalidate autocomplete="off">
@@ -822,6 +907,28 @@
               </button>
             </div>
             <p class="fhintline">소식이 공개된 뒤 <b>결과 카드와 꽃가루 색감</b>에 적용돼요.</p>
+          </div>
+
+          <!-- 08 초음파 사진 (선택) -->
+          <div class="fcard" id="photoCard">
+            <div class="flabel"><span class="fnum">08</span>초음파 사진<span class="fhint">선택 &middot; 서버 저장 0</span></div>
+            <input type="file" id="photoInput" accept="image/*" hidden>
+            <button type="button" class="photo-zone" id="photoPick">
+              <span class="pz-txt"><b id="photoPickTitle">📸 초음파 사진 넣기 (선택)</b><small>기기 안에서만 초경량 압축돼 서버에 저장되지 않아요!</small></span>
+            </button>
+            <div class="photo-edit" id="photoEdit" hidden>
+              <span class="photo-thumb"><img id="photoThumb" alt="초음파 사진 미리보기"></span>
+              <span class="photo-side">
+                <label class="photo-switch" for="photoGray">
+                  <input type="checkbox" id="photoGray" checked>
+                  <span class="sw" aria-hidden="true"></span>
+                  <span>흑백 느낌 살리기</span>
+                </label>
+                <button type="button" class="photo-remove" id="photoRemove">사진 빼기</button>
+              </span>
+            </div>
+            <p class="photo-status" id="photoStatus" hidden></p>
+            <p class="photo-note" id="photoNote" hidden>※ 사진 포함 링크는 카톡에서 길어 보일 수 있어요. 길이가 너무 길면 더 작게 압축되거나, 사진을 빼고 보내도 예뻐요.</p>
           </div>
 
           <button type="submit" class="btn-main" id="makeBtn">💌 만들고 링크 복사하기</button>
@@ -971,6 +1078,7 @@
           <li>보내기 전에 <b>‘미리보기’</b>로 받는 분 화면을 그대로 확인해 볼 수 있어요.</li>
           <li><b>‘초대 멘트 복사’</b>는 소식을 짐작할 수 없는 담백한 문구와 링크를 함께 복사해요.</li>
           <li>링크를 받은 분은 결과 카드 아래 <b>‘나도 임밍아웃 링크 만들기’</b> 버튼으로 자기 소식을 바로 만들 수 있어요.</li>
+          <li>📸 <b>초음파 사진</b>은 선택이에요. 넣으면 결과 카드가 폴라로이드 액자로 바뀌고, 넣지 않으면 아기 발자국 일러스트가 그대로 나와요. 사진은 기기 안에서만 최대 320px로 가볍게 압축돼 링크에 담겨요.</li>
           <li>태명·한마디·예정일을 짧게 쓰면 링크 주소도 더 짧아져요.</li>
         </ul>
         <h3>자주 묻는 질문 (FAQ)</h3>
@@ -978,7 +1086,7 @@
           <dt>받는 분에게 소식이 미리 보이나요?</dt>
           <dd>아니요. 링크를 열면 ‘OOO님께 도착한 메시지예요’라는 중립 화면만 보이고, 봉투·스크래치·선물상자 연출을 직접 실행해야 메시지가 열려요. 카카오톡 미리보기 제목도 ‘도착한 메시지’로만 표시돼요.</dd>
           <dt>사진도 넣을 수 있나요?</dt>
-          <dd>사진은 링크 주소에 담기에는 너무 무거워서 넣지 않아요. 대신 아기 발자국·하트·리본 초대장 같은 인라인 일러스트로 결과 카드를 채워요.</dd>
+          <dd>네, <b>초음파 사진 한 장</b>을 선택으로 넣을 수 있어요. 고른 사진은 서버로 보내지 않고 기기 안에서만 최대 320px로 가볍게 압축된 뒤 링크 주소에 함께 담겨요. 사진을 넣지 않으면 아기 발자국 일러스트로 결과 카드가 채워져요.</dd>
           <dt>태명을 비우면 어떻게 되나요?</dt>
           <dd>비워 두면 ‘작은 천사가 찾아왔어요!’라는 기본 문구로 결과 카드가 만들어져요.</dd>
           <dt>출산 예정일과 현재 주수는 어떻게 적나요?</dt>
@@ -1164,6 +1272,14 @@
     var s = String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f]/g, " ").trim();
     return Array.from(s).slice(0, max).join("");
   }
+  /* ---------- 초음파 사진 data URL — 엄격 화이트리스트 ---------- */
+  /* data:image/(webp|jpeg|png);base64,<base64> 만 허용. javascript:/data:text/html 등은 즉시 폐기 */
+  var PHOTO_RE = /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/]+={0,2}$/;
+  var PHOTO_URL_MAX = 12000;
+  function safePhoto(v) {
+    if (typeof v !== "string" || !v || v.length > PHOTO_URL_MAX) return "";
+    return PHOTO_RE.test(v) ? v : "";
+  }
   function normalizePayload(raw) {
     if (!raw || typeof raw !== "object") return null;
     return {
@@ -1175,7 +1291,8 @@
       n: normStr(raw.n, 12),
       d: normStr(raw.d, 24),
       m: normStr(raw.m, 60),
-      f: normStr(raw.f, 16)
+      f: normStr(raw.f, 16),
+      i: safePhoto(raw.i)
     };
   }
   function parseHash() {
@@ -1385,6 +1502,220 @@
     $(id).addEventListener("input", markStale);
   });
 
+  /* =========================================================
+     초음파 사진 (선택) — 브라우저 <canvas> 안에서만 초경량 압축
+     · 서버 전송 0% · PHOTO_RE 화이트리스트 통과분만 링크에 포함
+     ========================================================= */
+  var PHOTO_MAX_EDGE = 320, PHOTO_MIN_EDGE = 260;
+  var PHOTO_QUALITIES = [0.62, 0.50, 0.38, 0.28];
+  var PHOTO_MAX_CHARS = 10400; /* 이미지 data URL 길이 상한 → 전체 링크 ~16KB 이하 */
+  var photoSrc = null;        /* 원본 소스 (흑백 토글 때 재압축용) */
+  var photoData = "";         /* 압축된 data URL (PHOTO_RE 통과분만) */
+  var photoBusy = false;
+  var photoSeq = 0;
+  var webpOK = null;
+
+  function releasePhotoSource() {
+    if (!photoSrc) return;
+    try { if (photoSrc.url) URL.revokeObjectURL(photoSrc.url); } catch (e) {}
+    try { if (photoSrc.src && photoSrc.src.close) photoSrc.src.close(); } catch (e) {}
+    photoSrc = null;
+  }
+
+  function loadPhotoSource(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      function viaImg() {
+        var img = new Image();
+        img.onload = function () {
+          resolve({ src: img, w: img.naturalWidth || img.width, h: img.naturalHeight || img.height, url: url });
+        };
+        img.onerror = function () {
+          try { URL.revokeObjectURL(url); } catch (e) {}
+          reject(new Error("decode"));
+        };
+        img.src = url;
+      }
+      if (window.createImageBitmap) {
+        /* EXIF 회전 보정은 브라우저 기본 렌더링을 따름 */
+        try {
+          window.createImageBitmap(file, { imageOrientation: "from-image" }).then(function (bmp) {
+            if (!bmp || !bmp.width || !bmp.height) { viaImg(); return; }
+            resolve({ src: bmp, w: bmp.width, h: bmp.height, url: url });
+          }, function () { viaImg(); });
+        } catch (e) { viaImg(); }
+      } else {
+        viaImg();
+      }
+    });
+  }
+
+  function drawPhoto(src, maxEdge, gray) {
+    var sw = src.w, sh = src.h;
+    if (!sw || !sh) return null;
+    var scale = Math.min(1, maxEdge / Math.max(sw, sh));
+    var w = Math.max(1, Math.round(sw * scale)), h = Math.max(1, Math.round(sh * scale));
+    var cv = document.createElement("canvas");
+    cv.width = w; cv.height = h;
+    var ctx = cv.getContext("2d");
+    if (!ctx) return null;
+    ctx.imageSmoothingEnabled = true;
+    if ("imageSmoothingQuality" in ctx) ctx.imageSmoothingQuality = "high";
+    ctx.fillStyle = "#0d0e13";
+    ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(src.src, 0, 0, w, h);
+    if (gray) {
+      var id = null;
+      try { id = ctx.getImageData(0, 0, w, h); } catch (e) { id = null; }
+      if (id) {
+        var d = id.data;
+        for (var i = 0; i < d.length; i += 4) {
+          var g = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+          g = (g - 128) * 1.12 + 132; /* 흑백 + 살짝 또렷하게 */
+          if (g < 0) g = 0; else if (g > 255) g = 255;
+          d[i] = d[i + 1] = d[i + 2] = g;
+          d[i + 3] = 255;
+        }
+        ctx.putImageData(id, 0, 0);
+      }
+    }
+    return cv;
+  }
+
+  function compressPhoto(src, gray) {
+    var cv0 = drawPhoto(src, PHOTO_MAX_EDGE, gray);
+    if (!cv0) return null;
+    var mime = "image/webp";
+    if (webpOK === null) {
+      try { webpOK = cv0.toDataURL("image/webp", 0.6).indexOf("data:image/webp") === 0; }
+      catch (e) { webpOK = false; }
+    }
+    if (!webpOK) mime = "image/jpeg";
+    var edges = [PHOTO_MAX_EDGE, PHOTO_MIN_EDGE];
+    var best = null;
+    for (var ei = 0; ei < edges.length; ei++) {
+      var cv = ei === 0 ? cv0 : drawPhoto(src, edges[ei], gray);
+      if (!cv) continue;
+      for (var qi = 0; qi < PHOTO_QUALITIES.length; qi++) {
+        var q = PHOTO_QUALITIES[qi];
+        var url = cv.toDataURL(mime, q);
+        if (url.indexOf("data:" + mime) !== 0) {
+          /* WebP 인코딩 미지원 브라우저 → JPEG 폴백 */
+          mime = "image/jpeg";
+          url = cv.toDataURL(mime, q);
+        }
+        if (!PHOTO_RE.test(url)) continue;
+        var cand = { url: url, w: cv.width, h: cv.height, q: q, mime: mime };
+        if (!best || url.length < best.url.length) best = cand;
+        if (url.length <= PHOTO_MAX_CHARS) return cand;
+      }
+    }
+    return best;
+  }
+
+  function photoKB(dataUrl) {
+    var i = dataUrl.indexOf(",");
+    var b64 = i >= 0 ? dataUrl.slice(i + 1) : "";
+    var pad = /==$/.test(b64) ? 2 : (/=$/.test(b64) ? 1 : 0);
+    var bytes = Math.max(0, Math.floor(b64.length * 3 / 4) - pad);
+    return bytes / 1024;
+  }
+  function buildUrlFor(payload) {
+    if (!payload) return "";
+    return linkBase() + "#r=" + encodeURIComponent(encodePayload(payload));
+  }
+
+  function refreshPhotoUI() {
+    var has = !!photoData;
+    $("photoEdit").hidden = !has;
+    $("photoPickTitle").textContent = has ? "📸 다른 초음파 사진으로 바꾸기" : "📸 초음파 사진 넣기 (선택)";
+    if (has) {
+      $("photoThumb").src = photoData;
+      var urlLen = buildUrlFor(currentPayload()).length;
+      var kb = photoKB(photoData);
+      $("photoStatus").hidden = false;
+      $("photoStatus").className = "photo-status";
+      $("photoStatus").textContent = "✓ 약 " + (kb < 10 ? kb.toFixed(1) : Math.round(kb)) + "KB로 가볍게 압축됐어요 · 링크 길이 ~" + urlLen.toLocaleString() + "자";
+      $("photoNote").hidden = urlLen < 1500;
+    } else {
+      $("photoThumb").removeAttribute("src");
+      $("photoStatus").hidden = true;
+      $("photoStatus").textContent = "";
+      $("photoStatus").className = "photo-status";
+      $("photoNote").hidden = true;
+    }
+  }
+
+  function applyPhotoCompress(seq) {
+    if (!photoSrc || seq !== photoSeq) return;
+    var out = null;
+    try { out = compressPhoto(photoSrc, $("photoGray").checked); } catch (e) { out = null; }
+    if (seq !== photoSeq) return;
+    photoBusy = false;
+    if (!out) {
+      $("photoStatus").hidden = false;
+      $("photoStatus").className = "photo-status err";
+      $("photoStatus").textContent = "사진을 압축하지 못했어요. 다른 사진으로 다시 시도해 주세요.";
+      return;
+    }
+    photoData = PHOTO_RE.test(out.url) ? out.url : "";
+    refreshPhotoUI();
+    markStale();
+  }
+
+  function handlePhotoFile(file) {
+    if (!file) return;
+    if (!/^image\//i.test(file.type || "")) { toast("이미지 파일만 넣을 수 있어요."); return; }
+    if (file.size > 30 * 1024 * 1024) { toast("사진이 너무 커요. 30MB 이하 사진으로 골라 주세요."); return; }
+    var seq = ++photoSeq;
+    photoBusy = true;
+    $("photoStatus").hidden = false;
+    $("photoStatus").className = "photo-status busy";
+    $("photoStatus").textContent = "📸 기기 안에서 사진을 가볍게 압축하는 중…";
+    loadPhotoSource(file).then(function (src) {
+      if (seq !== photoSeq) {
+        try { if (src.url) URL.revokeObjectURL(src.url); } catch (e) {}
+        try { if (src.src && src.src.close) src.src.close(); } catch (e) {}
+        return;
+      }
+      releasePhotoSource();
+      photoSrc = src;
+      applyPhotoCompress(seq);
+    }, function () {
+      if (seq !== photoSeq) return;
+      photoBusy = false;
+      $("photoStatus").hidden = false;
+      $("photoStatus").className = "photo-status err";
+      $("photoStatus").textContent = "사진을 불러오지 못했어요. JPG·PNG·WebP 사진으로 다시 골라 주세요.";
+    });
+  }
+
+  $("photoPick").addEventListener("click", function () { $("photoInput").click(); });
+  $("photoInput").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    this.value = "";
+    handlePhotoFile(f);
+  });
+  $("photoGray").addEventListener("change", function () {
+    if (!photoSrc) return;
+    var seq = ++photoSeq;
+    photoBusy = true;
+    $("photoStatus").hidden = false;
+    $("photoStatus").className = "photo-status busy";
+    $("photoStatus").textContent = $("photoGray").checked ? "📸 흑백 느낌으로 다시 압축하는 중…" : "📸 컬러 그대로 다시 압축하는 중…";
+    setTimeout(function () { applyPhotoCompress(seq); }, 20);
+  });
+  $("photoRemove").addEventListener("click", function () {
+    photoSeq++;
+    photoBusy = false;
+    photoData = "";
+    releasePhotoSource();
+    try { $("photoInput").value = ""; } catch (e) {}
+    refreshPhotoUI();
+    markStale();
+    toast("사진을 뺐어요. 사진 없는 링크로 만들어요.");
+  });
+
   function linkBase() {
     /* http(s)에서는 origin+pathname, file:// 로컬 테스트에서도 그대로 동작하도록 href 기준 */
     return location.href.split("#")[0];
@@ -1394,7 +1725,7 @@
     return normalizePayload({
       v: 1, s: pick.s, c: pick.c, p: pick.p,
       t: $("inTo").value, n: $("inName").value, d: $("inDue").value,
-      m: $("inMsg").value, f: $("inFrom").value
+      m: $("inMsg").value, f: $("inFrom").value, i: photoData
     });
   }
 
@@ -1409,6 +1740,7 @@
   }
 
   function makeLink() {
+    if (photoBusy) { toast("사진을 압축하는 중이에요. 잠시 후 다시 눌러 주세요."); return; }
     var payload = currentPayload();
     if (!payload) return;
     var enc = encodePayload(payload);
@@ -1416,7 +1748,7 @@
     state.lastPayload = payload;
     state.lastUrl = url;
     $("linkOut").textContent = url;
-    $("linkMeta").textContent = "링크 길이 " + url.length + "자 · 서버 저장 없이 주소 안에 담겼어요";
+    $("linkMeta").textContent = "링크 길이 " + url.length + "자" + (payload.i ? " · 초음파 사진 포함" : "") + " · 서버 저장 없이 주소 안에 담겼어요";
     $("staleNote").hidden = true;
     $("result").hidden = false;
     copyText(url, "링크를 만들고 복사했어요! 💌");
@@ -1781,7 +2113,22 @@
     var card = makeEl("div", "rv-card");
     card.appendChild(makeEl("p", "rv-kicker", "SPECIAL NEWS"));
     var artWrap = makeEl("div", "rv-art-wrap");
-    artWrap.innerHTML = RV_ART; /* 정적 상수 SVG — 사용자 입력 없음 */
+    if (p.i && PHOTO_RE.test(p.i)) {
+      /* 초음파 사진 — normalizePayload 에서 화이트리스트 정규식을 통과한 data URL만 도달 */
+      var pol = makeEl("figure", "rv-polaroid");
+      var frame = makeEl("div", "rv-photo-frame");
+      var ph = document.createElement("img");
+      ph.className = "rv-photo";
+      ph.alt = "초음파 사진";
+      ph.decoding = "async";
+      ph.src = p.i;
+      frame.appendChild(ph);
+      pol.appendChild(frame);
+      pol.appendChild(makeEl("figcaption", "rv-photo-cap", "우리 아기, 첫 만남"));
+      artWrap.appendChild(pol);
+    } else {
+      artWrap.innerHTML = RV_ART; /* 정적 상수 SVG — 사용자 입력 없음 */
+    }
     card.appendChild(artWrap);
     card.appendChild(makeEl("h2", "rv-title", p.n ? withParticle(p.n, "이", "가") + " 찾아왔어요!" : "작은 천사가 찾아왔어요!"));
     if (p.n) card.appendChild(makeEl("div", "rv-name", "🍼 태명 · " + p.n));
@@ -1823,7 +2170,7 @@
     a1.id = "goSajuPreg";
     mini.appendChild(a1);
     mini.appendChild(document.createElement("br"));
-    var a2 = makeEl("a", "", "✦ 전체 테스트 25종 보기 →");
+    var a2 = makeEl("a", "", "✦ 전체 테스트 28종 보기 →");
     a2.href = "index.html";
     a2.id = "goHome";
     mini.appendChild(a2);
@@ -1905,7 +2252,11 @@
         scratchPct: state.scratchPct,
         fxCount: fxParts.length,
         payload: state.payload,
-        url: state.lastUrl
+        lastPayload: state.lastPayload,
+        url: state.lastUrl,
+        hasPhoto: !!photoData,
+        photoChars: photoData.length,
+        photoBusy: photoBusy
       };
     },
     fxCount: function () { return fxParts.length; }

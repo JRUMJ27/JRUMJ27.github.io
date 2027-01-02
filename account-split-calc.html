@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef3f2">
+<meta name="description" content="4통장 쪼개기 계산기. 월 실수령액과 고정지출만 넣으면 급여·고정지출 통장, 생활비 통장, 비상금 파킹통장·CMA, 저축·투자 통장(예적금·적립식)으로 월급을 자동 분배해 드려요. 비상금 3~6개월 목표 도달 여부와 1년 이자 차이(세전·세후 15.4%)까지 바로 계산합니다.">
+<title>4통장 쪼개기 계산기 (월급·파킹·CMA·예적금) | 코지 테스트 랩</title>
+<style>
+  :root{
+    --bg:#eef3f2;
+    --paper:#ffffff;
+    --paper-2:#f4f8f7;
+    --card:#ffffff;
+    --ink:#17242a;
+    --ink-2:#42555e;
+    --ink-3:#74868f;
+    --accent:#0e7c6b;
+    --accent-deep:#0a5a4e;
+    --accent-soft:#e3f4f0;
+    --gold:#a8731c;
+    --gold-soft:#fbf3e2;
+    --ok:#0e7c6b;
+    --warn:#b23a2a;
+    --warn-soft:#fdecea;
+    --line:rgba(23,36,42,.12);
+    --line-2:rgba(23,36,42,.07);
+    --font-body:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --font-display:'Hahmlet', 'Noto Serif CJK KR', 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', serif;
+    --font-mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  [hidden]{display:none !important;}
+  html,body{margin:0; padding:0;}
+  body{
+    min-height:100dvh;
+    padding:calc(14px + env(safe-area-inset-top)) 12px calc(42px + env(safe-area-inset-bottom));
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(120% 50% at 50% -10%, #ffffff 0%, rgba(255,255,255,0) 62%),
+      radial-gradient(60% 34% at 100% 8%, rgba(14,124,107,.07) 0%, rgba(14,124,107,0) 70%),
+      linear-gradient(180deg,#f3f7f6 0%,#e8f0ee 100%);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:16px; line-height:1.65; letter-spacing:-0.005em;
+    word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:560px; margin:0 auto;}
+  .sheet{
+    position:relative; background:var(--paper);
+    border:1px solid rgba(23,36,42,.10); border-radius:20px;
+    box-shadow:0 26px 58px -32px rgba(15,45,40,.32), 0 2px 6px rgba(15,45,40,.05);
+    overflow:hidden;
+  }
+  .inner{position:relative; z-index:1; padding:15px 16px 24px;}
+  @media (min-width:480px){ .inner{padding:19px 26px 28px;} }
+
+  .sitenav{display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:9px; margin-bottom:14px; border-bottom:1px dashed var(--line);}
+  .sitenav a{font-size:11.5px; color:var(--ink-2); text-decoration:none; padding:3px 0;}
+  .sitenav a:hover{color:var(--accent);}
+  .sitenav .brand{font-size:9.5px; letter-spacing:.22em; color:var(--accent); font-weight:700;}
+
+  .masthead{display:flex; align-items:center; justify-content:space-between; gap:8px; padding-bottom:7px; margin-bottom:16px; border-bottom:2px solid var(--line); font-size:9.5px; letter-spacing:.2em; color:var(--ink-3); font-weight:600;}
+  .masthead span{white-space:nowrap;}
+  .masthead .m-right{color:var(--accent-deep); letter-spacing:.1em; text-align:right;}
+  .hero{text-align:center; padding:2px 2px 0;}
+  .emblem{width:132px; height:132px; display:block; margin:0 auto 6px;}
+  .kicker{font-size:9.5px; letter-spacing:.24em; color:var(--accent); font-weight:700; text-transform:uppercase; margin-bottom:6px;}
+  .hero h1{font-family:var(--font-display); font-weight:700; font-size:clamp(26px, 7.2vw, 34px); line-height:1.3; letter-spacing:-0.025em; margin:0 0 10px; color:var(--ink);}
+  .hero h1 em{font-style:normal; color:var(--accent);}
+  .lede{margin:0 auto; max-width:430px; font-size:13.5px; line-height:1.72; color:var(--ink-2);}
+
+  .form-card{margin-top:14px; padding:17px 14px 14px; background:linear-gradient(180deg,#ffffff,#f5f9f8); border:1px solid var(--line); border-radius:16px; box-shadow:inset 0 0 0 4px rgba(255,255,255,.6), 0 10px 24px -22px rgba(15,45,40,.3);}
+  @media (min-width:480px){ .form-card{padding:19px 18px 16px;} }
+  .field{margin-bottom:14px;}
+  .field:last-of-type{margin-bottom:16px;}
+  .field-label{display:flex; align-items:center; gap:7px; font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:7px;}
+  .field-label .num{display:inline-grid; place-items:center; width:20px; height:20px; flex:0 0 auto; border-radius:50%; background:var(--accent); color:#ffffff; font-size:9.5px; font-weight:700; letter-spacing:0;}
+  .field-label small{margin-left:auto; font-size:9.5px; font-weight:600; color:var(--ink-3); letter-spacing:.1em; text-transform:uppercase; white-space:nowrap;}
+  .inp-wrap{position:relative;}
+  input[type="text"], input[type="number"], select{
+    -webkit-appearance:none; appearance:none; width:100%; height:46px; padding:0 34px 0 11px;
+    font:inherit; font-size:15.5px; font-weight:700; color:var(--ink);
+    background-color:#ffffff; border:1px solid #c3d3d0; border-radius:10px;
+  }
+  input:focus-visible, select:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-color:var(--accent);}
+  .inp-wrap .unit{position:absolute; right:11px; top:50%; transform:translateY(-50%); font-size:12px; font-weight:700; color:var(--ink-3); pointer-events:none;}
+  .chips{display:flex; flex-wrap:wrap; gap:5px; margin-top:6px;}
+  .chip-btn{appearance:none; -webkit-appearance:none; border:1px solid var(--line); background:#ffffff; color:var(--ink-2); font:inherit; font-size:11px; font-weight:700; padding:5px 9px; border-radius:99px; cursor:pointer;}
+  .chip-btn:hover{color:var(--accent-deep); border-color:var(--accent);}
+  .chip-btn.on{background:var(--accent); border-color:var(--accent); color:#ffffff;}
+  .err{color:var(--warn); font-size:11.5px; font-weight:600; margin:6px 2px 0; line-height:1.55;}
+  .hint{font-size:11px; color:var(--ink-3); margin:6px 2px 0; line-height:1.55;}
+  .hint b{color:var(--ink-2);}
+
+  .style-seg{display:grid; grid-template-columns:repeat(3,1fr); gap:6px;}
+  .style-btn{appearance:none; -webkit-appearance:none; border:1px solid #c3d3d0; background:#ffffff; color:var(--ink-2); border-radius:10px; padding:9px 3px 8px; font:inherit; cursor:pointer; text-align:center; line-height:1.3; min-width:0;}
+  .style-btn b{display:block; font-size:12.5px; font-weight:700;}
+  .style-btn small{display:block; font-size:8.8px; font-weight:500; color:var(--ink-3); margin-top:2px; line-height:1.35;}
+  .style-btn:hover{border-color:var(--accent);}
+  .style-btn.on{background:var(--accent); border-color:var(--accent); color:#ffffff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);}
+  .style-btn.on small{color:#c9eee6;}
+  .style-btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+
+  .rate-tag{display:inline-flex; align-items:center; margin-left:auto; font-size:9px; font-weight:700; color:#8f5714; background:var(--gold-soft); border:1px solid rgba(168,115,28,.28); border-radius:99px; padding:1px 7px; letter-spacing:.02em; white-space:nowrap;}
+  .rate-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:6px;}
+  .rate-cell{min-width:0;}
+  .rate-cell label{display:block; font-size:10.5px; font-weight:700; color:var(--ink-2); margin-bottom:4px; text-align:center;}
+  .rate-cell .inp-wrap input{height:42px; padding:0 24px 0 8px; font-size:14px; text-align:right;}
+  .rate-cell .inp-wrap .unit{right:8px; font-size:11px;}
+
+  .btn-primary{
+    width:100%; height:52px; border:0; border-radius:13px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    background:linear-gradient(180deg,#14937f,#0b6356); color:#ffffff;
+    font:inherit; font-weight:700; font-size:15.5px; letter-spacing:-0.01em; white-space:nowrap;
+    box-shadow:0 14px 26px -16px rgba(10,90,78,.85), inset 0 1px 0 rgba(255,255,255,.22);
+  }
+  .btn-primary svg{width:18px; height:18px; flex:0 0 auto;}
+  .btn-primary:active{transform:translateY(1px);}
+  .privacy-note{font-size:10.5px; color:var(--ink-3); text-align:center; margin:10px 0 0; line-height:1.55;}
+
+  /* ---------- result ---------- */
+  #screen-result{transition:opacity .2s ease;}
+  #screen-result.stale{opacity:.4;}
+  .res-head{display:flex; align-items:center; gap:8px; margin:22px 0 10px; padding-bottom:7px; border-bottom:1px solid var(--line);}
+  .res-no{font-family:var(--font-mono); font-size:10px; letter-spacing:.14em; color:var(--accent); font-weight:700; border:1px solid rgba(14,124,107,.3); border-radius:99px; padding:2px 7px; flex:0 0 auto;}
+  .res-head h2{margin:0; font-family:var(--font-display); font-size:19px; font-weight:700; line-height:1.3; min-width:0;}
+  .big-card{
+    border:1px solid rgba(14,124,107,.3); border-radius:18px; padding:16px 16px 15px;
+    background:radial-gradient(120% 120% at 100% 0%, rgba(14,124,107,.12), rgba(14,124,107,0) 62%), linear-gradient(180deg,#ffffff,#f2faf8);
+  }
+  .bc-k{font-family:var(--font-mono); font-size:9.5px; letter-spacing:.08em; color:var(--accent-deep); font-weight:700; line-height:1.5;}
+  .bc-num{font-family:var(--font-display); font-size:clamp(30px, 9vw, 40px); font-weight:700; line-height:1.2; color:var(--ink); margin:3px 0 1px; letter-spacing:-0.02em; font-variant-numeric:tabular-nums;}
+  .bc-num span{font-family:var(--font-body); font-size:15px; font-weight:700; color:var(--ink-2); margin-left:3px;}
+  .bc-sub{margin:0; font-size:12px; color:var(--ink-2); line-height:1.65;}
+  .bc-sub b{color:var(--ink);}
+
+  .rbar{margin-top:12px; border:1px solid var(--line); border-radius:14px; padding:12px 13px; background:#ffffff;}
+  .rbar-k{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:11.5px; font-weight:700; color:var(--ink-2); margin-bottom:7px;}
+  .rbar-k span{font-family:var(--font-mono); font-size:9px; letter-spacing:.1em; color:var(--ink-3); font-weight:700; white-space:nowrap;}
+  .sbar-track{display:flex; height:18px; border-radius:99px; overflow:hidden; background:#e3ecea; border:1px solid rgba(23,36,42,.08);}
+  .sbar-seg{height:100%; min-width:2px;}
+  .sbar-g{background:#6f93d6;}
+  .sbar-l{background:#e39767;}
+  .sbar-e{background:#22a18c;}
+  .sbar-s{background:#8b76d6;}
+  .sbar-legend{display:grid; grid-template-columns:1fr; gap:5px; margin-top:9px; font-size:11px; color:var(--ink-2); line-height:1.5;}
+  .sbar-legend span{display:flex; align-items:baseline; gap:6px; min-width:0;}
+  .sbar-legend i{display:inline-block; width:9px; height:9px; border-radius:3px; flex:0 0 auto; align-self:center;}
+  .sbar-legend b{color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap; margin-left:auto;}
+
+  .acct-lead{margin:14px 2px 8px; font-size:11.5px; color:var(--ink-2); line-height:1.6;}
+  .acct-lead b{color:var(--ink);}
+  .acct-grid{display:grid; grid-template-columns:1fr; gap:9px;}
+  .c-g{--c:#4f74b8; --cb:#eff4fc; --cl:rgba(79,116,184,.32);}
+  .c-l{--c:#c96a36; --cb:#fdf4ec; --cl:rgba(201,106,54,.32);}
+  .c-e{--c:#0e7c6b; --cb:#edf8f5; --cl:rgba(14,124,107,.32);}
+  .c-s{--c:#6650b6; --cb:#f4f1fd; --cl:rgba(102,80,182,.32);}
+  .acct{position:relative; border:1px solid var(--cl); border-radius:15px; padding:12px 13px 12px 17px; background:linear-gradient(180deg,#ffffff 0%, var(--cb) 100%); overflow:hidden; min-width:0;}
+  .acct::before{content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--c);}
+  .acct-top{display:flex; align-items:center; gap:7px; flex-wrap:wrap;}
+  .acct-no{display:inline-grid; place-items:center; width:21px; height:21px; border-radius:50%; background:var(--c); color:#ffffff; font-size:11px; font-weight:700; flex:0 0 auto;}
+  .acct-name{font-size:13px; font-weight:700; color:var(--ink); line-height:1.35;}
+  .acct-pct{margin-left:auto; font-family:var(--font-mono); font-size:9.5px; font-weight:700; color:var(--c); letter-spacing:.01em; white-space:nowrap;}
+  .acct-amt{margin:5px 0 0; font-family:var(--font-display); font-size:25px; font-weight:700; line-height:1.2; color:var(--ink); letter-spacing:-0.02em; font-variant-numeric:tabular-nums;}
+  .acct-amt span{font-family:var(--font-body); font-size:12.5px; font-weight:700; color:var(--ink-2); margin-left:3px;}
+  .acct-amt small{display:inline-block; font-family:var(--font-body); font-size:10.5px; font-weight:600; color:var(--ink-3); margin-left:5px; letter-spacing:0;}
+  .acct-desc{margin:4px 0 0; font-size:11.5px; line-height:1.62; color:var(--ink-2);}
+  .acct-desc b{color:var(--ink);}
+  .acct-tip{margin:5px 0 0; font-size:11px; line-height:1.6; color:var(--ink-3);}
+
+  .goal{margin-top:9px; padding-top:9px; border-top:1px dashed rgba(23,36,42,.16);}
+  .goal-head{display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px;}
+  .goal-head b{font-size:11.5px; color:var(--ink); line-height:1.5;}
+  .badge{display:inline-block; font-size:10px; font-weight:700; border-radius:99px; padding:2px 8px; line-height:1.5; white-space:nowrap;}
+  .badge.ok{background:#e3f4f0; color:#0a5a4e; border:1px solid rgba(14,124,107,.35);}
+  .badge.warn{background:#fdf1e0; color:#8f5714; border:1px solid rgba(168,115,28,.35);}
+  .badge.miss{background:#fdecea; color:#a13a2a; border:1px solid rgba(178,58,42,.35);}
+  .goal-track{position:relative; height:12px; border-radius:99px; background:#e3ecea; border:1px solid rgba(23,36,42,.08); overflow:hidden;}
+  .goal-fill{height:100%; border-radius:99px 0 0 99px; background:linear-gradient(90deg,#14937f,#7fd1bf);}
+  .goal-mark{position:absolute; left:50%; top:0; bottom:0; width:2px; background:#ffffff; box-shadow:0 0 0 1px rgba(23,36,42,.14);}
+  .goal-scale{display:flex; justify-content:space-between; margin-top:4px; font-family:var(--font-mono); font-size:8.5px; color:var(--ink-3); font-weight:700; letter-spacing:.02em;}
+  .goal-facts{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px;}
+  .gfact{border:1px solid rgba(23,36,42,.10); border-radius:10px; padding:7px 8px; background:#ffffff; min-width:0;}
+  .gfact small{display:block; font-size:9.5px; color:var(--ink-3); font-weight:700; line-height:1.4;}
+  .gfact b{display:block; font-size:13px; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.45;}
+  .goal-text{margin:7px 0 0; font-size:11.5px; line-height:1.62; color:var(--ink-2);}
+  .goal-text b{color:var(--ink);}
+
+  .proj{margin-top:9px; padding-top:8px; border-top:1px dashed rgba(23,36,42,.16);}
+  .proj-row{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:4px 0;}
+  .proj-row + .proj-row{border-top:1px solid rgba(23,36,42,.06);}
+  .proj-row .pl{font-size:11.5px; font-weight:700; color:var(--ink-2); flex:0 0 auto;}
+  .proj-row .pv{text-align:right; min-width:0;}
+  .proj-row .pv b{display:block; font-size:14px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.4;}
+  .proj-row .pv small{display:block; font-size:10px; color:var(--ink-3); line-height:1.5;}
+  .proj-note{margin:7px 0 0; font-size:10.5px; line-height:1.6; color:var(--ink-3);}
+
+  .cmp{margin-top:12px; border:1px solid rgba(14,124,107,.32); border-radius:18px; padding:15px 15px 13px; background:radial-gradient(120% 120% at 100% 0%, rgba(14,124,107,.12), rgba(14,124,107,0) 62%), linear-gradient(180deg,#ffffff,#f2faf8);}
+  .cmp-k{font-family:var(--font-mono); font-size:9.5px; letter-spacing:.08em; color:var(--accent-deep); font-weight:700; line-height:1.5;}
+  .cmp-big{font-family:var(--font-display); font-size:clamp(28px, 8.2vw, 36px); font-weight:700; line-height:1.22; color:var(--ink); margin:3px 0 1px; letter-spacing:-0.02em; font-variant-numeric:tabular-nums;}
+  .cmp-big.neg{color:#a13a2a;}
+  .cmp-sub{margin:0; font-size:12px; color:var(--ink-2); line-height:1.65;}
+  .cmp-sub b{color:var(--ink);}
+  .cmp-rows{margin-top:10px; border-top:1px solid var(--line);}
+  .cmp-row{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px solid var(--line-2);}
+  .cmp-row:last-child{border-bottom:0; padding-bottom:2px;}
+  .cmp-row .cl{min-width:0;}
+  .cmp-row .cl b{display:block; font-size:12.5px; color:var(--ink); line-height:1.4;}
+  .cmp-row .cl small{display:block; font-size:10px; color:var(--ink-3); line-height:1.45;}
+  .cmp-row .cv{text-align:right; flex:0 0 auto;}
+  .cmp-row .cv b{display:block; font-size:13.5px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap; line-height:1.45;}
+  .cmp-row .cv b i{font-style:normal; font-family:var(--font-mono); font-size:8.5px; color:var(--ink-3); font-weight:700; margin-right:3px; letter-spacing:.04em;}
+  .cmp-row .cv small{display:block; font-size:10px; color:var(--ink-3); font-variant-numeric:tabular-nums; white-space:nowrap; line-height:1.5;}
+  .cmp-row.diff{background:rgba(14,124,107,.06); margin:0 -8px; padding:9px 8px; border-radius:10px; border-bottom:0;}
+  .cmp-row.diff .cl b{color:var(--accent-deep);}
+  .cmp-row.diff .cv b{color:var(--accent-deep); font-size:14px;}
+  .cmp-note{margin:9px 0 0; font-size:10.5px; line-height:1.65; color:var(--ink-3);}
+  .cmp-note b{color:var(--ink-2);}
+
+  .tips{margin-top:12px; border:1px solid var(--line); border-radius:14px; padding:12px 13px 10px; background:#ffffff;}
+  .tips-k{font-family:var(--font-mono); font-size:9.5px; letter-spacing:.1em; color:var(--accent-deep); font-weight:700; margin-bottom:3px;}
+  .tips h3{margin:0 0 7px; font-family:var(--font-display); font-size:16.5px; font-weight:700; color:var(--ink);}
+  .tips ol{margin:0; padding:0; list-style:none; counter-reset:tip;}
+  .tips li{position:relative; padding-left:23px; margin:0 0 8px; font-size:11.8px; line-height:1.65; color:var(--ink-2); counter-increment:tip;}
+  .tips li::before{content:counter(tip); position:absolute; left:0; top:2px; width:17px; height:17px; border-radius:50%; background:var(--accent-soft); color:var(--accent-deep); font-size:9.5px; font-weight:700; display:grid; place-items:center; line-height:1;}
+  .tips li b{color:var(--ink);}
+  .tips li:last-child{margin-bottom:2px;}
+
+  .disclaimer{margin:14px 0 0; padding:12px 13px; border-radius:12px; border:1px dashed var(--line); background:var(--paper-2); font-size:11.5px; line-height:1.7; color:var(--ink-3);}
+  .disclaimer b{color:var(--ink-2);}
+
+  .actions{display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:16px;}
+  .btn-ghost{height:48px; border-radius:12px; border:1px solid #bfd2ce; background:#ffffff; color:var(--ink-2); font:inherit; font-weight:700; font-size:13.5px; cursor:pointer;}
+  .btn-ghost:hover{color:var(--accent-deep); border-color:var(--accent);}
+  .btn-ghost.wide{grid-column:1 / -1;}
+
+  .recs{margin-top:18px;}
+  .recs-title{font-size:10px; letter-spacing:.12em; color:var(--ink-3); font-weight:700; margin-bottom:6px;}
+  .recs-grid{display:grid; grid-template-columns:1fr; gap:6px;}
+  @media (min-width:420px){ .recs-grid{grid-template-columns:1fr 1fr;} }
+  .rec{display:flex; align-items:center; gap:8px; padding:9px 10px; border:1px solid var(--line); border-radius:11px; background:#ffffff; text-decoration:none; color:var(--ink); min-width:0;}
+  .rec:hover{border-color:var(--accent);}
+  .rec .rec-t{min-width:0;}
+  .rec b{display:block; font-size:11.5px; line-height:1.4;}
+  .rec span{font-size:9.5px; color:var(--ink-3); display:block; line-height:1.4;}
+  .rec .arrow{margin-left:auto; color:var(--accent); font-size:13px; flex:0 0 auto;}
+  .foot{margin:20px 0 0; padding-top:13px; border-top:1px solid var(--line); text-align:center; font-size:10.5px; line-height:1.75; color:var(--ink-3);}
+  .foot b{color:var(--ink-2); font-weight:600;}
+  .foot a{color:var(--ink-2); text-decoration:underline; text-underline-offset:2px; text-decoration-color:rgba(14,124,107,.35);}
+  .foot a:hover{color:var(--accent-deep);}
+
+  /* clean white overrides for shared .gz.gz-light */
+  .page .gz.gz-light{background:#ffffff; border-color:var(--line); box-shadow:0 14px 34px -28px rgba(15,45,40,.3);}
+  .page .gz.gz-light .gz-kicker{color:var(--accent-deep); border-color:rgba(14,124,107,.3); background:rgba(14,124,107,.05);}
+  .page .gz.gz-light h2{color:var(--ink);}
+  .page .gz.gz-light h2 em{color:var(--accent-deep);}
+  .page .gz.gz-light h3{color:var(--accent-deep); align-items:flex-start; line-height:1.45;}
+  .page .gz.gz-light h3::before{background:var(--accent); box-shadow:none; margin-top:8px;}
+  .page .gz.gz-light p, .page .gz.gz-light ul li{color:#33454c;}
+  .page .gz.gz-light p b, .page .gz.gz-light li b{color:var(--ink);}
+  .page .gz.gz-light ul li::before{color:#b07a1f;}
+  .page .gz.gz-light .gz-links{border-top-color:var(--line);}
+  .page .gz.gz-light .gz-links a{background:rgba(14,124,107,.07); border-color:rgba(14,124,107,.3); color:var(--accent-deep);}
+  .page .gz.gz-light .gz-links a:hover{background:rgba(14,124,107,.13); border-color:var(--accent); color:var(--ink);}
+  .page .gz.gz-light .gz-links a span{color:var(--ink-3);}
+  .page .gz.gz-light .gz-note{color:var(--ink-3);}
+
+  .ktbl{margin:8px 0 12px; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#ffffff;}
+  table.kt{width:100%; border-collapse:collapse; table-layout:fixed; font-size:11px; line-height:1.5;}
+  table.kt th, table.kt td{padding:7px 6px; text-align:left; border-bottom:1px solid var(--line-2); vertical-align:middle; overflow-wrap:anywhere;}
+  table.kt th{background:#eef5f3; color:var(--ink-2); font-weight:700; font-size:10px;}
+  table.kt td{color:#35464d;}
+  table.kt td b{color:var(--ink);}
+  table.kt tr:last-child td{border-bottom:0;}
+  table.pt th:first-child, table.pt td:first-child{width:28%;}
+  table.pt th:not(:first-child), table.pt td:not(:first-child){text-align:center; font-variant-numeric:tabular-nums;}
+  table.cmp4 th:first-child, table.cmp4 td:first-child{width:24%;}
+  table.cmp4 th:nth-child(2), table.cmp4 td:nth-child(2){width:25%;}
+  table.cmp4 th:nth-child(3), table.cmp4 td:nth-child(3){width:20%;}
+  table.cmp4 th:nth-child(4), table.cmp4 td:nth-child(4){width:31%;}
+
+  .page .gz.gz-light p.callout{margin:12px 0 4px; padding:11px 12px; border-radius:12px; border:1px solid rgba(14,124,107,.25); background:#f2faf8; font-size:12px; line-height:1.72; color:#33454c;}
+  .callout b{color:var(--accent-deep);}
+
+  .faq{margin:8px 0 4px;}
+  .faq-item{border:1px solid var(--line); border-radius:12px; background:#ffffff; margin-bottom:7px; overflow:hidden;}
+  .faq-item summary{list-style:none; cursor:pointer; padding:11px 36px 11px 13px; position:relative; font-size:13.5px; font-weight:700; color:var(--ink); line-height:1.5;}
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary::before{content:"Q. "; color:var(--accent); font-weight:700;}
+  .faq-item summary::after{content:"+"; position:absolute; right:13px; top:50%; transform:translateY(-50%); font-size:17px; font-weight:500; color:var(--accent); line-height:1;}
+  .faq-item[open] summary::after{content:"−";}
+  .faq-item[open] summary{border-bottom:1px solid var(--line-2);}
+  .page .gz.gz-light .faq-a{padding:11px 13px 12px; font-size:12.5px; line-height:1.78; color:#33454c;}
+  .page .gz.gz-light .faq-a p{margin:0 0 6px; font-size:12.5px; line-height:1.78; color:#33454c;}
+  .page .gz.gz-light .faq-a p:last-child{margin-bottom:0;}
+  .faq-a b{color:var(--ink);}
+
+  @media (max-width:380px){
+    .page .gz.gz-light{padding:20px 14px 18px;}
+    .stat b{font-size:15px;}
+    .acct-amt{font-size:23px;}
+    .acct-name{font-size:12.5px;}
+    .res-head h2{font-size:17px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition-duration:.001s !important; animation-duration:.001s !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+<meta name="google-adsense-account" content="ca-pub-4377727390374183">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4377727390374183" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BS2YC87NZ2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BS2YC87NZ2');
+</script>
+<link rel="canonical" href="https://jrumj27.github.io/account-split-calc.html">
+<link rel="stylesheet" href="assets/cozy-v2.css">
+</head>
+<body>
+<div class="page">
+  <div class="sheet">
+    <div class="inner">
+
+      <nav class="sitenav" aria-label="사이트 메뉴">
+        <a href="index.html">&larr; 전체 테스트 목록</a>
+        <span class="brand">COZY TEST LAB</span>
+      </nav>
+
+      <div class="masthead">
+        <span>VOL. ACCOUNT SPLIT</span>
+        <span class="m-right">월급 쪼개기 &middot; 4통장</span>
+      </div>
+
+      <div class="hero">
+        <svg class="emblem" viewBox="0 0 200 200" role="img" aria-label="네 가지 색 통장 카드와 동전 문양">
+          <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(14,124,107,.35)" stroke-width="1"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(14,124,107,.22)" stroke-width="1" stroke-dasharray="1 5"/>
+          <rect x="47" y="94" width="50" height="26" rx="8" fill="#dce8fb" stroke="#4f74b8" stroke-width="1.3"/>
+          <rect x="103" y="94" width="50" height="26" rx="8" fill="#fce4d2" stroke="#d97b4a" stroke-width="1.3"/>
+          <rect x="47" y="124" width="50" height="26" rx="8" fill="#cdeee6" stroke="#0e7c6b" stroke-width="1.3"/>
+          <rect x="103" y="124" width="50" height="26" rx="8" fill="#e5ddfb" stroke="#7a63c4" stroke-width="1.3"/>
+          <circle cx="57" cy="107" r="3" fill="#4f74b8"/>
+          <circle cx="113" cy="107" r="3" fill="#d97b4a"/>
+          <circle cx="57" cy="137" r="3" fill="#0e7c6b"/>
+          <circle cx="113" cy="137" r="3" fill="#7a63c4"/>
+          <rect x="66" y="104" width="22" height="6" rx="3" fill="rgba(79,116,184,.35)"/>
+          <rect x="122" y="104" width="22" height="6" rx="3" fill="rgba(217,123,74,.35)"/>
+          <rect x="66" y="134" width="22" height="6" rx="3" fill="rgba(14,124,107,.35)"/>
+          <rect x="122" y="134" width="22" height="6" rx="3" fill="rgba(122,99,196,.35)"/>
+          <circle cx="100" cy="64" r="17" fill="#f0c66a" stroke="#a8731c" stroke-width="1.4"/>
+          <text x="100" y="70.5" text-anchor="middle" font-family="'Hahmlet',serif" font-size="19" font-weight="700" fill="#7a5212">₩</text>
+          <path d="M100 82 v6 M94 86 l6 4 6-4" fill="none" stroke="#0e7c6b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="kicker">Account Split Calculator</div>
+        <h1>월급, 4통장으로<br><em>쪼개면</em> 얼마 남을까?</h1>
+        <p class="lede">월 실수령액과 고정지출만 넣으면 급여·생활비·비상금·저축·투자 4통장 배분과 1년 이자 차이를 바로 계산해 드려요.</p>
+      </div>
+
+      <form class="form-card" id="calcPanel" novalidate>
+        <div class="field">
+          <div class="field-label"><span class="num">01</span> <span>월 실수령액</span> <small>세후 월급</small></div>
+          <div class="inp-wrap">
+            <input type="text" id="income" inputmode="decimal" autocomplete="off" value="300" aria-label="월 실수령액(만 원)">
+            <span class="unit">만 원</span>
+          </div>
+          <div class="chips" id="incomeChips" role="group" aria-label="월 실수령액 빠른 선택">
+            <button type="button" class="chip-btn" data-v="250">월 실수령 250만</button>
+            <button type="button" class="chip-btn" data-v="300">300만</button>
+            <button type="button" class="chip-btn" data-v="400">400만</button>
+            <button type="button" class="chip-btn" data-v="500">500만</button>
+          </div>
+          <p class="hint">세금·4대보험을 떼고 통장에 실제로 들어오는 월급이에요.</p>
+          <p class="err" id="incomeErr" hidden></p>
+        </div>
+
+        <div class="field">
+          <div class="field-label"><span class="num">02</span> <span>월 고정지출</span> <small>매달 빠지는 돈</small></div>
+          <div class="inp-wrap">
+            <input type="text" id="fixed" inputmode="decimal" autocomplete="off" value="80" aria-label="월 고정지출(만 원)">
+            <span class="unit">만 원</span>
+          </div>
+          <div class="chips" id="fixedChips" role="group" aria-label="월 고정지출 빠른 선택">
+            <button type="button" class="chip-btn" data-v="50">50만</button>
+            <button type="button" class="chip-btn" data-v="80">80만</button>
+            <button type="button" class="chip-btn" data-v="100">100만</button>
+            <button type="button" class="chip-btn" data-v="120">120만</button>
+          </div>
+          <p class="hint">월세·관리비·통신·보험·구독처럼 매달 나가는 고정비예요. 여기에 <b>버퍼 10만 원</b>을 더해 ① 통장에 둬요.</p>
+          <p class="err" id="fixedErr" hidden></p>
+        </div>
+
+        <div class="field">
+          <div class="field-label"><span class="num">03</span> <span>현재 보유 비상금</span> <small>모아 둔 목돈</small></div>
+          <div class="inp-wrap">
+            <input type="text" id="emergency" inputmode="decimal" autocomplete="off" value="300" aria-label="현재 보유 비상금(만 원)">
+            <span class="unit">만 원</span>
+          </div>
+          <div class="chips" id="emChips" role="group" aria-label="현재 보유 비상금 빠른 선택">
+            <button type="button" class="chip-btn" data-v="0">0만</button>
+            <button type="button" class="chip-btn" data-v="300">300만</button>
+            <button type="button" class="chip-btn" data-v="600">600만</button>
+            <button type="button" class="chip-btn" data-v="1000">1,000만</button>
+          </div>
+          <p class="hint">파킹통장·CMA로 옮겨 둘 수 있는 비상금이에요. 없으면 0으로 둬도 돼요.</p>
+          <p class="err" id="emErr" hidden></p>
+        </div>
+
+        <div class="field">
+          <div class="field-label"><span class="num">04</span> <span>목표 스타일</span> <small>3가지 프리셋</small></div>
+          <div class="style-seg" role="group" aria-label="목표 스타일 선택">
+            <button type="button" class="style-btn" data-style="stable" aria-pressed="false"><b>안정형</b><small>비상금·예적금 우선</small></button>
+            <button type="button" class="style-btn on" data-style="balanced" aria-pressed="true"><b>균형형</b><small>황금 4통장</small></button>
+            <button type="button" class="style-btn" data-style="aggressive" aria-pressed="false"><b>공격 투자형</b><small>CMA·투자 비중↑</small></button>
+          </div>
+          <p class="hint" id="styleHint">균형형은 안정형보다 비상금 비중을 줄이고 저축·투자 비중을 늘린 구성이에요.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-label"><span class="num">05</span> <span>예시 연 금리</span> <span class="rate-tag">예시 금리 · 직접 수정 가능</span></div>
+          <div class="rate-grid">
+            <div class="rate-cell">
+              <label for="parkRate">파킹통장</label>
+              <div class="inp-wrap">
+                <input type="text" id="parkRate" inputmode="decimal" autocomplete="off" value="3.0" aria-label="파킹통장 예시 연 금리(%)">
+                <span class="unit">%</span>
+              </div>
+            </div>
+            <div class="rate-cell">
+              <label for="cmaRate">CMA</label>
+              <div class="inp-wrap">
+                <input type="text" id="cmaRate" inputmode="decimal" autocomplete="off" value="2.5" aria-label="CMA 예시 연 금리(%)">
+                <span class="unit">%</span>
+              </div>
+            </div>
+            <div class="rate-cell">
+              <label for="savRate">예·적금</label>
+              <div class="inp-wrap">
+                <input type="text" id="savRate" inputmode="decimal" autocomplete="off" value="3.5" aria-label="예적금 예시 연 금리(%)">
+                <span class="unit">%</span>
+              </div>
+            </div>
+          </div>
+          <p class="hint">특정 은행·상품의 금리가 아닌 <b>예시 금리</b>예요. 파킹·CMA 2.5~3.0%, 예·적금 3.5%로 시작하니 실제 금리에 맞게 고쳐 보세요.</p>
+          <p class="err" id="rateErr" hidden></p>
+        </div>
+
+        <button class="btn-primary" id="calcBtn" type="submit">
+          <span>4통장 분배 계산하기</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="privacy-note">입력한 금액은 이 화면 안에서만 계산되고 서버로 전송되지 않아요.</p>
+      </form>
+
+      <!-- ===== 결과 ===== -->
+      <section id="screen-result" hidden aria-labelledby="resTitle">
+        <div class="res-head">
+          <span class="res-no">RESULT</span>
+          <h2 id="resTitle">4통장 분배 결과</h2>
+        </div>
+
+        <div class="big-card">
+          <div class="bc-k" id="bcK">매월 ④ 저축·투자 통장에 모이는 돈</div>
+          <div class="bc-num" id="bcNum">0<span>만 원</span></div>
+          <p class="bc-sub" id="bcSub"></p>
+        </div>
+
+        <div class="rbar">
+          <div class="rbar-k"><span>4-ACCOUNT SPLIT</span>월 실수령 분할 비율</div>
+          <div class="sbar-track" role="img" id="sbarTrack" aria-label="4통장 분할 비율 막대">
+            <div class="sbar-seg sbar-g" id="segG" style="width:0%"></div>
+            <div class="sbar-seg sbar-l" id="segL" style="width:0%"></div>
+            <div class="sbar-seg sbar-e" id="segE" style="width:0%"></div>
+            <div class="sbar-seg sbar-s" id="segS" style="width:0%"></div>
+          </div>
+          <div class="sbar-legend">
+            <span><i style="background:#6f93d6"></i>① 급여·고정지출 <b id="lgG"></b></span>
+            <span><i style="background:#e39767"></i>② 생활비 <b id="lgL"></b></span>
+            <span><i style="background:#22a18c"></i>③ 비상금 <b id="lgE"></b></span>
+            <span><i style="background:#8b76d6"></i>④ 저축·투자 <b id="lgS"></b></span>
+          </div>
+        </div>
+
+        <p class="acct-lead" id="acctLead"></p>
+
+        <div class="acct-grid">
+          <article class="acct c-g" aria-label="급여·고정지출 통장">
+            <div class="acct-top"><span class="acct-no">1</span><span class="acct-name">급여·고정지출 통장</span><span class="acct-pct" id="gPct"></span></div>
+            <div class="acct-amt" id="gAmt"></div>
+            <p class="acct-desc" id="gDesc"></p>
+            <p class="acct-tip" id="gTip"></p>
+          </article>
+
+          <article class="acct c-l" aria-label="생활비 통장">
+            <div class="acct-top"><span class="acct-no">2</span><span class="acct-name">생활비 통장 (체크카드 연동)</span><span class="acct-pct" id="lPct"></span></div>
+            <div class="acct-amt" id="lAmt"></div>
+            <p class="acct-desc" id="lDesc"></p>
+            <p class="acct-tip" id="lTip"></p>
+          </article>
+
+          <article class="acct c-e" aria-label="비상금 파킹통장 / CMA">
+            <div class="acct-top"><span class="acct-no">3</span><span class="acct-name">비상금 파킹통장 / CMA</span><span class="acct-pct" id="ePct"></span></div>
+            <div class="acct-amt" id="eAmt"></div>
+            <p class="acct-desc" id="eDesc"></p>
+            <div class="goal">
+              <div class="goal-head"><b>비상금 목표 · 월 생활비 <span id="eLiving"></span> × 3~6개월</b><span class="badge miss" id="eBadge"></span></div>
+              <div class="goal-track" id="eTrack" role="img" aria-label="6개월 목표 대비 비상금 도달률"><div class="goal-fill" id="eFill" style="width:0%"></div><span class="goal-mark"></span></div>
+              <div class="goal-scale"><span>0</span><span>3개월</span><span>6개월</span></div>
+              <div class="goal-facts">
+                <div class="gfact"><small>3개월 목표</small><b id="eGoal3"></b></div>
+                <div class="gfact"><small>6개월 목표</small><b id="eGoal6"></b></div>
+              </div>
+              <p class="goal-text" id="eText"></p>
+            </div>
+          </article>
+
+          <article class="acct c-s" aria-label="저축·투자 통장">
+            <div class="acct-top"><span class="acct-no">4</span><span class="acct-name">저축·투자 통장 (예적금/적립식)</span><span class="acct-pct" id="sPct"></span></div>
+            <div class="acct-amt" id="sAmt"></div>
+            <p class="acct-desc" id="sDesc"></p>
+            <div class="proj">
+              <div class="proj-row">
+                <span class="pl">1년 예상 누적</span>
+                <span class="pv"><b id="sY1"></b><small id="sY1Sub"></small></span>
+              </div>
+              <div class="proj-row">
+                <span class="pl">3년 예상 누적</span>
+                <span class="pv"><b id="sY3"></b><small id="sY3Sub"></small></span>
+              </div>
+            </div>
+            <p class="proj-note" id="sNote"></p>
+          </article>
+        </div>
+
+        <div class="cmp">
+          <div class="cmp-k">1년 예상 이자 차이 · 세후 기준 · <span id="cmpStyle"></span></div>
+          <div class="cmp-big" id="cmpBig">0원</div>
+          <p class="cmp-sub" id="cmpSub"></p>
+          <div class="cmp-rows">
+            <div class="cmp-row">
+              <div class="cl"><b>그냥 두면</b><small>일반 입출금 통장 · 연 0.1% 가정</small></div>
+              <div class="cv"><b><i>세전</i><span id="cmpPlainPre"></span></b><small>세후 <span id="cmpPlainPost"></span></small></div>
+            </div>
+            <div class="cmp-row">
+              <div class="cl"><b>쪼개면</b><small>파킹·CMA + 예적금 · 예시 금리</small></div>
+              <div class="cv"><b><i>세전</i><span id="cmpSplitPre"></span></b><small>세후 <span id="cmpSplitPost"></span></small></div>
+            </div>
+            <div class="cmp-row diff">
+              <div class="cl"><b>1년 차이</b><small>세후 차이는 위 큰 숫자 · 세금 15.4% 반영</small></div>
+              <div class="cv"><b><i>세전</i><span id="cmpDiffPre"></span></b><small>세금 <span id="cmpDiffTax"></span></small></div>
+            </div>
+          </div>
+          <p class="cmp-note" id="cmpNote"></p>
+        </div>
+
+        <div class="tips">
+          <div class="tips-k">COACHING TIP</div>
+          <h3>이 숫자라면 이렇게 해 보세요</h3>
+          <ol id="tipList"></ol>
+        </div>
+
+        <p class="disclaimer">※ <b>간이 계산 안내</b> — 입력한 금리는 특정 상품의 금리가 아닌 예시이며, 실제 이자는 금리 변동·우대 조건·세법·상품 약관에 따라 달라질 수 있어요. 이 계산기는 참고용이며 금융상품 추천이나 투자·세무 조언이 아닙니다. 예적금은 예금자보호 한도 내에서 보호되지만, 적립식 투자와 대부분의 CMA는 원금 손실이 가능하고 예금자보호 대상이 아니에요.</p>
+
+        <div class="actions">
+          <button class="btn-ghost" id="resetBtn" type="button" style="grid-column:1 / -1">입력값 처음대로 되돌리기</button>
+        </div>
+
+        <div class="recs" aria-label="관련 테스트 · 가이드">
+          <div class="recs-title">함께 보면 좋은 것</div>
+          <div class="recs-grid">
+            <a class="rec" href="salary-finance.html">
+              <span class="rec-t"><b>2026 연봉 실수령액 &amp; 재테크 성향</b><span>월 실수령액과 1억 모으기 시뮬레이터</span></span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="rec" href="card-ratio-calc.html">
+              <span class="rec-t"><b>신용·체크카드 황금비율 계산기</b><span>연말정산 카드 소득공제 절세액 계산</span></span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="rec" href="savings-calc.html">
+              <span class="rec-t"><b>적금·예금 만기 이자 계산기</b><span>세후 실수령 만기액과 월별 표</span></span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="rec" href="index.html">
+              <span class="rec-t"><b>코지 테스트 랩 전체 테스트 보기</b><span>사주·돈·상식·여행·심리 테스트 모음</span></span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 안내 · FAQ (정적 콘텐츠) ===== -->
+      <section class="gz gz-light" aria-labelledby="gz-title">
+        <span class="gz-kicker">ACCOUNT SPLIT CALC · 이 계산기 안내</span>
+        <h2 id="gz-title">4통장 쪼개기 계산기 — 이렇게 계산해요</h2>
+        <p>이 계산기는 월 실수령액을 <b>① 급여·고정지출</b>, <b>② 생활비</b>, <b>③ 비상금(파킹·CMA)</b>, <b>④ 저축·투자(예적금·적립식)</b> 네 통장으로 나눠 주는 무료 계산기예요. 월 실수령액에서 고정지출과 버퍼(10만 원)를 뺀 나머지를 고른 스타일 비율로 쪼개고, 비상금 목표 도달 여부와 1년 이자 차이까지 보여 드려요.</p>
+
+        <h3>목표 스타일별 기본 배분 비율</h3>
+        <div class="ktbl">
+          <table class="kt pt">
+            <thead><tr><th>스타일</th><th>② 생활비</th><th>③ 비상금</th><th>④ 저축·투자</th></tr></thead>
+            <tbody>
+              <tr><td><b>안정형</b></td><td>35%</td><td>25%</td><td>40%</td></tr>
+              <tr><td><b>균형형</b></td><td>35%</td><td>20%</td><td>45%</td></tr>
+              <tr><td><b>공격 투자형</b></td><td>30%</td><td>15%</td><td>55%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>비율은 <b>① 급여·고정지출 통장(월 고정지출 + 버퍼 10만 원)을 떼고 남은 금액</b> 기준이에요. ③ 비상금은 파킹통장과 CMA에 나눠 두고(안정형 70:30, 균형형 50:50, 공격 투자형 30:70), ④는 예적금과 적립식 투자로 나눠요(안정형 100:0, 균형형 70:30, 공격 투자형 30:70).</p>
+
+        <p class="callout">※ <b>예시 금리 안내</b> — 파킹통장 3.0%, CMA 2.5%, 예·적금 3.5%는 계산을 돕기 위한 <b>예시 금리</b>이며 화면에서 직접 수정할 수 있어요. 특정 은행·증권사 상품이나 확정 금리가 아니고, 실제 금리는 시장 상황과 상품 조건에 따라 달라져요. 일반 입출금 통장은 연 0.1%를 가정했어요.</p>
+
+        <h3>계산에 쓰는 가정</h3>
+        <ul>
+          <li><b>비상금 목표</b> — 월 생활비(고정지출 + ② 생활비)의 3개월치를 최소선, 6개월치를 권장선으로 봐요.</li>
+          <li><b>월 납입·월 복리</b> — 매월 말 같은 금액을 넣고, 이자가 한 달마다 원금에 합쳐진다고 가정해요.</li>
+          <li><b>1년 이자 비교</b> — 현재 보유 비상금 + 매월 ③ 비상금 + 매월 예적금 저축을 비교해요. 적립식 투자분은 수익률을 보장할 수 없어 제외했어요.</li>
+          <li><b>세금</b> — 이자 과세는 일반과세 <b>15.4%</b>(소득세 14% + 지방소득세 1.4%)를 적용해 세전·세후를 함께 보여 드려요.</li>
+        </ul>
+
+        <h3>급여통장·파킹통장·CMA·예·적금 비교</h3>
+        <div class="ktbl">
+          <table class="kt cmp4">
+            <thead><tr><th>구분</th><th>이자 (예시)</th><th>수시 입출금</th><th>예금자보호</th></tr></thead>
+            <tbody>
+              <tr><td><b>급여·고정지출 통장</b></td><td>거의 없음 (연 0.1% 수준)</td><td>가능</td><td>해당 (은행 예금)</td></tr>
+              <tr><td><b>파킹통장</b></td><td>연 2~3%대</td><td>가능</td><td>해당 (1인 1억 원 한도)</td></tr>
+              <tr><td><b>증권사 CMA</b></td><td>연 2~3%대</td><td>가능</td><td>대부분 비대상*</td></tr>
+              <tr><td><b>예·적금</b></td><td>연 3%대 (약정)</td><td>만기까지 제한</td><td>해당 (1인 1억 원 한도)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>* 증권사 CMA(RP·MMF·발행어음형 등)는 예금자보호 대상이 아니에요. 종합금융회사의 종금형 CMA만 1인당 1억 원 한도로 보호돼요. 은행 예·적금과 파킹통장(예금성)의 예금자보호 한도는 2025년 9월 1일부터 금융회사별 1인당 원금과 이자를 합쳐 <b>1억 원</b>이에요.</p>
+
+        <h3>통장 관리 팁</h3>
+        <ul>
+          <li><b>월급날 자동이체</b> — 급여가 들어오는 날 ②③④ 통장으로 정해진 금액을 자동이체해 두면 남는 돈부터 쓰는 실수를 줄일 수 있어요.</li>
+          <li><b>①은 고정비 전용</b> — 월세·관리비·통신·보험·구독은 ①에서만 빠지게 해요. 버퍼 10만 원은 예상 밖 지출용이에요.</li>
+          <li><b>②는 체크카드로</b> — 생활비 통장에 체크카드를 연동하면 쓴 만큼 바로 빠져나가 잔액을 보며 조절할 수 있어요.</li>
+          <li><b>③은 손대지 않기</b> — 비상금은 파킹통장·CMA처럼 언제든 꺼낼 수 있는 곳에 두고, 생활비 통장과 다른 은행·계좌로 분리해요.</li>
+          <li><b>④는 만기 후 바로 이어가기</b> — 예적금 만기 자금은 생활비로 섞지 말고 같은 ④ 통장으로 옮겨 계속 불려요.</li>
+        </ul>
+
+        <h3>자주 묻는 질문 (FAQ)</h3>
+        <div class="faq">
+          <details class="faq-item">
+            <summary>급여통장·파킹통장·CMA·예적금은 뭐가 다른가요?</summary>
+            <div class="faq-a">
+              <p><b>급여·고정지출 통장</b>은 월급이 들어오고 월세·공과금 자동이체가 빠져나가는 보통 입출금 통장이에요. 이자는 연 0.1% 수준으로 거의 없지만 자동이체와 급여 이체 실적을 챙기기 좋아요.</p>
+              <p><b>파킹통장</b>은 은행의 수시입출금 예금으로, 하루만 맡겨도 이자를 주는 대신 금리가 자주 바뀌어요. 예금성 상품이라 예금자보호 한도(1인 1억 원) 안에서 보호돼요.</p>
+              <p><b>CMA</b>는 증권사가 맡긴 돈을 RP·발행어음·MMF 등 단기 금융상품으로 자동 운용하는 계좌예요. 수시 입출금이 되지만 증권사 CMA는 대부분 예금자보호 대상이 아니고(종금형 CMA만 보호), 상품에 따라 원금 손실 가능성이 있어요.</p>
+              <p><b>예·적금</b>은 정해진 기간과 약정 금리로 목돈을 굴리는 상품이에요. 중간에 해지하면 약정 이자보다 적게 받을 수 있지만, 만기까지 두면 금리를 확정해 둘 수 있어요.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>4통장 쪼개기는 왜 하나요?</summary>
+            <div class="faq-a">
+              <p>월급이 한 통장에 다 있으면 <b>고정지출·생활비·비상금·저축</b>이 뒤섞여 지금 얼마를 써도 되는지 알기 어려워요. 통장을 역할별로 나누면 ①에서는 고정비만 빠지고, ②에는 이번 달 쓸 돈만 남고, ③은 비상금으로 지켜지고, ④는 자동으로 쌓여요.</p>
+              <p>특히 <b>비상금은 월 생활비의 3~6개월치</b>를 목표로 파킹통장·CMA처럼 언제든 꺼낼 수 있는 곳에 두는 것이 일반적인 기준이에요. 소득이 불규칙하거나 부양가족이 있으면 6개월 이상을 잡기도 해요.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>이자소득세 15.4%는 어떻게 떼나요?</summary>
+            <div class="faq-a">
+              <p>예·적금 이자, 파킹통장 이자, CMA 수익 등에 붙는 일반과세는 <b>소득세 14% + 지방소득세 1.4% = 15.4%</b>예요. 이자를 받을 때 원천징수로 떼고 줘요. 이 계산기는 세후 금액을 <b>세전 × (1 − 0.154)</b>로 간이 계산했어요.</p>
+              <p>비과세종합저축, ISA처럼 세제 혜택이 있는 상품은 과세 방식이 다르고, 이자·배당 등 금융소득이 합쳐서 <b>연 2,000만 원</b>을 넘으면 금융소득종합과세 대상이 될 수 있어요. 실제 세액은 상품과 소득 상황에 따라 달라요.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>비상금은 얼마가 적당한가요?</summary>
+            <div class="faq-a">
+              <p>보통 <b>월 생활비의 3~6개월치</b>를 비상금으로 잡아요. 이 계산기에서는 월 생활비를 고정지출 + ② 생활비로 보고, 3개월치를 최소선, 6개월치를 권장선으로 보여 드려요.</p>
+              <p>비상금은 ③ 파킹통장·CMA처럼 필요할 때 바로 꺼낼 수 있는 곳에 두고, ④의 예적금·적립식 투자와 섞지 않는 것이 좋아요. 비상금이 6개월 목표를 채웠다면 ③에 더 넣기보다 ④ 저축·투자 비중을 늘려 보세요.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="gz-links">
+          <a href="salary-finance.html">🧮 2026 연봉 실수령액 &amp; 재테크 성향 <span>테스트 하기</span></a>
+          <a href="card-ratio-calc.html">💳 신용·체크카드 황금비율 계산기 <span>계산 하기</span></a>
+          <a href="savings-calc.html">🏦 적금·예금 만기 이자 계산기 <span>계산 하기</span></a>
+          <a href="index.html">🏠 전체 테스트 보기 <span>목록으로</span></a>
+        </div>
+        <p class="gz-note">이 계산기는 참고와 정보 제공을 위한 간이 계산이며, 입력한 값은 브라우저 안에서만 계산됩니다. 특정 금융상품 추천이나 투자·세무 조언이 아니에요.</p>
+      </section>
+
+      <p class="foot">
+        <b>코지 테스트 랩</b> &middot; 금융 계산기는 참고용이며 예시 금리·실제 이자·세금과 다를 수 있어요. 투자·예금 상품 추천이나 세무 조언이 아닙니다.<br>
+        입력한 금액은 이 화면 밖으로 나가지 않아요.<br>
+        <a href="index.html">전체 테스트</a> &middot; <a href="about.html">사이트 소개</a> &middot; <a href="privacy.html">개인정보처리방침</a> &middot; <a href="guides/index.html">가이드</a> &middot; <a href="terms.html">이용약관</a>
+      </p>
+
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("calcPanel");
+  var incomeEl = $("income"), fixedEl = $("fixed"), emEl = $("emergency");
+  var parkEl = $("parkRate"), cmaEl = $("cmaRate"), savEl = $("savRate");
+  var incomeErr = $("incomeErr"), fixedErr = $("fixedErr"), emErr = $("emErr"), rateErr = $("rateErr");
+  var resultSec = $("screen-result");
+  var styleBtns = Array.prototype.slice.call(document.querySelectorAll(".style-btn"));
+  var styleHint = $("styleHint");
+
+  /* 목표 스타일 프리셋 — 비율은 ①(고정지출+버퍼)을 뺀 나머지 기준 */
+  var STYLES = {
+    stable: { name: "안정형", hint: "안정형은 비상금과 예적금을 우선해 원금을 지키는 구성이에요.", living: 0.35, emergency: 0.25, save: 0.40, park: 0.70, cma: 0.30, sav: 1.00, inv: 0.00 },
+    balanced: { name: "균형형", hint: "균형형은 안정형보다 비상금 비중을 줄이고 저축·투자 비중을 늘린 구성이에요.", living: 0.35, emergency: 0.20, save: 0.45, park: 0.50, cma: 0.50, sav: 0.70, inv: 0.30 },
+    aggressive: { name: "공격 투자형", hint: "공격 투자형은 CMA와 적립식 투자 비중을 크게 늘린 구성이에요. 원금 손실에 주의하세요.", living: 0.30, emergency: 0.15, save: 0.55, park: 0.30, cma: 0.70, sav: 0.30, inv: 0.70 }
+  };
+  var BUFFER = 10;       /* 만 원 — 급여통장 버퍼 */
+  var CASH_RATE = 0.1;   /* % — 일반 입출금 통장 가정 금리 */
+  var TAX = 0.154;       /* 이자소득세: 소득세 14% + 지방소득세 1.4% */
+  var DEFAULTS = { income: 300, fixed: 80, emergency: 300, style: "balanced", park: "3.0", cma: "2.5", sav: "3.5" };
+  var state = { style: DEFAULTS.style };
+
+  function comma(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  /* 원 단위 값을 '만 원' 표기용 문자열로 (소수 첫째 자리까지 = 1,000원 단위) */
+  function fmtMan(w) {
+    var t = Math.round(w / 1000);
+    var neg = t < 0; if (neg) t = -t;
+    var man = Math.floor(t / 10), dec = t % 10;
+    return (neg ? "-" : "") + comma(man) + (dec ? "." + dec : "");
+  }
+  function won(w) { return comma(Math.round(w)) + "원"; }
+  function signed(w) {
+    var r = Math.round(w);
+    if (r > 0) return "+" + comma(r) + "원";
+    if (r < 0) return "-" + comma(-r) + "원";
+    return "0원";
+  }
+  function pctStr(v) { return (Math.round(v * 10) / 10).toFixed(1).replace(/\.0$/, "") + "%"; }
+  function rateStr(v) { return String(Math.round(v * 100) / 100); }
+  function monthsText(n) {
+    if (n < 12) return n + "개월";
+    var y = Math.floor(n / 12), m = n % 12;
+    return y + "년" + (m ? " " + m + "개월" : "");
+  }
+  function parseNum(s) {
+    var t = String(s == null ? "" : s).replace(/,/g, "").replace(/[^0-9.]/g, "");
+    var i = t.indexOf(".");
+    if (i >= 0) t = t.slice(0, i + 1) + t.slice(i + 1).replace(/\./g, "");
+    if (t === "" || t === ".") return NaN;
+    return parseFloat(t);
+  }
+  function normMan(v) { return Math.round(v * 10) / 10; }      /* 만 원, 0.1만 원 단위 */
+  function toWon(man) { return Math.round(man * 10000); }
+
+  /* ======================= 계산 ======================= */
+  function compute(inp) {
+    var st = STYLES[inp.style] || STYLES.balanced;
+    var incomeW = toWon(inp.income);
+    var fixedW = toWon(inp.fixed);
+    var emW = toWon(inp.emergency);
+    var bufferW = toWon(BUFFER);
+    var gW = fixedW + bufferW;            /* ① 급여·고정지출 */
+    var remainW = incomeW - gW;           /* ②③④ 재원 */
+    var lW = Math.round(remainW * st.living / 1000) * 1000;     /* ② 생활비 */
+    var eW = Math.round(remainW * st.emergency / 1000) * 1000;  /* ③ 비상금 */
+    var sW = remainW - lW - eW;                                  /* ④ 저축·투자 */
+    if (sW < 0) { eW = Math.max(0, remainW - lW); sW = remainW - lW - eW; }
+    if (sW < 0) { lW = Math.max(0, remainW); eW = 0; sW = 0; }
+    var invW = st.inv > 0 ? Math.round(sW * st.inv / 1000) * 1000 : 0;
+    if (invW > sW) invW = sW;
+    var savW = sW - invW;
+
+    /* 비상금 목표: 월 생활비 × 3~6개월 */
+    var livingMonthlyW = fixedW + lW;
+    var goal3W = livingMonthlyW * 3;
+    var goal6W = livingMonthlyW * 6;
+    var emRatio6 = goal6W > 0 ? emW / goal6W * 100 : 0;
+    var status = emW >= goal6W ? "full" : (emW >= goal3W ? "min" : "short");
+    var remaining3W = Math.max(0, goal3W - emW);
+    var remaining6W = Math.max(0, goal6W - emW);
+    var monthsTo3 = (status === "short" && eW > 0) ? Math.ceil(remaining3W / eW) : 0;
+    var monthsTo6 = (status !== "full" && eW > 0) ? Math.ceil(remaining6W / eW) : 0;
+
+    /* 이자: 매월 말 납입 · 월 복리 */
+    function mr(p) { return p / 100 / 12; }
+    function growLump(p, pct, n) { return p * Math.pow(1 + mr(pct), n); }
+    function growMonthly(pmt, pct, n) { var r = mr(pct); if (r === 0) return pmt * n; return pmt * (Math.pow(1 + r, n) - 1) / r; }
+
+    /* 그냥 두기: 일반 입출금 통장 연 0.1% */
+    var plainLump = growLump(emW, CASH_RATE, 12) - emW;
+    var plainMonthly = growMonthly(eW + savW, CASH_RATE, 12) - 12 * (eW + savW);
+    var plainPre = plainLump + plainMonthly;
+
+    /* 쪼개기: 비상금(보유 + 매월 ③) → 파킹/CMA 혼합, 매월 예적금 → 예·적금 금리 */
+    var parkG = Math.pow(1 + mr(inp.park), 12);
+    var cmaG = Math.pow(1 + mr(inp.cma), 12);
+    var mixLump = emW * (st.park * parkG + st.cma * cmaG) - emW;
+    var mixMonthly = growMonthly(eW * st.park, inp.park, 12) + growMonthly(eW * st.cma, inp.cma, 12) - 12 * eW;
+    var savInt1 = growMonthly(savW, inp.sav, 12) - 12 * savW;
+    var splitPre = mixLump + mixMonthly + savInt1;
+
+    var plainPost = plainPre * (1 - TAX);
+    var splitPost = splitPre * (1 - TAX);
+    var diffPre = splitPre - plainPre;
+    var diffPost = splitPost - plainPost;
+    var diffTax = diffPre - diffPost;
+
+    /* ④ 1년/3년 예상 누적액 (적립식 투자분은 원금만 반영) */
+    var y1Sav = growMonthly(savW, inp.sav, 12);
+    var y1Inv = invW * 12;
+    var y1Total = y1Sav + y1Inv;
+    var y1Principal = (savW + invW) * 12;
+    var y1Interest = y1Sav - savW * 12;
+    var y3Sav = growMonthly(savW, inp.sav, 36);
+    var y3Inv = invW * 36;
+    var y3Total = y3Sav + y3Inv;
+    var y3Principal = (savW + invW) * 36;
+    var y3Interest = y3Sav - savW * 36;
+
+    return {
+      style: inp.style, styleName: st.name,
+      rates: { park: inp.park, cma: inp.cma, sav: inp.sav },
+      incomeW: incomeW, fixedW: fixedW, emW: emW, bufferW: bufferW, gW: gW, lW: lW, eW: eW, sW: sW, savW: savW, invW: invW, remainW: remainW,
+      livingMonthlyW: livingMonthlyW, goal3W: goal3W, goal6W: goal6W, emRatio6: emRatio6, status: status,
+      remaining3W: remaining3W, remaining6W: remaining6W, monthsTo3: monthsTo3, monthsTo6: monthsTo6,
+      plainPre: plainPre, plainPost: plainPost, splitPre: splitPre, splitPost: splitPost, diffPre: diffPre, diffPost: diffPost, diffTax: diffTax,
+      y1Total: y1Total, y1Principal: y1Principal, y1Interest: y1Interest, y3Total: y3Total, y3Principal: y3Principal, y3Interest: y3Interest
+    };
+  }
+
+  /* ======================= 렌더 ======================= */
+  function buildTips(r) {
+    var tips = [];
+    var fixedRatio = r.incomeW > 0 ? r.fixedW / r.incomeW * 100 : 0;
+    if (fixedRatio >= 50) {
+      tips.push("고정지출이 월 실수령의 <b>" + pctStr(fixedRatio) + "</b>로 높은 편이에요. 통신·구독·보험처럼 줄일 수 있는 고정비부터 점검해 보세요.");
+    } else {
+      tips.push("고정지출 비율이 <b>" + pctStr(fixedRatio) + "</b>로 " + (fixedRatio <= 30 ? "여유 있는 편이에요" : "무난한 편이에요") + ". 버퍼 10만 원까지 ①에 남겨 두면 예상 밖 지출에도 안전해요.");
+    }
+
+    if (r.status === "short") {
+      tips.push("비상금이 3개월 목표(" + fmtMan(r.goal3W) + "만 원)보다 <b>" + fmtMan(r.remaining3W) + "만 원</b> 부족해요." + (r.monthsTo3 ? " 매월 ③ " + fmtMan(r.eW) + "만 원씩 모으면 " + monthsText(r.monthsTo3) + " 뒤 도달해요." : " ③으로 매월 모을 금액이 없어 목표가 늘지 않아요."));
+    } else if (r.status === "min") {
+      tips.push("3개월 목표는 채웠어요. 6개월 목표(" + fmtMan(r.goal6W) + "만 원)까지 <b>" + fmtMan(r.remaining6W) + "만 원</b> 남았어요." + (r.monthsTo6 ? " 매월 ③ " + fmtMan(r.eW) + "만 원씩 " + monthsText(r.monthsTo6) + " 더 모으면 6개월치가 돼요." : ""));
+    } else {
+      tips.push("비상금이 6개월 목표(" + fmtMan(r.goal6W) + "만 원)를 이미 채웠어요. ③에 더 모으기보다 ④ 저축·투자 비중을 늘려도 좋아요.");
+    }
+
+    if (r.style === "aggressive" || r.style === "balanced") {
+      if (r.invW > 0) tips.push("④ 중 적립식 투자 <b>" + fmtMan(r.invW) + "만 원</b>(월)은 원금 손실이 가능한 돈이에요. 예적금 " + fmtMan(r.savW) + "만 원과 역할을 나눠 기억해 두세요.");
+      else tips.push("④ 금액이 작아 이번 달은 적립식 투자 없이 예적금으로만 모아요. 금액이 커지면 투자 비중을 나눠 보세요.");
+    } else {
+      tips.push("④ <b>" + fmtMan(r.sW) + "만 원</b>은 전부 예적금으로 원금을 지키는 구성이에요. 1년 뒤 만기금은 생활비로 섞지 말고 ④ 통장에 그대로 이어가세요.");
+    }
+
+    tips.push("② 생활비 " + fmtMan(r.lW) + "만 원은 하루 약 <b>" + comma(Math.round(r.lW / 30)) + "원</b>꼴이에요. 월급날 ① 고정지출을 남기고 ②③④를 자동이체로 나눠 보내면 쪼개기가 습관이 돼요.");
+    return tips;
+  }
+
+  function render(inp, r) {
+    var st = STYLES[r.style];
+    var pG = r.incomeW > 0 ? r.gW / r.incomeW * 100 : 0;
+    var pL = r.incomeW > 0 ? r.lW / r.incomeW * 100 : 0;
+    var pE = r.incomeW > 0 ? r.eW / r.incomeW * 100 : 0;
+    var pS = r.incomeW > 0 ? r.sW / r.incomeW * 100 : 0;
+
+    $("resTitle").textContent = "4통장 분배 결과 · " + st.name;
+    $("bcK").textContent = "매월 ④ 저축·투자 통장에 모이는 돈 · " + st.name;
+    $("bcNum").innerHTML = fmtMan(r.sW) + "<span>만 원</span>";
+    var bcSub = "예적금 <b>" + fmtMan(r.savW) + "만 원</b>(예시 연 " + rateStr(r.rates.sav) + "%)";
+    if (r.invW > 0) bcSub += " + 적립식 투자 <b>" + fmtMan(r.invW) + "만 원</b>";
+    bcSub += "으로 매월 모아요. 1년 뒤 약 <b>" + fmtMan(r.y1Total) + "만 원</b> (납입 원금 " + fmtMan(r.y1Principal) + "만 원 + 예적금 이자 " + fmtMan(r.y1Interest) + "만 원" + (r.invW > 0 ? " · 투자 수익 미반영" : "") + ").";
+    $("bcSub").innerHTML = bcSub;
+
+    $("segG").style.width = Math.max(0, pG).toFixed(2) + "%";
+    $("segL").style.width = Math.max(0, pL).toFixed(2) + "%";
+    $("segE").style.width = Math.max(0, pE).toFixed(2) + "%";
+    $("segS").style.width = Math.max(0, pS).toFixed(2) + "%";
+    $("sbarTrack").setAttribute("aria-label", "4통장 분할 비율 — 급여·고정지출 " + pG.toFixed(1) + "%, 생활비 " + pL.toFixed(1) + "%, 비상금 " + pE.toFixed(1) + "%, 저축·투자 " + pS.toFixed(1) + "%");
+    $("lgG").textContent = fmtMan(r.gW) + "만 원 (" + pctStr(pG) + ")";
+    $("lgL").textContent = fmtMan(r.lW) + "만 원 (" + pctStr(pL) + ")";
+    $("lgE").textContent = fmtMan(r.eW) + "만 원 (" + pctStr(pE) + ")";
+    $("lgS").textContent = fmtMan(r.sW) + "만 원 (" + pctStr(pS) + ")";
+
+    $("acctLead").innerHTML = "매월 월급날 이렇게 나눠요 — 월 실수령 <b>" + fmtMan(r.incomeW) + "만 원</b> 기준";
+
+    /* ① 급여·고정지출 */
+    $("gPct").textContent = "실수령의 " + pctStr(pG);
+    $("gAmt").innerHTML = fmtMan(r.gW) + "<span>만 원</span><small>" + won(r.gW) + "</small>";
+    $("gDesc").innerHTML = "월 고정지출 <b>" + fmtMan(r.fixedW) + "만 원</b> + 버퍼 <b>" + fmtMan(r.bufferW) + "만 원</b> · 월세·관리비·통신·보험처럼 매달 나가는 돈은 여기서만 빼요.";
+    $("gTip").innerHTML = "월급날 자동이체로 고정비와 버퍼만 남기고, 나머지 <b>" + fmtMan(r.remainW) + "만 원</b>을 ②③④로 보내요.";
+
+    /* ② 생활비 */
+    $("lPct").textContent = "실수령의 " + pctStr(pL);
+    $("lAmt").innerHTML = fmtMan(r.lW) + "<span>만 원</span><small>" + won(r.lW) + "</small>";
+    $("lDesc").innerHTML = "변동 식비·여가·쇼핑 · <b>하루 약 " + comma(Math.round(r.lW / 30)) + "원</b>꼴 (30일 기준)";
+    $("lTip").innerHTML = "체크카드를 이 통장에 연동하면 쓴 만큼 바로 빠져나가 잔액을 보며 조절할 수 있어요.";
+
+    /* ③ 비상금 */
+    $("ePct").textContent = "실수령의 " + pctStr(pE);
+    $("eAmt").innerHTML = fmtMan(r.eW) + "<span>만 원</span><small>" + won(r.eW) + "</small>";
+    $("eDesc").innerHTML = "매월 비상금 저축 · 현재 보유 <b>" + fmtMan(r.emW) + "만 원</b>과 함께 파킹(예시 " + rateStr(r.rates.park) + "%)·CMA(예시 " + rateStr(r.rates.cma) + "%)에 나눠 둬요.";
+    $("eLiving").textContent = fmtMan(r.livingMonthlyW) + "만 원";
+    $("eGoal3").textContent = fmtMan(r.goal3W) + "만 원";
+    $("eGoal6").textContent = fmtMan(r.goal6W) + "만 원";
+    var fill = Math.max(0, Math.min(100, r.emRatio6));
+    $("eFill").style.width = fill.toFixed(2) + "%";
+    $("eTrack").setAttribute("aria-label", "6개월 목표 " + fmtMan(r.goal6W) + "만 원 대비 현재 비상금 " + pctStr(fill));
+    var badge = $("eBadge");
+    badge.className = "badge " + (r.status === "full" ? "ok" : (r.status === "min" ? "warn" : "miss"));
+    if (r.status === "full") {
+      badge.textContent = "6개월 목표 달성";
+      $("eText").innerHTML = "생활비 6개월치를 이미 채웠어요. ③에 더 모으기보다 ④ 저축·투자 비중을 늘려도 좋아요.";
+    } else if (r.status === "min") {
+      badge.textContent = "3개월 확보";
+      $("eText").innerHTML = "최소 3개월치는 확보했어요. 6개월 목표까지 <b>" + fmtMan(r.remaining6W) + "만 원</b> 남았어요." + (r.monthsTo6 ? " 매월 ③ " + fmtMan(r.eW) + "만 원씩 " + monthsText(r.monthsTo6) + " 더 모으면 6개월치가 돼요." : " ③으로 모을 금액이 생기면 더 채워 봐요.");
+    } else {
+      badge.textContent = "3개월 목표 부족";
+      $("eText").innerHTML = "3개월 목표 " + fmtMan(r.goal3W) + "만 원까지 <b>" + fmtMan(r.remaining3W) + "만 원</b> 부족해요." + (r.monthsTo3 ? " 매월 ③ " + fmtMan(r.eW) + "만 원씩 모으면 " + monthsText(r.monthsTo3) + " 뒤 도달해요." : " ③으로 매월 모을 금액이 없어 목표가 늘지 않아요.");
+    }
+
+    /* ④ 저축·투자 */
+    $("sPct").textContent = "실수령의 " + pctStr(pS);
+    $("sAmt").innerHTML = fmtMan(r.sW) + "<span>만 원</span><small>" + won(r.sW) + "</small>";
+    var splitTxt = "예적금 <b>" + fmtMan(r.savW) + "만 원</b>(예시 연 " + rateStr(r.rates.sav) + "%)";
+    splitTxt += r.invW > 0 ? " + 적립식 투자 <b>" + fmtMan(r.invW) + "만 원</b>" : " · 적립식 투자 없음";
+    $("sDesc").innerHTML = splitTxt;
+    $("sY1").textContent = fmtMan(r.y1Total) + "만 원";
+    $("sY1Sub").textContent = "원금 " + fmtMan(r.y1Principal) + "만 원 + 예적금 이자 " + fmtMan(r.y1Interest) + "만 원";
+    $("sY3").textContent = fmtMan(r.y3Total) + "만 원";
+    $("sY3Sub").textContent = "원금 " + fmtMan(r.y3Principal) + "만 원 + 예적금 이자 " + fmtMan(r.y3Interest) + "만 원";
+    var sNote = "매월 말 납입·월 복리, 같은 예시 금리가 유지된다고 가정했어요.";
+    if (r.invW > 0) sNote = "적립식 투자 " + fmtMan(r.invW) + "만 원은 수익률을 가정하지 않고 납입 원금만 더했어요(원금 손실 가능). " + sNote;
+    $("sNote").textContent = sNote;
+
+    /* 1년 이자 차이 비교 */
+    $("cmpStyle").textContent = st.name;
+    var bigEl = $("cmpBig");
+    bigEl.textContent = signed(r.diffPost);
+    bigEl.className = "cmp-big" + (r.diffPost < 0 ? " neg" : "");
+    if (r.diffPost > 0) $("cmpSub").innerHTML = "일반 입출금 통장(연 0.1% 가정)에 그냥 둘 때보다 1년에 <b>" + comma(Math.round(r.diffPost)) + "원</b>을 더 받아요. 이자소득세 15.4%를 뗀 세후 금액이에요.";
+    else if (r.diffPost < 0) $("cmpSub").textContent = "입력한 예시 금리로는 일반 입출금 통장(연 0.1% 가정)보다 이자가 적어요. 금리를 조정해 보세요.";
+    else $("cmpSub").textContent = "입력한 예시 금리로는 일반 입출금 통장(연 0.1% 가정)과 이자 차이가 없어요.";
+    $("cmpPlainPre").textContent = won(r.plainPre);
+    $("cmpPlainPost").textContent = won(r.plainPost);
+    $("cmpSplitPre").textContent = won(r.splitPre);
+    $("cmpSplitPost").textContent = won(r.splitPost);
+    $("cmpDiffPre").textContent = signed(r.diffPre);
+    $("cmpDiffTax").textContent = comma(Math.round(Math.abs(r.diffTax))) + "원";
+    var scope = "비교 대상은 <b>현재 보유 비상금 + 매월 ③ 비상금 + 매월 예적금 저축</b>이에요.";
+    if (r.invW > 0) scope += " 적립식 투자분(월 " + fmtMan(r.invW) + "만 원)은 수익률을 보장하지 않아 제외했어요.";
+    scope += " 세후 = 세전 × (1 − 15.4%), 일반과세 기준이고 매월 말 납입·월 복리 가정이에요.";
+    $("cmpNote").innerHTML = scope;
+
+    /* 맞춤 팁 */
+    $("tipList").innerHTML = buildTips(r).map(function (t) { return "<li>" + t + "</li>"; }).join("");
+
+    resultSec.hidden = false;
+  }
+
+  /* ======================= 입력 · 이벤트 ======================= */
+  function updateChips() {
+    [["incomeChips", incomeEl], ["fixedChips", fixedEl], ["emChips", emEl]].forEach(function (pair) {
+      var box = $(pair[0]), el = pair[1];
+      var cur = parseNum(el.value);
+      Array.prototype.slice.call(box.querySelectorAll(".chip-btn")).forEach(function (b) {
+        b.classList.toggle("on", !isNaN(cur) && Math.abs(parseFloat(b.getAttribute("data-v")) - cur) < 1e-9);
+      });
+    });
+  }
+
+  function readInputs() {
+    return {
+      income: parseNum(incomeEl.value), fixed: parseNum(fixedEl.value), emergency: parseNum(emEl.value),
+      style: state.style, park: parseNum(parkEl.value), cma: parseNum(cmaEl.value), sav: parseNum(savEl.value)
+    };
+  }
+
+  function validate(x) {
+    var ok = true;
+    if (isNaN(x.income) || x.income <= 0) { incomeErr.textContent = "월 실수령액을 1만 원 이상 입력해 주세요."; incomeErr.hidden = false; ok = false; } else incomeErr.hidden = true;
+    if (isNaN(x.fixed) || x.fixed < 0) { fixedErr.textContent = "월 고정지출을 0 이상 입력해 주세요."; fixedErr.hidden = false; ok = false; }
+    else if (!isNaN(x.income) && x.income > 0 && normMan(x.income) - normMan(x.fixed) - BUFFER <= 0) {
+      fixedErr.textContent = "고정지출과 버퍼 10만 원을 빼면 남는 돈이 없어요. 고정지출을 조금 줄여 주세요."; fixedErr.hidden = false; ok = false;
+    } else fixedErr.hidden = true;
+    if (isNaN(x.emergency) || x.emergency < 0) { emErr.textContent = "현재 보유 비상금을 0 이상 입력해 주세요."; emErr.hidden = false; ok = false; } else emErr.hidden = true;
+    var badRate = [x.park, x.cma, x.sav].some(function (v) { return isNaN(v) || v < 0 || v > 20; });
+    if (badRate) { rateErr.textContent = "예시 연 금리를 0~20% 사이로 입력해 주세요."; rateErr.hidden = false; ok = false; } else rateErr.hidden = true;
+    return ok;
+  }
+
+  function runCalc(scroll) {
+    var raw = readInputs();
+    updateChips();
+    if (!validate(raw)) {
+      if (resultSec.hidden === false) resultSec.classList.add("stale");
+      return false;
+    }
+    var inp = {
+      income: normMan(raw.income), fixed: normMan(raw.fixed), emergency: normMan(raw.emergency),
+      style: raw.style, park: raw.park, cma: raw.cma, sav: raw.sav
+    };
+    var r = compute(inp);
+    render(inp, r);
+    resultSec.classList.remove("stale");
+    if (scroll) { try { resultSec.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} }
+    return true;
+  }
+
+  function setStyleBtns() {
+    styleBtns.forEach(function (b) {
+      var on = b.getAttribute("data-style") === state.style;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    styleHint.textContent = (STYLES[state.style] || STYLES.balanced).hint;
+  }
+
+  function resetAll() {
+    incomeEl.value = String(DEFAULTS.income);
+    fixedEl.value = String(DEFAULTS.fixed);
+    emEl.value = String(DEFAULTS.emergency);
+    parkEl.value = DEFAULTS.park; cmaEl.value = DEFAULTS.cma; savEl.value = DEFAULTS.sav;
+    state.style = DEFAULTS.style;
+    incomeErr.hidden = true; fixedErr.hidden = true; emErr.hidden = true; rateErr.hidden = true;
+    setStyleBtns();
+    runCalc(false);
+    try { form.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+  }
+
+  form.addEventListener("submit", function (ev) { ev.preventDefault(); runCalc(true); });
+
+  [incomeEl, fixedEl, emEl, parkEl, cmaEl, savEl].forEach(function (el) {
+    el.addEventListener("input", function () { runCalc(false); });
+  });
+  [incomeEl, fixedEl, emEl].forEach(function (el) {
+    el.addEventListener("blur", function () {
+      var v = parseNum(el.value);
+      if (!isNaN(v)) el.value = String(Math.round(v * 10) / 10);
+    });
+  });
+  [["incomeChips", incomeEl], ["fixedChips", fixedEl], ["emChips", emEl]].forEach(function (pair) {
+    $(pair[0]).addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest(".chip-btn") : null;
+      if (!b) return;
+      pair[1].value = b.getAttribute("data-v");
+      runCalc(false);
+    });
+  });
+  styleBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.style = b.getAttribute("data-style");
+      setStyleBtns();
+      runCalc(false);
+    });
+  });
+  $("resetBtn").addEventListener("click", resetAll);
+
+  setStyleBtns();
+  runCalc(false);
+
+  window.__accountSplit = { compute: compute, readInputs: readInputs, STYLES: STYLES, DEFAULTS: DEFAULTS, BUFFER: BUFFER, CASH_RATE: CASH_RATE, TAX: TAX };
+})();
+</script>
+<script src="assets/cozy-v2.js"></script>
+</body>
+</html>

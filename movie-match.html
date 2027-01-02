@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F7FA">
+<title>영화 취향 추천 테스트 · 30초 오늘의 영화 찾기 | 코지 테스트 랩</title>
+<meta name="description" content="30초면 끝나는 영화 취향 추천 테스트. 한국 드라마·스릴러부터 할리우드 SF, 로맨스, 일본·아시아 감성, 유럽·예술, 애니메이션, 추리·미스터리까지 8개 갈래 실제 영화 60편. 6문항을 고르면 내게 딱 맞는 영화 1순위와 함께 볼 2·3위 추천, 관람 포인트까지 알려 드려요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="코지 테스트 랩">
+<meta property="og:title" content="영화 취향 추천 테스트 · 30초 오늘의 영화 찾기">
+<meta property="og:description" content="6문항으로 찾는 오늘의 영화 — 실제 영화 60편 중 1순위 한 편과 함께 볼 2·3위, 관람 포인트와 어울리는 간식까지.">
+<meta property="og:url" content="https://jrumj27.github.io/movie-match.html">
+<link rel="stylesheet" href="assets/cozy-v2.css">
+<style>
+  :root{
+    --bg:#F5F7FA; --card:#FFFFFF; --card-2:#F7F9FE; --card-3:#F1F4FB;
+    --ink:#181B22; --ink-2:#5E6776; --ink-3:#8B93A2;
+    --gold:#5B6CFF; --violet:#7A5CFF; --cyan:#10B389; --rose:#F0507A; --amber:#F59E0B;
+    --line:rgba(24,27,34,.10); --line-soft:rgba(24,27,34,.07);
+    --radius:22px;
+    --font-display:'Hahmlet','Nanum Myeongjo','AppleMyungjo','Apple SD Gothic Neo',Georgia,serif;
+    --font-body:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    --font-label:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    color-scheme:light;
+  }
+  /* 장르별 소프트파스텔 팔레트 (60편 8개 갈래) */
+  [data-g="kdrama"]  {--g1:#5B6CFF; --g2:#9AA6FF; --g3:#EEF1FF; --gt:#3F4FD8;}
+  [data-g="kthrill"] {--g1:#C94F5E; --g2:#EE9AA4; --g3:#FFF0F2; --gt:#9E3040;}
+  [data-g="hwood"]   {--g1:#2F74D0; --g2:#85B4F2; --g3:#E9F2FD; --gt:#1E56A8;}
+  [data-g="romance"] {--g1:#DE6689; --g2:#F5A3B9; --g3:#FFF0F5; --gt:#BE4468;}
+  [data-g="asia"]    {--g1:#B07A2A; --g2:#DDB877; --g3:#FBF3E2; --gt:#8A5C16;}
+  [data-g="europe"]  {--g1:#8B5CD6; --g2:#BE9FF2; --g3:#F4EEFF; --gt:#6538B8;}
+  [data-g="anim"]    {--g1:#0E9C7D; --g2:#63CDB3; --g3:#E6F8F2; --gt:#0A7A63;}
+  [data-g="mystery"] {--g1:#D86E37; --g2:#F1A87D; --g3:#FFF1E8; --gt:#AE511B;}
+
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{
+    position:relative;
+    min-height:100dvh;
+    padding:calc(18px + env(safe-area-inset-top)) 14px calc(34px + env(safe-area-inset-bottom));
+    background-color:var(--bg);
+    background-image:radial-gradient(96% 34% at 50% 0%, #EEF3FF 0%, rgba(245,247,250,0) 72%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:16px; line-height:1.65; letter-spacing:-0.005em;
+    word-break:keep-all;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{position:relative; z-index:1; max-width:560px; margin:0 auto;}
+  .sheet{
+    position:relative;
+    border:1px solid var(--line);
+    border-radius:24px;
+    background:
+      linear-gradient(180deg, rgba(122,92,255,.07), rgba(122,92,255,0) 20%),
+      linear-gradient(180deg, var(--card) 0%, var(--card-3) 100%);
+    box-shadow:0 18px 44px -30px rgba(24,27,34,.28), 0 1px 2px rgba(24,27,34,.04);
+    overflow:hidden;
+  }
+  .sheet::before{
+    content:""; position:absolute; inset:7px; border:1px solid rgba(91,108,255,.13);
+    border-radius:18px; pointer-events:none; z-index:2;
+  }
+  .sheet-fx{
+    position:absolute; top:0; left:0; right:0; height:3px; z-index:3; pointer-events:none;
+    background:linear-gradient(90deg, rgba(91,108,255,0) 0%, #5B6CFF 20%, #7A5CFF 50%, #FF6899 78%, rgba(255,104,153,0) 100%);
+    opacity:.9;
+  }
+  .inner{padding:20px 20px 26px; position:relative; z-index:1;}
+
+  /* ---------- nav ---------- */
+  .sitenav{
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+    padding-bottom:13px; margin-bottom:20px;
+    border-bottom:1px solid var(--line-soft);
+    font-family:var(--font-label); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--ink-2);
+  }
+  .sitenav a{color:var(--gold); text-decoration:none; white-space:nowrap;}
+  .sitenav a:hover{color:#181B22;}
+  .sitenav .brand{color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+
+  /* ---------- screens ---------- */
+  .screen{display:none;}
+  .screen.on{display:block; animation:fade .4s ease both;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+  @keyframes rise{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  @keyframes pop{0%{opacity:0; transform:scale(.94) rotate(-3deg);} 60%{opacity:1; transform:scale(1.01) rotate(-2deg);} 100%{opacity:1; transform:scale(1) rotate(-3deg);}}
+
+  /* ---------- start ---------- */
+  .kicker{
+    font-family:var(--font-label); font-size:10px; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--gold); text-align:center; margin-bottom:10px;
+  }
+  .title{
+    font-family:var(--font-display); font-weight:400; font-size:28px; line-height:1.36;
+    letter-spacing:-0.01em; text-align:center; margin:0 0 12px; color:var(--ink);
+  }
+  .title em{
+    font-style:normal;
+    background:linear-gradient(100deg, #5B6CFF 0%, #7A5CFF 46%, #FF6899 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .title .l1{
+    display:block; font-family:var(--font-label); font-size:11px; letter-spacing:.14em;
+    color:var(--ink-2); margin-bottom:9px; background:none; -webkit-text-fill-color:var(--ink-2);
+  }
+  .hero{display:flex; justify-content:center; margin:0 0 6px;}
+  .hero svg{width:min(232px, 72vw); height:auto; display:block; animation:floaty 7s ease-in-out infinite;}
+  @media (prefers-reduced-motion: reduce){.hero svg{animation:none;}}
+  .lead{
+    text-align:center; font-size:13.5px; line-height:1.72; color:var(--ink-2);
+    margin:0 auto 16px; max-width:27em;
+  }
+  .lead b{color:var(--ink); font-weight:700;}
+  .facts{
+    display:flex; justify-content:center; align-items:center; gap:8px; flex-wrap:wrap;
+    font-family:var(--font-label); font-size:10.5px; letter-spacing:.03em; color:var(--ink-2);
+    margin-bottom:20px;
+  }
+  .facts span{
+    padding:4px 9px; border-radius:99px; background:rgba(91,108,255,.08); border:1px solid rgba(91,108,255,.16);
+    white-space:nowrap;
+  }
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:block; width:100%; border:1px solid rgba(91,108,255,.5); cursor:pointer;
+    padding:15px 18px; border-radius:14px;
+    background:linear-gradient(135deg, #6C7BFF 0%, #5B6CFF 55%, #4C5FE0 100%);
+    color:#fff; font-family:var(--font-body); font-size:15.5px; font-weight:700; letter-spacing:.02em;
+    box-shadow:0 14px 32px -16px rgba(122,92,255,.95), inset 0 1px 0 rgba(255,255,255,.18);
+    transition:transform .16s ease, box-shadow .16s ease, filter .16s ease;
+  }
+  .btn:hover{transform:translateY(-1px); filter:brightness(1.08);}
+  .btn:active{transform:translateY(0);}
+  .btn[hidden]{display:none !important;}
+  .btn.ghost{
+    background:rgba(24,27,34,.03); color:var(--gold); border-color:var(--line);
+    box-shadow:none; font-weight:600;
+  }
+  .btn.ghost:hover{background:rgba(91,108,255,.09); border-color:#7A5CFF;}
+  .btn.small{padding:12px 14px; font-size:13.5px; border-radius:12px;}
+  .lastbtn{
+    display:block; width:100%; margin-top:9px; padding:11px;
+    background:none; border:1px dashed var(--line); border-radius:12px;
+    color:var(--ink-2); font-family:var(--font-body); font-size:12.5px; letter-spacing:-0.01em; cursor:pointer;
+  }
+  .lastbtn b{color:var(--gold); font-weight:700;}
+  .lastbtn:hover{color:var(--gold); border-color:#7A5CFF;}
+  .lastbtn[hidden]{display:none;}
+
+  /* ---------- ads ---------- */
+  .adslot{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+    margin:20px 0 4px; padding:14px 12px; min-height:72px;
+    border:1px dashed rgba(91,108,255,.26); border-radius:12px;
+    background:repeating-linear-gradient(45deg, rgba(122,92,255,.05) 0 6px, rgba(122,92,255,0) 6px 13px);
+    text-align:center;
+  }
+  .adslot[hidden]{display:none !important;}
+  #quizAdA, #quizAdB{margin:2px 0 18px;}
+  .ad-tag{
+    font-family:var(--font-label); font-size:8.5px; letter-spacing:.2em; color:var(--violet);
+    border:1px solid rgba(91,108,255,.28); border-radius:4px; padding:1px 5px;
+  }
+  .ad-txt{font-size:10.5px; color:var(--ink-3); letter-spacing:.01em;}
+
+  /* ---------- quiz ---------- */
+  .quiz-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px;}
+  .back{
+    background:none; border:1px solid var(--line-soft); border-radius:99px;
+    color:var(--ink-2); font-family:inherit; font-size:12px; padding:6px 12px; cursor:pointer;
+    transition:color .15s, border-color .15s;
+  }
+  .back:hover{color:var(--gold); border-color:var(--line);}
+  .back[disabled]{opacity:.35; cursor:default;}
+  .stepno{font-family:var(--font-label); font-size:11px; letter-spacing:.16em; color:var(--gold);}
+  .track{height:4px; border-radius:99px; background:rgba(24,27,34,.08); overflow:hidden; margin-bottom:22px;}
+  .fill{
+    height:100%; width:0; border-radius:99px;
+    background:linear-gradient(90deg, var(--violet), var(--cyan));
+    box-shadow:0 0 12px rgba(122,92,255,.7);
+    transition:width .38s cubic-bezier(.4,0,.2,1);
+  }
+  .stage.anim{animation:rise .32s cubic-bezier(.2,.8,.3,1) both;}
+  .q-label{
+    display:flex; align-items:center; gap:8px; margin-bottom:9px;
+    font-family:var(--font-label); font-size:9.5px; letter-spacing:.18em; color:var(--ink-3);
+  }
+  .cat-chip{
+    font-family:var(--font-body); font-size:10.5px; letter-spacing:0; padding:2px 9px; border-radius:99px;
+    border:1px solid rgba(122,92,255,.4); color:#4C5FE0; background:rgba(122,92,255,.10);
+  }
+  .q-text{
+    font-family:var(--font-display); font-weight:400; font-size:20px; line-height:1.5;
+    color:var(--ink); margin:0 0 18px;
+  }
+  .opts{display:grid; gap:9px;}
+  .opt{
+    display:flex; align-items:flex-start; gap:11px; width:100%; text-align:left;
+    padding:13px 14px; border-radius:15px; cursor:pointer;
+    border:1px solid rgba(24,27,34,.12); background:rgba(255,255,255,.74);
+    color:var(--ink); font-family:inherit; font-size:14.5px; line-height:1.45;
+    transition:border-color .15s, background .15s, transform .15s, box-shadow .15s;
+  }
+  .opt .ltr{
+    flex:0 0 22px; height:22px; margin-top:1px; border-radius:50%;
+    display:grid; place-items:center;
+    border:1px solid rgba(91,108,255,.45); color:var(--gold);
+    font-family:var(--font-label); font-size:10.5px; line-height:1;
+    background:rgba(91,108,255,.06);
+  }
+  .opt .otxt{display:flex; flex-direction:column; gap:2px; min-width:0;}
+  .opt .ot{font-weight:700; letter-spacing:-.01em;}
+  .opt .os{font-size:12px; color:var(--ink-3); line-height:1.45;}
+  .opt:hover{border-color:rgba(122,92,255,.75); background:rgba(122,92,255,.10); transform:translateY(-1px);}
+  .opt.sel{
+    border-color:rgba(91,108,255,.85); background:linear-gradient(135deg, rgba(91,108,255,.14), rgba(122,92,255,.08));
+    box-shadow:0 10px 24px -18px rgba(91,108,255,.9);
+  }
+  .opt.sel .ltr{background:var(--gold); color:#fff; border-color:var(--gold);}
+
+  /* ---------- result ---------- */
+  .res-head{text-align:center; padding:2px 0 0;}
+  .cover-wrap{display:flex; justify-content:center; margin:4px 0 16px; padding:6px 0 4px;}
+  .cover{
+    position:relative; width:148px; height:208px; flex:0 0 auto;
+    border-radius:5px 12px 12px 5px;
+    background:linear-gradient(155deg, var(--g2) 0%, var(--g1) 72%);
+    box-shadow:0 24px 34px -22px rgba(24,27,34,.6), inset 0 1px 0 rgba(255,255,255,.4);
+    padding:16px 14px 12px 23px; text-align:left; color:#fff;
+    display:flex; flex-direction:column;
+    transform:rotate(-3deg);
+    animation:pop .55s cubic-bezier(.2,.8,.3,1) both;
+  }
+  .cover::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:11px;
+    border-radius:5px 0 0 5px;
+    background:linear-gradient(90deg, rgba(0,0,0,.22), rgba(255,255,255,.10) 62%, rgba(0,0,0,.06));
+  }
+  .cover::after{
+    content:""; position:absolute; inset:6px 6px 6px 15px; border:1px solid rgba(255,255,255,.34);
+    border-radius:3px 8px 8px 3px; pointer-events:none;
+  }
+  .cover-series{font-family:var(--font-label); font-size:7px; letter-spacing:.16em; opacity:.86; padding-right:14px;}
+  .cover-title{
+    font-family:var(--font-display); font-weight:400; font-size:19px; line-height:1.26;
+    letter-spacing:-.01em; margin-top:10px; text-shadow:0 1px 1px rgba(0,0,0,.14);
+    display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  .cover.sm .cover-title{font-size:16.5px;}
+  .cover.xs .cover-title{font-size:14px; line-height:1.3;}
+  .cover-author{font-size:10.5px; margin-top:auto; opacity:.94; letter-spacing:-.01em; line-height:1.4;}
+  .cover-imprint{font-family:var(--font-label); font-size:6.5px; letter-spacing:.2em; opacity:.72; margin-top:5px;}
+  .cover-ribbon{
+    position:absolute; right:9px; top:-3px; width:10px; height:28px;
+    background:linear-gradient(180deg,#FFD166,#F5B942);
+    clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);
+    box-shadow:0 2px 4px rgba(0,0,0,.14);
+  }
+  .res-cat{
+    display:inline-block; font-size:11px; letter-spacing:.01em; font-weight:700;
+    color:var(--gt); padding:4px 11px; border-radius:99px;
+    border:1px solid rgba(24,27,34,.08); background:var(--g3);
+  }
+  .res-name{
+    font-family:var(--font-display); font-weight:400; font-size:25px; line-height:1.34;
+    margin:9px 0 5px; color:var(--ink); letter-spacing:-.01em;
+  }
+  .res-author{margin:0; font-size:13px; color:var(--ink-2); letter-spacing:-.005em;}
+  .match{
+    display:inline-flex; align-items:baseline; gap:6px; margin:13px 0 0;
+    padding:6px 14px 5px; border-radius:99px;
+    border:1px solid rgba(91,108,255,.3); background:rgba(91,108,255,.08);
+    font-size:12.5px; font-weight:600; color:#4C5FE0;
+  }
+  .match b{font-family:var(--font-display); font-weight:400; font-size:20px; line-height:1; color:#4C5FE0;}
+  .match b i{font-style:normal; font-family:var(--font-body); font-size:12.5px; font-weight:700; margin-left:0; vertical-align:1px;}
+  .taste-chips{display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:12px;}
+  .chip{
+    font-size:11px; padding:3px 9px; border-radius:99px;
+    color:var(--ink-2); background:rgba(24,27,34,.04); border:1px solid var(--line-soft);
+  }
+
+  .block{
+    margin-top:14px; padding:15px 16px 16px; border-radius:18px;
+    border:1px solid var(--line-soft);
+    background:linear-gradient(180deg, #FFFFFF 0%, var(--card-2) 100%);
+    box-shadow:0 14px 30px -28px rgba(24,27,34,.3);
+  }
+  .block .k{
+    font-family:var(--font-label); font-size:9.5px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:8px; display:block;
+  }
+  .block.one-line{
+    margin-top:16px; padding:18px 17px;
+    border-color:rgba(24,27,34,.06);
+    background:linear-gradient(135deg, var(--g3) 0%, #FFFFFF 78%);
+  }
+  .block.one-line .k{color:var(--gt);}
+  .block.one-line p{
+    margin:0; font-family:var(--font-display); font-weight:400; font-size:18px; line-height:1.55;
+    color:var(--ink); letter-spacing:-.01em;
+  }
+  .block h3{
+    margin:0 0 7px; font-family:var(--font-body); font-size:14px; font-weight:800; letter-spacing:-.02em;
+    color:var(--ink); display:flex; align-items:center; gap:7px;
+  }
+  .block h3::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--gold); flex:0 0 auto;}
+  .block p{margin:0; font-size:13.5px; line-height:1.78; color:var(--ink-2);}
+  .block p b{color:var(--ink); font-weight:700;}
+
+  .duo{display:grid; grid-template-columns:1fr; gap:10px; margin-top:14px;}
+  .mini-card{
+    padding:14px 15px; border-radius:16px; border:1px solid var(--line-soft);
+    background:linear-gradient(180deg,#FFFFFF 0%, var(--card-2) 100%);
+  }
+  .mini-card .k{
+    font-family:var(--font-label); font-size:9.5px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:6px; display:block;
+  }
+  .mini-card .v{font-size:14px; font-weight:700; color:var(--ink); line-height:1.5; letter-spacing:-.01em;}
+  .mini-card.warm{background:linear-gradient(135deg,#FFF8EC 0%, #FFFFFF 82%);}
+  .mini-card.warm .k{color:#C7831F;}
+  .kw-row{display:flex; flex-wrap:wrap; gap:7px; margin-top:14px;}
+  .kw{
+    font-size:12px; font-weight:600; padding:5px 11px; border-radius:99px;
+    color:var(--gt); background:var(--g3); border:1px solid rgba(24,27,34,.06);
+  }
+
+  /* 대안 3권 */
+  .alts{margin-top:22px;}
+  .alts-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:10px;}
+  .alts-title{font-size:15px; font-weight:800; letter-spacing:-.03em; color:var(--ink);}
+  .alts-en{font-family:var(--font-label); font-size:8.5px; letter-spacing:.16em; color:var(--ink-3);}
+  .alt-list{display:flex; flex-direction:column; gap:9px;}
+  .alt{
+    display:flex; align-items:center; gap:12px; padding:11px 12px;
+    border-radius:16px; border:1px solid var(--line-soft); background:#FFFFFF;
+    box-shadow:0 14px 28px -26px rgba(24,27,34,.34);
+  }
+  .alt-cover{
+    position:relative; flex:0 0 auto; width:46px; height:64px; border-radius:3px 7px 7px 3px;
+    background:linear-gradient(155deg, var(--g2) 0%, var(--g1) 76%);
+    color:#fff; padding:6px 4px 5px 9px; display:flex; flex-direction:column;
+    box-shadow:0 8px 14px -10px rgba(24,27,34,.5), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .alt-cover::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:5px; border-radius:3px 0 0 3px;
+    background:linear-gradient(90deg, rgba(0,0,0,.2), rgba(255,255,255,.08));
+  }
+  .alt-cover b{
+    font-family:var(--font-display); font-weight:400; font-size:8px; line-height:1.25;
+    overflow:hidden; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical;
+  }
+  .alt-body{min-width:0; flex:1 1 auto;}
+  .alt-k{font-family:var(--font-label); font-size:8px; letter-spacing:.16em; color:var(--ink-3);}
+  .alt-name{font-size:14.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.4; margin-top:1px;}
+  .alt-meta{font-size:11.5px; color:var(--ink-3); line-height:1.5;}
+  .alt-why{font-size:12px; color:var(--ink-2); line-height:1.55; margin-top:3px;}
+
+  /* 요약 & 복사 */
+  .receipt{
+    margin-top:18px; padding:14px 15px; border-radius:18px;
+    border:1px solid var(--line); background:linear-gradient(180deg,#FFFFFF 0%, var(--card-2) 100%);
+  }
+  .receipt .k{
+    font-family:var(--font-label); font-size:9.5px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--ink-3); margin-bottom:8px; display:block;
+  }
+  .receipt pre{
+    margin:0; white-space:pre-wrap; word-break:break-word;
+    font-family:var(--font-body); font-size:12.5px; line-height:1.72; color:var(--ink-2);
+  }
+  .copy-row{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:14px;}
+  .res-actions{margin-top:12px;}
+  .tip{text-align:center; font-size:11px; color:var(--ink-3); margin:10px 0 0; line-height:1.6;}
+
+  /* 다른 테스트 */
+  .recs{margin-top:22px;}
+  .recs-title{font-family:var(--font-label); font-size:9.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-3); margin-bottom:9px; text-align:center;}
+  .recs-grid{display:grid; grid-template-columns:1fr; gap:8px;}
+  .rec{
+    display:flex; align-items:center; gap:10px; padding:11px 13px; text-decoration:none;
+    border:1px solid var(--line-soft); border-radius:14px; background:rgba(255,255,255,.72);
+    transition:border-color .15s, background .15s;
+  }
+  .rec:hover{border-color:rgba(91,108,255,.45); background:rgba(91,108,255,.07);}
+  .rec-ico{flex:0 0 28px; height:28px; display:grid; place-items:center; border-radius:9px; background:rgba(122,92,255,.13); font-size:14px;}
+  .rec-body{min-width:0;}
+  .rec-body b{display:block; font-size:12.5px; color:var(--ink); font-weight:600; line-height:1.4;}
+  .rec-body span{display:block; font-size:10.5px; color:var(--ink-3); line-height:1.4;}
+  .rec-arrow{margin-left:auto; color:var(--violet); font-size:13px;}
+
+  .foot{
+    margin:26px 0 0; padding-top:16px; border-top:1px solid var(--line-soft);
+    text-align:center; font-size:10.5px; line-height:1.9; color:var(--ink-3);
+  }
+  .foot b{color:var(--ink-2); font-weight:600;}
+  .foot a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid rgba(24,27,34,.3);}
+  .foot a:hover{color:var(--gold); border-color:var(--violet);}
+
+  .toast{
+    position:fixed; left:50%; bottom:26px; transform:translate(-50%, 20px);
+    padding:11px 20px; border-radius:99px; z-index:50; pointer-events:none;
+    background:rgba(24,27,34,.96); border:1px solid rgba(91,108,255,.5); color:#FFFFFF;
+    font-size:12.5px; letter-spacing:.02em;
+    box-shadow:0 12px 32px -12px rgba(24,27,34,.16);
+    opacity:0; transition:opacity .25s ease, transform .25s ease;
+  }
+  .toast.on{opacity:1; transform:translate(-50%, 0);}
+
+  @media (max-width:380px){
+    .title{font-size:25px;}
+    .q-text{font-size:18px;}
+    .copy-row{grid-template-columns:1fr;}
+    .res-name{font-size:22.5px;}
+    .inner{padding:18px 16px 24px;}
+  }
+  @media (min-width:700px){
+    body{padding-top:34px; padding-bottom:46px;}
+    .page{max-width:600px;}
+    .inner{padding:26px 30px 32px;}
+    .title{font-size:33px;}
+    .q-text{font-size:21px;}
+    .duo{grid-template-columns:1fr 1fr;}
+    .recs-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001s !important; animation-iteration-count:1 !important; transition-duration:.001s !important;}
+  }
+
+  /* ---------- 카테고리별 100권 도감 (details) ---------- */
+  .bdex{
+    margin:22px 0 6px; border:1px solid var(--line); border-radius:16px; overflow:hidden;
+    background:linear-gradient(180deg,#FFFFFF 0%, var(--card-2) 100%);
+    box-shadow:0 14px 30px -28px rgba(24,27,34,.3);
+  }
+  .bdex summary{
+    list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    padding:14px 15px; -webkit-tap-highlight-color:transparent;
+  }
+  .bdex summary::-webkit-details-marker{display:none;}
+  .bdex summary:hover{background:rgba(91,108,255,.05);}
+  .bdex-k{font-family:var(--font-label); font-size:9px; letter-spacing:.18em; color:var(--gold);}
+  .bdex summary b{font-size:14px; font-weight:800; color:var(--ink); letter-spacing:-.02em; line-height:1.45;}
+  .bdex-ar{margin-left:auto; width:20px; height:20px; border-radius:50%; border:1px solid var(--line); position:relative; flex:0 0 auto; background:#fff;}
+  .bdex-ar::before, .bdex-ar::after{content:""; position:absolute; left:50%; top:50%; width:8px; height:1.5px; border-radius:2px; background:var(--gold); transform:translate(-50%,-50%);}
+  .bdex-ar::after{transform:translate(-50%,-50%) rotate(90deg); transition:transform .2s ease;}
+  .bdex[open] .bdex-ar::after{transform:translate(-50%,-50%) rotate(0deg);}
+  .bdex-body{padding:2px 15px 16px; border-top:1px dashed var(--line);}
+  .bdex-lead{margin:12px 0 2px; font-size:12px; color:var(--ink-3); line-height:1.65;}
+  .bdex-cat{margin-top:14px;}
+  .bdex-cat h4{
+    margin:0 0 5px; font-size:12.5px; font-weight:800; letter-spacing:-.02em; color:var(--gt);
+    display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; line-height:1.5;
+  }
+  .bdex-cat h4 em{font-style:normal; font-family:var(--font-label); font-size:9.5px; color:var(--ink-3); font-weight:600;}
+  .bdex-cat ul{margin:0; padding:0; list-style:none; display:grid; gap:3px;}
+  .bdex-cat li{
+    position:relative; padding-left:10px; font-size:12.5px; line-height:1.55; color:var(--ink-2);
+    letter-spacing:-.01em; overflow-wrap:anywhere; word-break:keep-all;
+  }
+  .bdex-cat li::before{content:""; position:absolute; left:0; top:7px; width:3px; height:3px; border-radius:50%; background:var(--g1); opacity:.65;}
+  .bdex-cat li b{color:var(--ink); font-weight:700;}
+  .bdex-cat li span{color:var(--ink-3); font-size:11.5px;}
+
+  /* ---------- 관람 포인트 2줄 ---------- */
+  .pt-list{margin:0; padding:0; list-style:none; display:grid; gap:8px; counter-reset:pt;}
+  .pt-list li{
+    position:relative; padding-left:29px; counter-increment:pt;
+    font-size:13.5px; line-height:1.72; color:var(--ink-2); letter-spacing:-.01em;
+  }
+  .pt-list li::before{
+    content:counter(pt, decimal-leading-zero); position:absolute; left:0; top:1px;
+    font-family:var(--font-label); font-size:9px; line-height:2; letter-spacing:.04em;
+    color:var(--gt); background:var(--g3); border:1px solid rgba(24,27,34,.08);
+    border-radius:99px; padding:0 6px; text-align:center; min-width:23px;
+  }
+  @media (max-width:380px){
+    .pt-list li{font-size:13px;}
+  }
+
+</style>
+<meta name="google-adsense-account" content="ca-pub-4377727390374183">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4377727390374183" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BS2YC87NZ2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BS2YC87NZ2');
+</script>
+<link rel="canonical" href="https://jrumj27.github.io/movie-match.html">
+</head>
+<body>
+
+<div class="page">
+  <div class="sheet">
+    <div class="sheet-fx" aria-hidden="true"></div>
+    <div class="inner">
+
+      <nav class="sitenav" aria-label="사이트 메뉴">
+        <a href="index.html">&larr; 전체 테스트 목록</a>
+        <span class="brand">COZY TEST LAB</span>
+      </nav>
+
+      <!-- ================= START ================= -->
+      <section class="screen on" id="screen-start">
+        <div class="kicker">Movie Match &middot; 6 Questions</div>
+        <h1 class="title"><span class="l1">30초면 충분한</span>영화 취향 <em>추천</em> 테스트</h1>
+
+        <div class="hero" aria-hidden="true">
+          <svg viewBox="0 0 240 172" role="img" aria-label="클래퍼보드와 팝콘 일러스트">
+            <defs>
+              <linearGradient id="hblob" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#E7EBFF"/>
+                <stop offset=".55" stop-color="#FFEEF4"/>
+                <stop offset="1" stop-color="#E4F7F1"/>
+              </linearGradient>
+              <linearGradient id="hboard" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFFFFF"/>
+                <stop offset="1" stop-color="#EEF2FF"/>
+              </linearGradient>
+              <linearGradient id="hbucket" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFB9CC"/>
+                <stop offset="1" stop-color="#F27E9E"/>
+              </linearGradient>
+            </defs>
+            <circle cx="120" cy="86" r="76" fill="url(#hblob)" opacity=".92"/>
+            <circle cx="120" cy="86" r="60" fill="none" stroke="#5B6CFF" stroke-opacity=".16" stroke-dasharray="3 6"/>
+            <ellipse cx="120" cy="152" rx="70" ry="7" fill="#181B22" opacity=".07"/>
+
+            <!-- 필름 스트립 -->
+            <g transform="rotate(-5 120 54)">
+              <rect x="24" y="36" width="192" height="30" rx="5" fill="#FFFFFF" stroke="#CDD7FF" stroke-width="1.3"/>
+              <g fill="#DCE4FF"><rect x="30" y="39.5" width="6" height="4.5" rx="1.2"/><rect x="44" y="39.5" width="6" height="4.5" rx="1.2"/><rect x="58" y="39.5" width="6" height="4.5" rx="1.2"/><rect x="72" y="39.5" width="6" height="4.5" rx="1.2"/><rect x="86" y="39.5" width="6" height="4.5" rx="1.2"/><rect x="100" y="39.5" width="6" height="4.5" rx="1.2"/><rect x="114" y="39.5" width="6" height="4.5" rx="1.2"/><rect x="128" y="39.5" width="6" height="4.5" rx="1.2"/><rect x="142" y="39.5" width="6" height="4.5" rx="1.2"/><rect x="156" y="39.5" width="6" height="4.5" rx="1.2"/><rect x="170" y="39.5" width="6" height="4.5" rx="1.2"/><rect x="184" y="39.5" width="6" height="4.5" rx="1.2"/><rect x="198" y="39.5" width="6" height="4.5" rx="1.2"/><rect x="30" y="58" width="6" height="4.5" rx="1.2"/><rect x="44" y="58" width="6" height="4.5" rx="1.2"/><rect x="58" y="58" width="6" height="4.5" rx="1.2"/><rect x="72" y="58" width="6" height="4.5" rx="1.2"/><rect x="86" y="58" width="6" height="4.5" rx="1.2"/><rect x="100" y="58" width="6" height="4.5" rx="1.2"/><rect x="114" y="58" width="6" height="4.5" rx="1.2"/><rect x="128" y="58" width="6" height="4.5" rx="1.2"/><rect x="142" y="58" width="6" height="4.5" rx="1.2"/><rect x="156" y="58" width="6" height="4.5" rx="1.2"/><rect x="170" y="58" width="6" height="4.5" rx="1.2"/><rect x="184" y="58" width="6" height="4.5" rx="1.2"/><rect x="198" y="58" width="6" height="4.5" rx="1.2"/></g>
+              <rect x="42" y="47" width="24" height="9" rx="2" fill="#F1F4FF" stroke="#DCE4FF" stroke-width="1"/><rect x="84" y="47" width="24" height="9" rx="2" fill="#F1F4FF" stroke="#DCE4FF" stroke-width="1"/><rect x="126" y="47" width="24" height="9" rx="2" fill="#F1F4FF" stroke="#DCE4FF" stroke-width="1"/><rect x="168" y="47" width="24" height="9" rx="2" fill="#F1F4FF" stroke="#DCE4FF" stroke-width="1"/>
+            </g>
+
+            <!-- 클래퍼보드 -->
+            <g transform="rotate(-6 100 108)">
+              <rect x="48" y="72" width="104" height="15" rx="4" fill="#5B6CFF"/>
+              <path d="M58 72 l8 15 h9 l-8 -15 z" fill="#FFFFFF" opacity=".9"/><path d="M82 72 l8 15 h9 l-8 -15 z" fill="#FFFFFF" opacity=".9"/><path d="M106 72 l8 15 h9 l-8 -15 z" fill="#FFFFFF" opacity=".9"/><path d="M130 72 l8 15 h9 l-8 -15 z" fill="#FFFFFF" opacity=".9"/>
+              <rect x="48" y="90" width="104" height="52" rx="7" fill="url(#hboard)" stroke="#B4C1FF" stroke-width="1.5"/>
+              <rect x="58" y="100" width="54" height="4.6" rx="2.3" fill="#C9D3FF"/>
+              <rect x="58" y="110" width="82" height="4.6" rx="2.3" fill="#D8DFF8"/>
+              <rect x="58" y="120" width="66" height="4.6" rx="2.3" fill="#D8DFF8"/>
+              <rect x="58" y="130" width="42" height="4.6" rx="2.3" fill="#E6EBFA"/>
+            </g>
+
+            <!-- 팝콘 -->
+            <g transform="rotate(4 168 118)">
+              <circle cx="153" cy="101" r="9.5" fill="#FFF7E8" stroke="#EFD6A2" stroke-width="1.2"/>
+              <circle cx="167" cy="92" r="10.5" fill="#FFF7E8" stroke="#EFD6A2" stroke-width="1.2"/>
+              <circle cx="182" cy="100" r="9.5" fill="#FFF7E8" stroke="#EFD6A2" stroke-width="1.2"/>
+              <circle cx="173" cy="107" r="8.5" fill="#FFF7E8" stroke="#EFD6A2" stroke-width="1.2"/>
+              <circle cx="159" cy="109" r="7.5" fill="#FFF7E8" stroke="#EFD6A2" stroke-width="1.2"/>
+              <path d="M146 104 L190 104 L183 148 Q182.5 151 179 151 L157 151 Q153.5 151 153 148 Z" fill="url(#hbucket)" stroke="#E06487" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M157 107 L160 149" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".42"/>
+              <path d="M170 107 L170 149" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".42"/>
+              <path d="M182 107 L178 147" stroke="#FFDCE6" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+              <rect x="142" y="100" width="52" height="9" rx="4.5" fill="#FFD9E4" stroke="#E06487" stroke-width="1.3"/>
+            </g>
+
+            <!-- 반짝이 -->
+            <path d="M34 44 l2.4 5.4 5.4 2.4 -5.4 2.4 -2.4 5.4 -2.4 -5.4 -5.4 -2.4 5.4 -2.4z" fill="#7A5CFF" opacity=".72"/>
+            <path d="M206 34 l1.8 4.1 4.1 1.8 -4.1 1.8 -1.8 4.1 -1.8 -4.1 -4.1 -1.8 4.1 -1.8z" fill="#F59E0B" opacity=".72"/>
+            <path d="M212 118 l1.5 3.4 3.4 1.5 -3.4 1.5 -1.5 3.4 -1.5 -3.4 -3.4 -1.5 3.4 -1.5z" fill="#10B389" opacity=".7"/>
+            <circle cx="26" cy="106" r="2.2" fill="#F0507A" opacity=".55"/>
+            <circle cx="198" cy="74" r="1.8" fill="#5B6CFF" opacity=".55"/>
+            <circle cx="40" cy="74" r="1.4" fill="#10B389" opacity=".5"/>
+          </svg>
+        </div>
+
+        <p class="lead">
+          지금 보고 싶은 영화 한 편,<br>6문항이면 찾아 드려요.<br><b>8개 갈래 실제 영화 60편</b> 중 1순위와 함께 볼 2·3위까지.
+        </p>
+
+        <div class="facts">
+          <span>총 6문항</span><span>약 30초</span><span>실제 영화 60편</span><span>8개 갈래</span>
+        </div>
+
+        <button class="btn" id="startBtn" type="button">테스트 시작하기</button>
+        <button class="lastbtn" id="lastBtn" type="button" hidden></button>
+
+        <!-- ===== ① 시작 화면 하단 AD 자리 ===== -->
+        <div class="adslot" id="startAd">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">시작 화면 하단 광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+          <!-- 애드센스 승인 후, 이 자리에 &lt;ins class="adsbygoogle" ...&gt; 광고 코드를 붙여넣으세요 -->
+        </div>
+      </section>
+
+      <!-- ================= QUIZ ================= -->
+      <section class="screen" id="screen-quiz">
+        <div class="quiz-top">
+          <button class="back" id="backBtn" type="button" aria-label="이전 문항">&lsaquo; 이전</button>
+          <span class="stepno" id="stepNo">Q 01 / 06</span>
+        </div>
+        <div class="track"><div class="fill" id="fill"></div></div>
+
+        <!-- ===== ② Q2~3 사이 AD 자리 ===== -->
+        <div class="adslot" id="quizAdA" hidden>
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+        </div>
+        <!-- ===== ③ Q5~6 사이 AD 자리 ===== -->
+        <div class="adslot" id="quizAdB" hidden>
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+        </div>
+
+        <div class="stage" id="stage">
+          <div class="q-label"><span id="qLabel">QUESTION 01</span><span class="cat-chip" id="qCat">지역</span></div>
+          <h2 class="q-text" id="qText"></h2>
+          <div class="opts" id="opts"></div>
+        </div>
+      </section>
+
+      <!-- ================= RESULT ================= -->
+      <section class="screen" id="screen-result">
+        <div class="res-head">
+          <div class="kicker">Your Movie Match</div>
+          <div class="cover-wrap">
+            <div class="cover" id="resCover">
+              <span class="cover-series">COZY CINEMA</span>
+              <span class="cover-title" id="coverTitle"></span>
+              <span class="cover-author" id="coverAuthor"></span>
+              <span class="cover-imprint">COZY TEST LAB EDITION</span>
+              <span class="cover-ribbon" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="res-cat" id="resCat"></div>
+          <h2 class="res-name" id="resName"></h2>
+          <p class="res-author" id="resAuthor"></p>
+          <div class="match">취향 일치도 <b><span id="resMatch">0</span><i>%</i></b></div>
+          <div class="taste-chips" id="resChips"></div>
+        </div>
+
+        <!-- ===== ④ 결과 상단 AD 자리 ===== -->
+        <div class="adslot" id="resultTopAd">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">결과 상단 광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+        </div>
+
+        <div class="block one-line">
+          <span class="k">One Line</span>
+          <p id="resOne"></p>
+        </div>
+
+        <div class="block">
+          <h3>왜 이 영화가 맞나요</h3>
+          <p id="resWhy"></p>
+        </div>
+
+        <div class="block">
+          <h3>이런 분께 추천</h3>
+          <p id="resForWhom"></p>
+        </div>
+
+        <div class="block">
+          <h3>관람 포인트</h3>
+          <ul class="pt-list" id="resPts"></ul>
+        </div>
+
+        <div class="duo">
+          <div class="mini-card">
+            <span class="k">Next Movie</span>
+            <div class="v" id="resNext"></div>
+          </div>
+          <div class="mini-card warm">
+            <span class="k">Best Snack</span>
+            <div class="v" id="resSnack"></div>
+          </div>
+        </div>
+
+        <div class="kw-row" id="resKw" aria-label="이 영화의 키워드"></div>
+
+        <div class="alts" aria-label="2·3위 추천 영화">
+          <div class="alts-head">
+            <h3 class="alts-title">함께 보면 좋은 2·3위</h3>
+            <span class="alts-en">ALT 2 PICKS</span>
+          </div>
+          <div class="alt-list" id="altList"></div>
+        </div>
+
+        <div class="receipt">
+          <span class="k">Result Summary</span>
+          <pre id="resSummary"></pre>
+        </div>
+        <div class="copy-row">
+          <button class="btn ghost small" id="copyBtn" type="button">결과 복사</button>
+          <button class="btn ghost small" id="shareBtn" type="button">공유하기</button>
+        </div>
+        <p class="tip">🎬 결과를 복사해 카톡 &middot; 스레드 &middot; 인스타 스토리에 붙여넣으면 끝.</p>
+
+        <div class="res-actions">
+          <button class="btn" id="retryBtn" type="button">다른 취향으로 다시 하기</button>
+        </div>
+
+        <!-- ===== ⑤ 결과 하단 AD 자리 ===== -->
+        <div class="adslot" id="resultAd">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">결과 하단 광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+        </div>
+
+        <div class="recs" aria-label="다른 테스트 추천">
+          <div class="recs-title">다른 테스트도 해보기</div>
+          <div class="recs-grid">
+            <a class="rec" href="book-match.html">
+              <span class="rec-ico" aria-hidden="true">📚</span>
+              <span class="rec-body"><b>책 취향 추천 테스트</b><span>30초 인생책 찾기 · 100권</span></span>
+              <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="rec" href="wine-match.html">
+              <span class="rec-ico" aria-hidden="true">🍷</span>
+              <span class="rec-body"><b>와인 소믈리에 추천 테스트</b><span>오늘의 한 병 찾기 · 30초</span></span>
+              <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="rec" href="meal-match.html">
+              <span class="rec-ico" aria-hidden="true">🍚</span>
+              <span class="rec-body"><b>점메추·저메추 테스트</b><span>오늘 뭐 먹지? · 30초</span></span>
+              <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="rec" href="travel-dna.html">
+              <span class="rec-ico" aria-hidden="true">✈️</span>
+              <span class="rec-body"><b>2027 여행지 DNA 테스트</b><span>내 여행 성향과 닮은 여행지</span></span>
+              <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 테스트 안내 · 해석 포인트 · FAQ (정적 콘텐츠) ===== -->
+<section class="gz" aria-labelledby="gz-title">
+  <span class="gz-kicker">TEST GUIDE · 이 테스트 안내</span>
+  <h2 id="gz-title">영화 취향 추천 테스트 — 이 테스트 안내</h2>
+  <p>오늘 보고 싶은 지역과 기분, 오늘 쓸 수 있는 러닝타임, 함께 볼 사람, 끌리는 결말, 작품의 시대까지 6문항을 고르면 <b>실제 개봉한 영화 60편</b> 중 내 취향에 가장 가까운 한 편을 찾아 주는 테스트예요.</p>
+  <p>결과 화면에는 1순위 추천 영화와 함께 보면 좋은 2·3위 추천 2편, 핵심 한 줄 평, 왜 이 영화가 맞는지, 이런 분께 추천, 관람 포인트 2줄, 다음에 볼 영화, 어울리는 간식, 키워드가 담겨요.</p>
+  <p class="gz-extra-text">추천 영화는 <b>한국 드라마·감동·인생작 8편 · 한국 스릴러·범죄·액션 8편 · 할리우드 블록버스터·SF·판타지 8편 · 로맨스·멜로·로코 8편 · 일본·아시아 감성 영화 7편 · 유럽·예술·힐링 영화 7편 · 애니메이션·가족·기분전환 7편 · 추리·미스터리·반전 7편</b>, 모두 60편이에요. 모두 실제로 개봉한 영화이고 감독·개봉연도·제작 국가·러닝타임은 실제 정보와 같아요. 러닝타임은 국내 개봉 기준 상영 시간이라 판본(감독판·재개봉판 등)에 따라 조금 다를 수 있어요. 영화를 고르는 기준은 ‘취향 점수’를 계산한 참고용 추천이라, 결과가 마음에 들지 않으면 다른 선택으로 다시 해 보아도 좋아요.</p>
+  <h3>해석 포인트</h3>
+  <ul><li>지역/무드를 고르면 8개 갈래(한국 드라마, 한국 스릴러, 할리우드, 로맨스, 일본·아시아, 유럽·예술, 애니메이션, 추리·미스터리) 중 그 지역·계열의 영화를 우선으로 골라요. ‘상관없음’을 고르면 기분과 취향을 중심으로 추천해요.</li><li>취향 일치도는 6문항의 선택이 영화의 성향과 얼마나 겹치는지 계산한 점수예요.</li><li>‘가볍게 100분 안팎’과 ‘몰입형 2시간 이상’처럼 러닝타임 취향이 다르면 같은 갈래에서도 추천이 달라져요.</li><li>2·3위 추천은 1순위 다음으로 점수가 높은 두 편이에요. 한 편을 고르기 어렵다면 2·3위부터 봐도 좋아요.</li></ul>
+  <h3>자주 묻는 질문 (FAQ)</h3>
+  <dl class="gz-faq"><dt>추천은 어떻게 정하나요?</dt><dd>6문항에서 고른 선택과 각 영화의 성향 점수를 더해 가장 높은 영화를 1순위로, 다음 두 편을 2·3위로 보여 드려요.</dd><dt>영화 정보는 실제인가요?</dt><dd>네, 모두 실제로 개봉한 영화예요. 감독·개봉연도·제작 국가·러닝타임은 실제 정보를 기준으로 했고, 러닝타임은 국내 개봉판 기준이라 판본에 따라 조금 다를 수 있어요.</dd><dt>같은 답을 고르면 결과가 같은가요?</dt><dd>네, 같은 선택에는 항상 같은 영화가 나와요. 답을 바꾸면 추천도 달라져요.</dd><dt>결과가 저장되나요?</dt><dd>아니요. 응답과 결과는 브라우저 안에서만 계산되고 서버에 저장되지 않아요. 다만 이 기기에서 ‘지난번 추천 다시 보기’를 위해 결과를 기기에만 잠깐 기억해 둬요.</dd><dt>영화는 모두 몇 편인가요?</dt><dd>8개 갈래로 나눈 실제 영화 60편이에요. 아래 ‘장르별 영화 60편 도감’을 펼치면 전체 목록을 한눈에 볼 수 있어요.</dd></dl>
+<details class="bdex" id="movieDex">
+  <summary><span class="bdex-k">60 MOVIES</span><b>장르별 영화 60편 도감 보기</b><i class="bdex-ar" aria-hidden="true"></i></summary>
+  <div class="bdex-body">
+    <p class="bdex-lead">이 테스트에 담긴 실제 영화 60편을 8개 갈래로 정리했어요. 제목 — 감독 (개봉연도 · 러닝타임) 순.</p>
+    <section class="bdex-cat" data-g="kdrama">
+      <h4>① 한국 드라마 · 감동 · 인생작 <em>8편</em></h4>
+      <ul>
+        <li><b>기생충</b> — 봉준호 <span>2019 · 132분</span></li>
+        <li><b>국제시장</b> — 윤제균 <span>2014 · 126분</span></li>
+        <li><b>7번방의 선물</b> — 이환경 <span>2013 · 127분</span></li>
+        <li><b>광해, 왕이 된 남자</b> — 추창민 <span>2012 · 131분</span></li>
+        <li><b>변호인</b> — 양우석 <span>2013 · 127분</span></li>
+        <li><b>수상한 그녀</b> — 황동혁 <span>2014 · 124분</span></li>
+        <li><b>말아톤</b> — 정윤철 <span>2005 · 117분</span></li>
+        <li><b>태극기 휘날리며</b> — 강제규 <span>2004 · 148분</span></li>
+      </ul>
+    </section>
+    <section class="bdex-cat" data-g="kthrill">
+      <h4>② 한국 스릴러 · 범죄 · 액션 <em>8편</em></h4>
+      <ul>
+        <li><b>살인의 추억</b> — 봉준호 <span>2003 · 131분</span></li>
+        <li><b>올드보이</b> — 박찬욱 <span>2003 · 120분</span></li>
+        <li><b>신세계</b> — 박훈정 <span>2013 · 134분</span></li>
+        <li><b>범죄도시</b> — 강윤성 <span>2017 · 121분</span></li>
+        <li><b>부산행</b> — 연상호 <span>2016 · 118분</span></li>
+        <li><b>추격자</b> — 나홍진 <span>2008 · 123분</span></li>
+        <li><b>쉬리</b> — 강제규 <span>1999 · 125분</span></li>
+        <li><b>서울의 봄</b> — 김성수 <span>2023 · 141분</span></li>
+      </ul>
+    </section>
+    <section class="bdex-cat" data-g="hwood">
+      <h4>③ 할리우드 블록버스터 · SF · 판타지 <em>8편</em></h4>
+      <ul>
+        <li><b>인터스텔라</b> — 크리스토퍼 놀란 <span>2014 · 169분</span></li>
+        <li><b>인셉션</b> — 크리스토퍼 놀란 <span>2010 · 148분</span></li>
+        <li><b>매트릭스</b> — 라나·릴리 워쇼스키 <span>1999 · 136분</span></li>
+        <li><b>쥬라기 공원</b> — 스티븐 스필버그 <span>1993 · 127분</span></li>
+        <li><b>반지의 제왕: 반지 원정대</b> — 피터 잭슨 <span>2001 · 178분</span></li>
+        <li><b>해리 포터와 마법사의 돌</b> — 크리스 콜럼버스 <span>2001 · 152분</span></li>
+        <li><b>듄</b> — 드니 빌뇌브 <span>2021 · 155분</span></li>
+        <li><b>탑건: 매버릭</b> — 조셉 코신스키 <span>2022 · 130분</span></li>
+      </ul>
+    </section>
+    <section class="bdex-cat" data-g="romance">
+      <h4>④ 로맨스 · 멜로 · 로코 <em>8편</em></h4>
+      <ul>
+        <li><b>라라랜드</b> — 데이미언 셔젤 <span>2016 · 128분</span></li>
+        <li><b>어바웃 타임</b> — 리처드 커티스 <span>2013 · 123분</span></li>
+        <li><b>노팅힐</b> — 로저 미첼 <span>1999 · 124분</span></li>
+        <li><b>비포 선라이즈</b> — 리처드 링클레이터 <span>1995 · 101분</span></li>
+        <li><b>타이타닉</b> — 제임스 카메론 <span>1997 · 194분</span></li>
+        <li><b>이터널 선샤인</b> — 미셸 공드리 <span>2004 · 108분</span></li>
+        <li><b>클래식</b> — 곽재용 <span>2003 · 132분</span></li>
+        <li><b>8월의 크리스마스</b> — 허진호 <span>1998 · 97분</span></li>
+      </ul>
+    </section>
+    <section class="bdex-cat" data-g="asia">
+      <h4>⑤ 일본 · 아시아 감성 영화 <em>7편</em></h4>
+      <ul>
+        <li><b>인생</b> — 구로사와 아키라 <span>1952 · 143분</span></li>
+        <li><b>패왕별희</b> — 천카이거 <span>1993 · 171분</span></li>
+        <li><b>중경삼림</b> — 왕가위 <span>1994 · 102분</span></li>
+        <li><b>화양연화</b> — 왕가위 <span>2000 · 98분</span></li>
+        <li><b>무간도</b> — 유위강·맥조휘 <span>2002 · 101분</span></li>
+        <li><b>어느 가족</b> — 고레에다 히로카즈 <span>2018 · 121분</span></li>
+        <li><b>드라이브 마이 카</b> — 하마구치 류스케 <span>2021 · 179분</span></li>
+      </ul>
+    </section>
+    <section class="bdex-cat" data-g="europe">
+      <h4>⑥ 유럽 · 예술 · 힐링 영화 <em>7편</em></h4>
+      <ul>
+        <li><b>시네마 천국</b> — 주세페 토르나토레 <span>1988 · 155분</span></li>
+        <li><b>인생은 아름다워</b> — 로베르토 베니니 <span>1997 · 116분</span></li>
+        <li><b>레옹</b> — 뤽 베송 <span>1994 · 110분</span></li>
+        <li><b>롤라 런</b> — 톰 티크베어 <span>1998 · 80분</span></li>
+        <li><b>아멜리에</b> — 장피에르 주네 <span>2001 · 123분</span></li>
+        <li><b>언터처블: 1%의 우정</b> — 올리비에 나카슈·에릭 토레다노 <span>2011 · 112분</span></li>
+        <li><b>퍼펙트 데이즈</b> — 빔 벤더스 <span>2023 · 124분</span></li>
+      </ul>
+    </section>
+    <section class="bdex-cat" data-g="anim">
+      <h4>⑦ 애니메이션 · 가족 · 기분전환 <em>7편</em></h4>
+      <ul>
+        <li><b>이웃집 토토로</b> — 미야자키 하야오 <span>1988 · 86분</span></li>
+        <li><b>스파이더맨: 뉴 유니버스</b> — 밥 페르시케티·피터 램지 <span>2018 · 117분</span></li>
+        <li><b>센과 치히로의 행방불명</b> — 미야자키 하야오 <span>2001 · 124분</span></li>
+        <li><b>인사이드 아웃</b> — 피트 닥터 <span>2015 · 95분</span></li>
+        <li><b>너의 이름은.</b> — 신카이 마코토 <span>2016 · 107분</span></li>
+        <li><b>코코</b> — 리 언크리치 <span>2017 · 105분</span></li>
+        <li><b>그대들은 어떻게 살 것인가</b> — 미야자키 하야오 <span>2023 · 124분</span></li>
+      </ul>
+    </section>
+    <section class="bdex-cat" data-g="mystery">
+      <h4>⑧ 추리 · 미스터리 · 반전 <em>7편</em></h4>
+      <ul>
+        <li><b>식스 센스</b> — M. 나이트 샤말란 <span>1999 · 107분</span></li>
+        <li><b>세븐</b> — 데이비드 핀처 <span>1995 · 127분</span></li>
+        <li><b>셔터 아일랜드</b> — 마틴 스코세이지 <span>2010 · 138분</span></li>
+        <li><b>나를 찾아줘</b> — 데이비드 핀처 <span>2014 · 149분</span></li>
+        <li><b>곡성</b> — 나홍진 <span>2016 · 156분</span></li>
+        <li><b>헤어질 결심</b> — 박찬욱 <span>2022 · 139분</span></li>
+        <li><b>몬스터</b> — 고레에다 히로카즈 <span>2023 · 125분</span></li>
+      </ul>
+    </section>
+  </div>
+</details>
+  <div class="gz-links"><a href="book-match.html">📚 책 취향 추천 테스트 보기 <span>인생책 찾기</span></a><a href="wine-match.html">🍷 와인 소믈리에 추천 테스트 보기 <span>오늘의 한 병</span></a><a href="index.html">✦ 전체 테스트 28종 보기 <span>목록 가기</span></a></div>
+  <p class="gz-note">이 테스트는 재미와 참고를 위한 콘텐츠이며, 결과는 브라우저 안에서만 계산됩니다.</p>
+</section>
+
+<p class="foot">
+        <b>코지 테스트 랩</b> &middot; 재미로 보는 영화 취향 추천 테스트 &middot; 응답은 서버에 저장되지 않아요<br>
+        <a href="index.html">전체 테스트</a> &middot; <a href="about.html">사이트 소개</a> &middot; <a href="privacy.html">개인정보처리방침</a> &middot; <a href="guides/index.html">가이드</a> &middot; <a href="terms.html">이용약관</a>
+      </p>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사했어요!</div>
+
+<noscript>
+  <p style="text-align:center; color:#5E6776; font-size:13px; padding:0 14px 20px;">
+    이 테스트는 자바스크립트가 켜져 있어야 진행됩니다. 브라우저 설정에서 자바스크립트를 허용해 주세요.
+  </p>
+</noscript>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- data : 실제 영화 60편 ---------------- */
+  var MOVIES = [{"id":"parasite","title":"기생충","dir":"봉준호","year":2019,"country":"한국","rt":132,"g":"kdrama","region":"kr","gLabel":"한국 드라마 · 블랙코미디","one":"웃다가 등골 서늘해지는, 계급에 관한 완벽한 블랙코미디.","why":"반지하에 사는 기택네 가족이 부잣집에 하나둘 스며들며 벌어지는 이야기예요. 코미디처럼 웃다가 어느 순간 공기가 싹 바뀌는 전개가 압도적이고, 폭우가 쏟아지는 밤 장면은 두고두고 회자돼요. 웃음과 긴장, 생각할 거리를 한꺼번에 챙길 수 있는 영화예요.","forWhom":"웃기면서도 보고 나서 한참 생각하게 되는 영화를 원한다면.","pts":["계단과 반지하, 층으로 나뉜 집 구조를 따라가며 보세요.","폭우가 쏟아지는 밤, 가족들이 걸어 내려가는 길의 의미."],"next":"살인의 추억 — 봉준호","snack":"카라멜 팝콘 한 통 — 달콤함과 서늘함의 대비","kw":["계급","블랙코미디","반전"],"moods":["deep","thrill"],"w":{"q1":{"kr":3},"q2":{"deep":3,"thrill":2},"q3":{"two":3,"long":1},"q4":{"friends":3,"solo":2,"couple":2},"q5":{"twist":3,"open":1},"q6":{"mid00":3}}},{"id":"ode","title":"국제시장","dir":"윤제균","year":2014,"country":"한국","rt":126,"g":"kdrama","region":"kr","gLabel":"한국 드라마 · 감동","one":"아버지의 일생으로 읽는, 우리 세대의 크리스마스 캐럴.","why":"1950년 흥남철수부터 1980년대 이산가족 상봉까지, 덕수 한 사람의 삶을 따라가요. 큰 사건보다 '가족을 위해 무엇이든 하던 평범한 가장'의 마음이 오래 남아요. 부모님과 함께 보면 대화가 길어지는 영화예요.","forWhom":"부모님과 함께 볼 영화를 찾거나, 가슴 시린 감동이 당길 때.","pts":["흥남철수 장면에서 덕수가 막내 동생을 위해 뛰는 이유.","시대가 바뀔 때마다 달라지는 덕수의 직업을 따라가 보세요."],"next":"태극기 휘날리며 — 강제규","snack":"따뜻한 보리차 — 구수하게 마음을 데우는 한 잔","kw":["가족","시대","눈물"],"moods":["tear","deep"],"w":{"q1":{"kr":3},"q2":{"tear":3,"deep":2},"q3":{"two":3,"long":1},"q4":{"family":3,"solo":1},"q5":{"happy":2,"open":2},"q6":{"mid00":3}}},{"id":"cell7","title":"7번방의 선물","dir":"이환경","year":2013,"country":"한국","rt":127,"g":"kdrama","region":"kr","gLabel":"한국 드라마 · 감동 코미디","one":"감옥 7번방에 모인 사람들이 만드는, 웃음과 눈물의 선물.","why":"얼떨결에 교도소에 들어간 아빠 용구와 어린 딸 예승의 이야기예요. 웃음이 끊이지 않다가 마지막엔 눈물보가 되는 전개가 확실해요. 온 가족이 함께 보기 좋은 감동 영화예요.","forWhom":"가족과 둘러앉아 웃다가 함께 울고 싶은 날.","pts":["7번방 식구들이 서로를 가족처럼 챙기게 되는 순간들.","딸 예승이의 순수한 질문 하나하나에 귀 기울여 보세요."],"next":"말아톤 — 정윤철","snack":"달콤한 초코우유 — 아이와 함께 마시기 좋은 한 잔","kw":["감동","가족","코미디"],"moods":["tear","heal"],"w":{"q1":{"kr":3},"q2":{"tear":3,"heal":2},"q3":{"two":3,"long":1},"q4":{"family":3,"friends":1},"q5":{"happy":3},"q6":{"mid00":3}}},{"id":"masquerade","title":"광해, 왕이 된 남자","dir":"추창민","year":2012,"country":"한국","rt":131,"g":"kdrama","region":"kr","gLabel":"한국 사극 · 드라마","one":"왕과 똑같이 생긴 광대가 왕이 되어 버린, 묵직하고도 따뜻한 사극.","why":"독살을 두려워한 광해가 광대 하선을 대신 왕 자리에 앉히며 벌어지는 이야기예요. 이병헌이 두 얼굴을 오가며 긴장과 웃음을 동시에 이끌고, 사극인데도 어렵지 않아요. 배우의 연기와 궁중 정치의 긴장을 함께 느낄 수 있어요.","forWhom":"배우의 연기력과 탄탄한 사극을 좋아한다면.","pts":["하선이 왕의 말투와 걸음을 따라 익히는 과정을 눈여겨보세요.","진짜 왕과 가짜 왕이 번갈아 등장하는 자리, 누가 누구인지."],"next":"변호인 — 양우석","snack":"한과와 따뜻한 대추차 — 궁중의 다과처럼","kw":["사극","연기","이중생활"],"moods":["deep","tear"],"w":{"q1":{"kr":3},"q2":{"deep":3,"tear":2},"q3":{"two":3,"long":1},"q4":{"solo":3,"couple":1},"q5":{"open":2,"twist":1,"happy":1},"q6":{"mid00":3}}},{"id":"attorney","title":"변호인","dir":"양우석","year":2013,"country":"한국","rt":127,"g":"kdrama","region":"kr","gLabel":"한국 드라마 · 법정","one":"돈만 아는 변호사가 사람을 지키기 위해 법정에 서는 이야기.","why":"부산의 세무 변호사 우석이 오랜 세월 들르던 국밥집 아들 진우의 사건을 맡으며 세상과 부딪히기 시작해요. 돈을 좇던 사람이 사람을 믿기 시작하는 변화가 이야기를 끌고 가요. 판결보다 '사람'이 오래 남는 영화예요.","forWhom":"실화에 바탕한 법정 드라마, 묵직한 감동과 통쾌함을 같이 원한다면.","pts":["재판정에서 변호사가 뒤집어 버리는 말 한마디를 기다려 보세요.","돈을 쫓던 사람이 마음을 바꾸는 결정적 장면."],"next":"국제시장 — 윤제균","snack":"따뜻한 국밥 한 그릇 — 극 중 국밥집이 생각나는 온기","kw":["법정","실화","감동"],"moods":["deep","tear"],"w":{"q1":{"kr":3},"q2":{"deep":3,"tear":2},"q3":{"two":3,"long":1},"q4":{"solo":2,"friends":2,"family":1},"q5":{"twist":2,"happy":2},"q6":{"mid00":3}}},{"id":"granny","title":"수상한 그녀","dir":"황동혁","year":2014,"country":"한국","rt":124,"g":"kdrama","region":"kr","gLabel":"한국 코미디 · 감동","one":"70대 할머니가 20대 얼굴로 돌아가 꿈을 다시 꺼내 드는 코미디.","why":"가족에게 치여 살던 오말순 할머니가 사진관에 들렀다가 하루아침에 20대로 돌아가요. 젊은 얼굴로 밴드에 들어가 노래하며 인생을 다시 즐기는 모습이 유쾌하고, 그 안에 깃든 엄마의 마음이 뭉클해요. 가볍게 웃다가 코끝이 찡해지는 영화예요.","forWhom":"온 가족이 부담 없이 웃고 싶거나, 엄마 생각이 나는 날.","pts":["20대 얼굴로 부르는 노래와 무대를 즐겨 보세요.","할머니의 말투와 몸짓이 젊은 얼굴 사이로 슬쩍 드러나는 장면들."],"next":"7번방의 선물 — 이환경","snack":"옥수수 수염차 — 노을 지는 동네 슈퍼 앞에서","kw":["코미디","가족","음악"],"moods":["heal"],"w":{"q1":{"kr":3},"q2":{"heal":3,"tear":1},"q3":{"two":3,"long":1},"q4":{"family":3,"friends":2},"q5":{"happy":3},"q6":{"mid00":3}}},{"id":"marathon","title":"말아톤","dir":"정윤철","year":2005,"country":"한국","rt":117,"g":"kdrama","region":"kr","gLabel":"한국 드라마 · 실화 감동","one":"스무 살 초원이 달리기로 세상과 마주하는, 잔잔한 실화 감동.","why":"자폐 성향이 있는 초원이가 마라톤을 만나 조금씩 세상 밖으로 걸어 나와요. 세상이 정해 둔 기준이 아니라 초원이만의 속도로 달리는 이야기라 마음이 따뜻해져요. 욕심내지 않고 묵묵히 달리는 엄마의 뒷모습이 오래 남아요.","forWhom":"잔잔한 실화 감동과 따뜻한 가족 이야기를 좋아한다면.","pts":["초원이가 달리는 이유를 찾아가는 과정을 지켜보세요.","엄마가 초원이를 대하는 태도가 조금씩 바뀌는 대목."],"next":"7번방의 선물 — 이환경","snack":"초코바 하나 — 달리기 끝에 꺼내 먹을 간식","kw":["실화","가족","성장"],"moods":["tear","heal"],"w":{"q1":{"kr":3},"q2":{"tear":3,"heal":2},"q3":{"two":3,"short":1},"q4":{"family":3,"solo":1},"q5":{"happy":3},"q6":{"mid00":3}}},{"id":"taegukgi","title":"태극기 휘날리며","dir":"강제규","year":2004,"country":"한국","rt":148,"g":"kdrama","region":"kr","gLabel":"한국 드라마 · 전쟁","one":"전쟁 한복판에 던져진 두 형제의 운명을 그린 한국 전쟁 영화의 대표작.","why":"6·25 전쟁에 휩쓸린 형 진태와 동생 진석이 전장에서 서로를 지키려 애써요. 이유 없이 전쟁에 끌려가 버린 한 소년의 선택을 따라가다 보면, 우리가 아는 역사가 사람의 이야기로 다가와요. 전쟁 장면의 스케일만큼 형제의 마음이 크게 남아요.","forWhom":"큰 스케일의 전쟁 영화와 짙은 형제애를 한 번에 느끼고 싶다면.","pts":["형이 동생을 학교로 돌려보내려는 이유에 주목해 보세요.","전쟁이 길어질수록 엇갈리는 두 형제의 선택."],"next":"국제시장 — 윤제균","snack":"따뜻한 군고구마 — 전장의 추위를 잊게 하는 한 입","kw":["전쟁","형제애","눈물"],"moods":["tear","thrill"],"w":{"q1":{"kr":3},"q2":{"tear":3,"thrill":2},"q3":{"long":3,"two":2},"q4":{"family":2,"solo":2,"friends":1},"q5":{"open":2,"happy":1},"q6":{"mid00":3}}},{"id":"memories","title":"살인의 추억","dir":"봉준호","year":2003,"country":"한국","rt":131,"g":"kthrill","region":"kr","gLabel":"한국 스릴러 · 범죄","one":"화성 연쇄살인사건을 쫓는 형사들의 초상, 한국 범죄 스릴러의 기준점.","why":"1986년 경기도 화성에서 벌어진 연쇄살인사건을 시골 형사 두만과 서울 형사 태윤이 쫓아요. 범인을 잡지 못한 채 점점 지쳐 가는 사람들의 얼굴이 사건만큼이나 선명해요. 끝까지 범인을 잡지 못한다는 사실이 오래 여운을 남겨요.","forWhom":"실화 기반의 묵직한 범죄 스릴러와 열린 결말을 좋아한다면.","pts":["비 오는 밤, 빨간 옷을 입은 여자를 단서로 사건을 따라가 보세요.","두 형사의 수사 방식이 정면으로 부딪히는 장면."],"next":"추격자 — 나홍진","snack":"캔커피 한 잔 — 밤샘 수사 팀의 책상 위에 있을 법한","kw":["실화","연쇄살인","여운"],"moods":["thrill","deep"],"w":{"q1":{"kr":3},"q2":{"thrill":3,"deep":2},"q3":{"two":3,"long":1},"q4":{"solo":2,"friends":2,"family":1},"q5":{"open":3,"twist":1},"q6":{"mid00":3}}},{"id":"oldboy","title":"올드보이","dir":"박찬욱","year":2003,"country":"한국","rt":120,"g":"kthrill","region":"kr","gLabel":"한국 스릴러 · 복수","one":"15년간 갇혔다 풀려난 남자의 복수, 한 번 보면 잊히지 않는 충격.","why":"이유도 모른 채 15년을 감금당했던 대수는 풀려난 뒤 자신을 가둔 사람을 찾아 나서요. 복수극처럼 달리다가 마지막에 밝혀지는 진실이 통째로 시선을 뒤집어요. 박찬욱 감독 특유의 세밀한 화면과 몰아치는 전개가 압도적이에요.","forWhom":"강렬한 복수극과 예측할 수 없는 반전을 원한다면. (폭력적 장면에 주의)","pts":["복도에서 망치 하나로 싸우는 원테이크 액션 장면.","마지막 진실을 알게 된 뒤 다시 생각해 볼 장면들."],"next":"신세계 — 박훈정","snack":"얼음 가득한 위스키 — 대수처럼 오래 묵은 서늘함","kw":["복수","반전","강렬함"],"moods":["thrill","deep"],"w":{"q1":{"kr":3},"q2":{"thrill":3,"deep":2},"q3":{"two":3,"short":1},"q4":{"solo":3,"friends":1},"q5":{"twist":3,"open":1},"q6":{"mid00":3}}},{"id":"newworld","title":"신세계","dir":"박훈정","year":2013,"country":"한국","rt":134,"g":"kthrill","region":"kr","gLabel":"한국 범죄 · 느와르","one":"조직에 깊이 스며든 경찰, 어느 쪽이 진짜 자기인지 묻는 느와르.","why":"대기업과 다름없는 범죄 조직에 비밀 요원으로 들어간 자성은 시간이 갈수록 조직과 가까워져요. 의리와 배신 사이에서 흔들리는 남자들의 얼굴을 배우들의 명연으로 그려요. 차갑고 소름 돋는 결말이 이 영화를 느와르의 명작으로 기억하게 해요.","forWhom":"거친 남성 서사와 배우들의 명연, 느와르를 좋아한다면.","pts":["조직 2인자 정청과 자성이 어깨를 맞대는 장면들.","조직에서 커 갈수록 달라지는 자성의 옷과 표정."],"next":"올드보이 — 박찬욱","snack":"진한 아메리카노 — 긴장을 깨우는 쓴맛","kw":["느와르","의리","반전"],"moods":["thrill","deep"],"w":{"q1":{"kr":3},"q2":{"thrill":3,"deep":1},"q3":{"two":3,"long":1},"q4":{"friends":3,"solo":2},"q5":{"twist":3,"open":1},"q6":{"mid00":3}}},{"id":"outlaws","title":"범죄도시","dir":"강윤성","year":2017,"country":"한국","rt":121,"g":"kthrill","region":"kr","gLabel":"한국 액션 · 범죄","one":"주먹 하나로 조폭을 소탕하는 괴물 형사, 오락처럼 시원한 액션.","why":"금천서의 괴물 형사 마석도가 조폭 두목 장첸을 쫓는 이야기예요. 과장된 만큼 짜릿한 액션과 통쾌한 '사이다' 대사가 쉴 틈 없이 쏟아져요. 머리 비우고 스트레스 풀고 싶은 날 최고의 선택이에요.","forWhom":"통쾌한 액션과 시원한 사이다 한 방이 당길 때.","pts":["마석도의 크고 단순한 주먹이 만들어 내는 액션 리듬.","장첸의 서늘한 등장과 끝까지 몰아붙이는 추격."],"next":"부산행 — 연상호","snack":"치킨 한 마리 — 주말 밤 최고의 조합","kw":["액션","사이다","조폭"],"moods":["thrill"],"w":{"q1":{"kr":3},"q2":{"thrill":3,"heal":1},"q3":{"two":3,"long":1},"q4":{"friends":3,"solo":2},"q5":{"twist":3,"happy":1},"q6":{"mid00":3}}},{"id":"trainbusan","title":"부산행","dir":"연상호","year":2016,"country":"한국","rt":118,"g":"kthrill","region":"kr","gLabel":"한국 액션 · 좀비 스릴러","one":"서울발 부산행 KTX 안에서 벌어지는 좀비로부터의 생존기.","why":"딸의 생일을 맞아 부산으로 향하던 아빠와 승객들이 좀비가 든 기차에서 살아남으려 아슬아슬하게 달려요. KTX라는 좁은 공간을 활용한 액션과 긴박감이 대단하고, 끝까지 사람 냄새가 짙어요. 스릴과 감동을 동시에 잡는 좀비 영화예요.","forWhom":"심장 조이는 스릴과 짠한 감동을 한 번에 원한다면.","pts":["역을 옮겨 다니며 좁아지는 생존 공간을 눈여겨보세요.","끝까지 사람을 지키는 아빠의 선택."],"next":"범죄도시 — 강윤성","snack":"따뜻한 컵라면 — 기차 안에서 생각나는 그 맛","kw":["좀비","생존","감동"],"moods":["thrill","tear"],"w":{"q1":{"kr":3},"q2":{"thrill":3,"tear":2},"q3":{"two":3,"short":1},"q4":{"friends":3,"solo":2,"couple":1},"q5":{"open":2,"twist":1},"q6":{"mid00":3}}},{"id":"chaser","title":"추격자","dir":"나홍진","year":2008,"country":"한국","rt":123,"g":"kthrill","region":"kr","gLabel":"한국 스릴러 · 추격","one":"연쇄살인범을 먼저 붙잡았는데, 아무것도 할 수 없는 추격전.","why":"출장마사지소 사장 중호는 마지막으로 나간 여자가 사라지자 유력한 남자를 쫓아요. 범인을 알아도 증거가 없어 놓아줘야 하는 답답함이 계속 긴장을 밀어붙여요. 빗속을 질주하는 거친 카메라와 결말의 묵직함이 오래 남아요.","forWhom":"숨 막히는 실시간 추격전과 거친 범죄 스릴러를 원한다면.","pts":["중호와 영민이 골목에서 처음 마주치는 장면.","증거도 목격자도 없는 범인을 쫓는 답답한 속도감."],"next":"살인의 추억 — 봉준호","snack":"얼음 넣은 캔콜라 — 달리는 동안 단숨에","kw":["추격","연쇄살인","긴장감"],"moods":["thrill"],"w":{"q1":{"kr":3},"q2":{"thrill":3,"deep":1},"q3":{"two":3,"long":1},"q4":{"solo":3,"friends":1},"q5":{"open":3,"twist":1},"q6":{"mid00":3}}},{"id":"shiri","title":"쉬리","dir":"강제규","year":1999,"country":"한국","rt":125,"g":"kthrill","region":"kr","gLabel":"한국 액션 · 첩보","one":"한국형 블록버스터의 시작을 알린, 파격적 스케일의 첩보 액션.","why":"남한을 향해 움직이는 북한 특수부대와 이를 막으려는 요원들의 추격전이에요. 폭발과 총격전이 쉴 틈 없이 이어지고, 요원 중원과 결혼을 앞둔 명현의 사랑이 긴장 속에 놓여요. 1999년에 이걸 찍었다고? 싶을 만큼 야심 찬 스케일이 놀라워요.","forWhom":"한국 영화가 이 정도였나 싶은 90년대 대작 액션을 보고 싶다면.","pts":["도심에서 벌어지는 추격과 총격전의 스케일.","적과 아군을 가르는 순간, 누가 '쉬리'인지 함께 추리해 보세요."],"next":"서울의 봄 — 김성수","snack":"따뜻한 캔커피 — 밤샘 작전실의 한 잔","kw":["첩보","액션","클래식"],"moods":["thrill"],"w":{"q1":{"kr":3},"q2":{"thrill":3,"love":1},"q3":{"two":3,"long":1},"q4":{"friends":3,"solo":2},"q5":{"twist":3,"open":1},"q6":{"classic":3}}},{"id":"seoulspring","title":"서울의 봄","dir":"김성수","year":2023,"country":"한국","rt":141,"g":"kthrill","region":"kr","gLabel":"한국 스릴러 · 정치","one":"1979년 겨울, 열두 시간의 쿠데타를 막으려 한 사람들의 기록.","why":"12·12 군사 반란을 막으려는 수경사와 반란군의 팽팽한 기싸움이 실시간처럼 그려져요. 총 한 발 쏘지 않고도 손에 땀을 쥐게 하는 심리전이 대단하고, 역사가 어렵지 않게 다가와요. '그때 그들이 서 있었다면' 하고 오래 되묻게 되는 영화예요.","forWhom":"역사가 생생한 정치 스릴러, 밀도 높은 심리전을 좋아한다면.","pts":["전화 한 통, 보고 한 줄로 갈리는 사람들의 선택.","반란군과 수경사가 번갈아 비치는 편집의 리듬."],"next":"변호인 — 양우석","snack":"뜨거운 생강차 — 얼어붙은 밤을 녹이는 온기","kw":["역사","쿠데타","긴장감"],"moods":["thrill","deep"],"w":{"q1":{"kr":3},"q2":{"thrill":3,"deep":2},"q3":{"long":3,"two":2},"q4":{"solo":2,"friends":2,"family":1},"q5":{"open":2,"twist":2},"q6":{"new":3}}},{"id":"interstellar","title":"인터스텔라","dir":"크리스토퍼 놀란","year":2014,"country":"미국·영국","rt":169,"g":"hwood","region":"hw","gLabel":"할리우드 SF · 우주","one":"우주로 떠난 아빠가 약속한 시간 너머로 딸을 만나러 가는 이야기.","why":"황폐해진 지구를 떠나 인류의 새 터전을 찾아가는 우주 탐사대의 여정이에요. 블랙홀 너머의 시간과 중력 이야기가 어렵기만 하지 않게, 아빠와 딸의 약속에 기대어 펼쳐져요. 웅장한 우주 장면과 음악을 큰 화면으로 느끼고 싶은 영화예요.","forWhom":"우주와 과학, 그리고 부성애 서사를 한꺼번에 느끼고 싶다면.","pts":["'1시간이 7년'이 되는 행성에서의 시간 계산.","책장 뒤로 전해지는 아빠의 메시지를 주의 깊게 보세요."],"next":"인셉션 — 크리스토퍼 놀란","snack":"따뜻한 핫초코 — 우주선 안에서 생각나는 온기","kw":["우주","시간","부성애"],"moods":["deep","tear"],"w":{"q1":{"hw":3},"q2":{"deep":3,"tear":2},"q3":{"long":3,"two":1},"q4":{"solo":3,"family":2,"couple":1},"q5":{"open":2,"happy":2},"q6":{"mid00":3}}},{"id":"inception","title":"인셉션","dir":"크리스토퍼 놀란","year":2010,"country":"미국·영국","rt":148,"g":"hwood","region":"hw","gLabel":"할리우드 SF · 액션","one":"남의 꿈에 들어가 생각을 심어라, 겹겹의 꿈을 뚫는 두뇌 액션.","why":"타인의 꿈속에 들어가 아이디어를 훔치는 도둑 코브가 '생각을 심는' 마지막 임무를 맡아요. 꿈속의 꿈속으로 들어갈수록 무너지는 도시와 중력이 뒤집히는 액션이 압도적이에요. 엔딩의 팽이가 결국 멈췄는지, 보고 나서 꼭 한 번 더 생각하게 돼요.","forWhom":"복잡한 이야기와 화려한 상상력을 함께 즐기고 싶다면.","pts":["꿈의 층마다 달라지는 규칙과 시간을 따라가 보세요.","마지막 팽이 장면, 끊기기 직전의 순간을 놓치지 마세요."],"next":"매트릭스 — 라나·릴리 워쇼스키","snack":"아이스 커피 한 잔 — 꿈과 현실을 깨우는 쓴맛","kw":["꿈","잠입","반전"],"moods":["thrill","deep"],"w":{"q1":{"hw":3},"q2":{"thrill":3,"deep":2},"q3":{"long":3,"two":2},"q4":{"friends":3,"couple":2,"solo":1},"q5":{"twist":3,"open":1},"q6":{"mid00":3}}},{"id":"matrix","title":"매트릭스","dir":"라나·릴리 워쇼스키","year":1999,"country":"미국","rt":136,"g":"hwood","region":"hw","gLabel":"할리우드 SF · 사이버펑크","one":"당신이 사는 세상이 사실은 프로그램이라면? 사이버펑크의 전설.","why":"평범한 회사원 네오가 토끼굴에 빠지듯 진실을 만나고, 가상현실 '매트릭스'의 진짜 얼굴을 알게 돼요. 빨간 약과 파란 약, 벽을 타고 흐르는 총탄 장면은 한 시대의 상징이 됐어요. 생각할 거리와 쿨한 액션이 20년이 지나도 쌉니다.","forWhom":"세계관 있는 SF와 스타일리시한 액션을 좋아한다면.","pts":["빨간 약과 파란 약, 네오가 미래를 고르는 장면.","느려진 총탄 사이로 몸을 젖히는 액션."],"next":"인셉션 — 크리스토퍼 놀란","snack":"차가운 콜라 — 검은 코트와 어울리는 청량함","kw":["가상현실","SF","클래식"],"moods":["thrill","deep"],"w":{"q1":{"hw":3},"q2":{"thrill":3,"deep":2},"q3":{"long":3,"two":2},"q4":{"solo":3,"friends":1},"q5":{"twist":3,"open":1},"q6":{"classic":3}}},{"id":"jurassic","title":"쥬라기 공원","dir":"스티븐 스필버그","year":1993,"country":"미국","rt":127,"g":"hwood","region":"hw","gLabel":"할리우드 모험 · SF","one":"공룡이 다시 걷기 시작한 날, 모든 것이 무너지기 시작했다.","why":"유전자로 되살린 공룡들을 보러 간 가족과 과학자들이 공원이 통제 불능에 빠지며 생존을 건 탈출을 시작해요. 공룡이 처음 화면에 등장하는 순간의 경이감은 지금 봐도 짜릿하고, 아이부터 어른까지 함께 빠져들어요. '볼거리'가 무엇인지 제대로 보여 준 영화예요.","forWhom":"온 가족이 손에 땀을 쥐고 볼 모험 영화를 찾는다면.","pts":["자동차 속 티라노사우루스와의 첫 조우 장면.","물잔의 물결이 먼저 알려 주는 무언가의 등장."],"next":"반지의 제왕: 반지 원정대 — 피터 잭슨","snack":"버터 팝콘 한 통 — 처음 극장에서 맛본 그 스릴","kw":["공룡","모험","스필버그"],"moods":["thrill","heal"],"w":{"q1":{"hw":3},"q2":{"thrill":3,"heal":1,"deep":1},"q3":{"two":3,"long":1},"q4":{"family":3,"friends":2},"q5":{"happy":2,"twist":1,"open":1},"q6":{"classic":3}}},{"id":"lotr","title":"반지의 제왕: 반지 원정대","dir":"피터 잭슨","year":2001,"country":"뉴질랜드·미국","rt":178,"g":"hwood","region":"hw","gLabel":"판타지 · 대서사","one":"평범한 호빗이 세상의 운명을 짊어지고 모험을 떠나는 판타지의 정점.","why":"어둠의 군주가 찾는 절대 반지를 우연히 손에 넣은 호빗 프로도가, 반지를 파괴할 원정대에 합류해요. 샤이어의 초록 언덕부터 모르도르까지, 뉴질랜드의 대자연을 그대로 담은 영상이 숨이 막혀요. 우정과 용기의 서사가 세 시간을 훌쩍 지나가게 해요.","forWhom":"오래 기억에 남는 대서사 판타지에 푹 빠지고 싶다면.","pts":["샤이어의 평화로운 아침이 이후 여정과 대비되는 이유.","원정대 아홉 명이 각자 맡은 역할을 지켜보세요."],"next":"해리 포터와 마법사의 돌 — 크리스 콜럼버스","snack":"따뜻한 애플 사이다 — 호빗의 두 번째 아침처럼","kw":["판타지","원정대","대서사"],"moods":["deep","thrill"],"w":{"q1":{"hw":3},"q2":{"thrill":3,"deep":2,"heal":1},"q3":{"long":3,"two":1},"q4":{"friends":3,"solo":2,"family":1},"q5":{"happy":2,"open":2},"q6":{"mid00":3}}},{"id":"potter","title":"해리 포터와 마법사의 돌","dir":"크리스 콜럼버스","year":2001,"country":"미국·영국","rt":152,"g":"hwood","region":"hw","gLabel":"판타지 · 성장","one":"계단 밑 벽장의 소년이 마법학교 초대장을 받는 순간, 전설의 시작.","why":"이모 집 벽장에서 살던 해리는 열한 살 생일에 호그와트 마법학교 초대장을 받아요. 9와 4분의 3 승강장, 마법 지팡이, 움직이는 초상화까지 신기한 것들이 끊이지 않아요. 처음 보는 사람도, 몇 번을 본 사람도 기분이 좋아지는 마법 같은 영화예요.","forWhom":"가족과 함께 편안하게, 기분 좋은 상상 속으로 떠나고 싶다면.","pts":["호그와트 대강당에 도착한 아이들의 표정.","해리가 처음으로 마법 지팡이를 고르는 장면."],"next":"반지의 제왕: 반지 원정대 — 피터 잭슨","snack":"버터스카치 사탕 — 마법 세계의 달콤함","kw":["마법","학교","성장"],"moods":["heal"],"w":{"q1":{"hw":3},"q2":{"heal":3,"deep":1,"thrill":1},"q3":{"long":3,"two":1},"q4":{"family":3,"friends":2,"solo":1},"q5":{"happy":3,"twist":1},"q6":{"mid00":3}}},{"id":"dune","title":"듄","dir":"드니 빌뇌브","year":2021,"country":"미국","rt":155,"g":"hwood","region":"hw","gLabel":"할리우드 SF · 대서사","one":"사막 행성 아라키스, 우주의 운명을 쥔 소년이 눈을 뜬다.","why":"우주에서 가장 귀한 '스파이스'가 나는 사막 행성 아라키스에 귀족 가문 아트레이데스가 파견돼요. 거대한 모래벌레와 사막의 풍경, 압도적인 음악과 영상이 보는 내내 숨을 멎게 해요. 원작을 몰라도 '우주 대서사'의 시작을 충분히 느낄 수 있어요.","forWhom":"영상미와 웅장한 스케일의 SF 대서사를 좋아한다면.","pts":["모래를 밟으면 들리는 모래벌레의 신호.","사막의 색과 소리로만 그려지는 아라키스의 위험."],"next":"인터스텔라 — 크리스토퍼 놀란","snack":"매운 향신료 라떼 — 스파이스처럼 매콤한 한 잔","kw":["사막","SF대서사","영상미"],"moods":["deep","thrill"],"w":{"q1":{"hw":3},"q2":{"thrill":2,"deep":3},"q3":{"long":3,"two":1},"q4":{"solo":3,"friends":1},"q5":{"open":3,"twist":1},"q6":{"new":3}}},{"id":"topgun","title":"탑건: 매버릭","dir":"조셉 코신스키","year":2022,"country":"미국","rt":130,"g":"hwood","region":"hw","gLabel":"할리우드 액션 · 항공","one":"36년 만에 돌아온 탑건, 하늘을 뚫는 전투기 액션의 정점.","why":"초음속 훈련의 전설 매버릭이 제자들을 이끌고 불가능한 임무에 도전해요. 실제 전투기에 오른 배우들의 표정과 하늘을 가르는 카메라워크가 그대로 손에 잡혀요. '영화관으로 돌아오자'는 말이 가장 잘 어울렸던 영화예요.","forWhom":"속이 뻥 뚫리는 스케일과 짜릿한 액션을 원한다면.","pts":["2분 안에 완료해야 하는 훈련 코스의 긴장감.","매버릭과 루스터, 세대를 잇는 조종사의 이야기."],"next":"쥬라기 공원 — 스티븐 스필버그","snack":"나초와 콜라 — 극장 액션의 정석 조합","kw":["항공","액션","속시원함"],"moods":["thrill","heal"],"w":{"q1":{"hw":3},"q2":{"thrill":3,"heal":1},"q3":{"two":3,"long":1},"q4":{"friends":3,"family":2,"solo":1},"q5":{"happy":3,"twist":1},"q6":{"new":3}}},{"id":"lalaland","title":"라라랜드","dir":"데이미언 셔젤","year":2016,"country":"미국","rt":128,"g":"romance","region":"hw","gLabel":"로맨스 · 뮤지컬","one":"별이 총총한 LA에서 꿈과 사랑 사이를 춤추는 뮤지컬.","why":"재즈 피아니스트를 꿈꾸는 세바스찬과 배우를 꿈꾸는 미아가 LA에서 만나 사랑에 빠져요. 화려한 색감과 노래, 춤이 꿈속 같은 장면을 만들고, '꿈을 좇는 것'과 '곁에 있는 것' 사이의 이야기가 가슴을 울려요. 엔딩의 '만약에' 장면은 두고두고 회자돼요.","forWhom":"음악과 색감이 예쁜 로맨스를 좋아하거나, 꿈과 사랑 사이에서 고민 중이라면.","pts":["고속도로에서 시작되는 'Another Day of Sun' 오프닝.","마지막 피아노 앞에서 다시 그려지는 '만약에'의 시간."],"next":"어바웃 타임 — 리처드 커티스","snack":"솔티드 캐러멜 팝콘 — 달고 짠 인생의 맛","kw":["뮤지컬","꿈","이별"],"moods":["love","heal"],"w":{"q1":{"hw":3},"q2":{"love":3,"heal":2,"tear":1},"q3":{"two":3,"long":1},"q4":{"couple":3,"solo":2,"friends":1},"q5":{"open":3,"happy":1},"q6":{"mid00":3}}},{"id":"abouttime","title":"어바웃 타임","dir":"리처드 커티스","year":2013,"country":"영국","rt":123,"g":"romance","region":"eu","gLabel":"로맨스 · 타임슬립","one":"시간을 되돌릴 수 있는 남자가 배우는, 사랑의 진짜 사용법.","why":"21살 생일에 아버지가 '우리 가문 남자는 과거로 돌아갈 수 있다'고 알려 주며 이야기가 시작돼요. 다른 사람을 위해 시간을 쓰는 일이 얼마나 소중한지, 유쾌한 에피소드 속에 차곡차곡 담겨요. 사랑하는 사람과 함께 보면 더 좋은 영화예요.","forWhom":"달달한 로맨스에 잔잔한 인생의 위로까지 챙기고 싶다면.","pts":["비 오는 날 결혼식과 아버지와의 마지막 산책을 눈여겨보세요.","시간을 되돌릴수록 더 소중해지는 '오늘'의 이유."],"next":"노팅힐 — 로저 미첼","snack":"따뜻한 얼그레이 — 영국식 오후에 어울리는 한 잔","kw":["타임슬립","로맨스","인생"],"moods":["love","heal"],"w":{"q1":{"eu":3},"q2":{"love":3,"heal":2,"tear":1},"q3":{"two":3,"long":1},"q4":{"couple":3,"family":2,"friends":1},"q5":{"happy":3,"open":1},"q6":{"mid00":3}}},{"id":"nottinghill","title":"노팅힐","dir":"로저 미첼","year":1999,"country":"영국","rt":124,"g":"romance","region":"eu","gLabel":"로맨스 · 로코","one":"세계 최고의 스타와 동네 책방 주인이 만나면? 런던의 로맨틱 코미디.","why":"노팅힐의 작은 여행 서점을 운영하는 윌리엄이 우연히 세계적인 배우 안나와 만나며 이야기가 시작돼요. 어색한 만남과 엉뚱한 대화가 귀엽고, 런던의 사계절이 그대로 느껴져요. '저 사람이 영화배우라니' 싶은 사랑의 설렘이 오래 남는 고전 로코예요.","forWhom":"로맨틱 코미디를 좋아하거나, 90년대 영국 감성을 좋아한다면.","pts":["문을 두드리며 건네는 '저 사람은 누구였을까'의 대화.","계절이 바뀔 때마다 달라지는 노팅힐 거리의 색."],"next":"어바웃 타임 — 리처드 커티스","snack":"따뜻한 밀크티와 스콘 — 영국식 오후의 정석","kw":["로코","런던","설렘"],"moods":["love","heal"],"w":{"q1":{"eu":3},"q2":{"love":3,"heal":2},"q3":{"two":3,"long":1},"q4":{"couple":3,"solo":1},"q5":{"happy":3},"q6":{"classic":3}}},{"id":"beforesunrise","title":"비포 선라이즈","dir":"리처드 링클레이터","year":1995,"country":"미국","rt":101,"g":"romance","region":"hw","gLabel":"로맨스 · 대화","one":"기차에서 만난 두 사람이 비엔나에서 하룻밤을 함께 걷는 이야기.","why":"유럽 여행 중 기차에서 만난 제시와 셀린이 비엔나에서 내려 일몰부터 일출까지 이야기를 나눠요. 그냥 걷고 대화하는 것뿐인데, 서로를 알아 가는 설렘이 대화 하나하나에 배어 있어요. 사랑의 시작이 얼마나 반짝이는지 느끼게 해 주는 영화예요.","forWhom":"대화가 좋은 로맨스, 잔잔한 감성의 미니멀한 영화를 좋아한다면.","pts":["비밀 없는 대화를 하기로 약속한 두 사람의 첫 대화.","일출 후 헤어지는 기차역 장면."],"next":"화양연화 — 왕가위","snack":"달지 않은 캔커피 — 밤새 걷는 비엔나에서","kw":["하룻밤","대화","설렘"],"moods":["love","deep"],"w":{"q1":{"hw":3},"q2":{"love":3,"deep":2},"q3":{"short":3,"two":2},"q4":{"couple":2,"solo":2},"q5":{"open":3,"happy":1},"q6":{"classic":3}}},{"id":"titanic","title":"타이타닉","dir":"제임스 카메론","year":1997,"country":"미국","rt":194,"g":"romance","region":"hw","gLabel":"로맨스 · 재난","one":"영원히 가라앉지 않을 사랑을 실은 호화 여객선, 재난 로맨스의 전설.","why":"최초 항해에 오른 거대 여객선 타이타닉에서, 가난한 화가 잭과 상류층 로즈가 신분을 초월해 사랑에 빠져요. 배가 빙산과 부딪힌 뒤의 공포와, 끝까지 남아 있는 사람의 선택이 가슴을 저며요. 사랑 이야기와 초대형 재난 영화를 한꺼번에 느낄 수 있어요.","forWhom":"눈물과 웅장한 스케일을 함께 원하는 고전 로맨스를 찾는다면.","pts":["뱃머리에서 두 팔을 벌리는 장면, 이 장면이 왜 상징이 됐는지.","오케스트라가 끝까지 연주를 이어 가는 순간."],"next":"이터널 선샤인 — 미셸 공드리","snack":"크래커와 레몬차 — 선실의 오후처럼","kw":["재난","사랑","클래식"],"moods":["love","tear"],"w":{"q1":{"hw":3},"q2":{"tear":3,"love":2,"thrill":1},"q3":{"long":3,"two":1},"q4":{"couple":3,"family":1,"solo":1},"q5":{"open":2,"happy":2},"q6":{"classic":3}}},{"id":"eternal","title":"이터널 선샤인","dir":"미셸 공드리","year":2004,"country":"미국","rt":108,"g":"romance","region":"hw","gLabel":"로맨스 · SF","one":"기억을 지우는 치료를 받아도, 너를 다시 사랑하게 될까?","why":"헤어지기로 한 조엘과 클레멘타인이 서로의 기억을 지우는 치료를 받아요. 기억이 하나씩 사라지는 동안에도 두 사람이 다시 마음을 열어 가는 모습이 아프고 아름다워요. 사랑을 잊고 싶은 날, 오히려 더 생각나게 하는 영화예요.","forWhom":"독특한 설정의 로맨스와 마음이 뭉클해지는 이야기를 좋아한다면.","pts":["지워지는 기억 속에서도 조엘이 클레멘타인을 피하는 이유.","머리카락 색이 바뀌는 약속의 장면."],"next":"비포 선라이즈 — 리처드 링클레이터","snack":"달콤한 핫초코 — 지워지지 않는 그 맛","kw":["기억","SF로맨스","여운"],"moods":["love","tear","deep"],"w":{"q1":{"hw":3},"q2":{"love":3,"deep":2,"tear":2},"q3":{"two":3,"short":1},"q4":{"solo":3,"couple":2},"q5":{"open":3,"twist":1},"q6":{"mid00":3}}},{"id":"classic","title":"클래식","dir":"곽재용","year":2003,"country":"한국","rt":132,"g":"romance","region":"kr","gLabel":"한국 멜로 · 첫사랑","one":"엄마의 첫사랑을 따라가면 딸의 사랑이 보인다, 한국 멜로의 클래식.","why":"지혜가 우연히 발견한 엄마의 비밀 상자 속에서 1968년의 첫사랑이 펼쳐져요. 딸의 현재와 엄마의 과거가 번갈아 흐르며 사랑의 모양을 겹쳐 보여 줘요. 비 오는 날의 분위기와 OST가 오래 사랑받는 이유예요.","forWhom":"순수한 첫사랑 멜로와 잔잔한 옛날 감성을 좋아한다면.","pts":["엄마의 편지와 딸의 이야기를 나란히 놓고 보는 재미.","비 오는 날 우산 아래에서 이어지는 두 세대의 장면."],"next":"8월의 크리스마스 — 허진호","snack":"따뜻한 캐모마일 차 — 비 오는 날 창가에서","kw":["멜로","첫사랑","두 세대"],"moods":["love","tear"],"w":{"q1":{"kr":3},"q2":{"love":3,"tear":2},"q3":{"two":3,"long":1},"q4":{"couple":3,"solo":2,"friends":1},"q5":{"open":2,"happy":2},"q6":{"mid00":3}}},{"id":"august","title":"8월의 크리스마스","dir":"허진호","year":1998,"country":"한국","rt":97,"g":"romance","region":"kr","gLabel":"한국 멜로 · 여운","one":"사진관 주인 정원의 마지막 여름, 담담해서 더 슬픈 사랑.","why":"서른이 넘은 사진관 주인 정원과 주차 단속원 다림이의 짧은 만남을 여름의 빛과 소리로 담아요. 미루고 아껴 두는 말들이 무엇을 남기는지, 조용한 장면들이 오래 마음에 남아요. 큰 사건 없이도 가슴이 저려 오는 한국 멜로의 고전이에요.","forWhom":"잔잔하고 여운 깊은 멜로, 90년대 서울의 여름이 그리운 날.","pts":["사진관 유리창에 비친 빛과 사람들의 얼굴.","정원이 여름마다 사진을 찍어 두는 이유를 생각해 보세요."],"next":"클래식 — 곽재용","snack":"시원한 팥빙수 — 여름 사진관 앞에서","kw":["멜로","여운","1990년대"],"moods":["love","tear"],"w":{"q1":{"kr":3},"q2":{"love":3,"tear":2,"deep":1},"q3":{"short":3,"two":2},"q4":{"solo":3,"couple":2},"q5":{"open":3,"happy":1},"q6":{"classic":3}}},{"id":"ikiru","title":"인생","dir":"구로사와 아키라","year":1952,"country":"일본","rt":143,"g":"asia","region":"asia","gLabel":"일본 명작 · 삶","one":"곧 죽는다는 걸 알게 된 노인의 마지막 열정, 살아 있다는 것의 의미.","why":"시청 공무원 와타나베가 위암 선고를 받고, 남은 시간을 어떻게 쓸지 고민하다 아이들의 놀이터를 만들기 시작해요. 유쾌하다가도 뼈아픈 장면들이 이어지고, 엔딩의 스윙 장면은 영화사에 남은 명장면이에요. '어떻게 살 것인가'를 묻고 싶은 날 잘 맞아요.","forWhom":"삶의 의미를 곱씹고 싶거나, 구로사와 아키라의 명작을 처음 만날 때.","pts":["와타나베가 '무엇을 위해 일해 왔는지' 스스로에게 묻는 장면.","눈 내리는 밤, 그가 만든 공원에 모인 사람들."],"next":"퍼펙트 데이즈 — 빔 벤더스","snack":"따뜻한 녹차 한 잔 — 오래 곱씹는 여운과 함께","kw":["삶","명작","클래식"],"moods":["deep","tear"],"w":{"q1":{"asia":3},"q2":{"deep":3,"tear":2},"q3":{"long":3,"two":2},"q4":{"solo":3,"friends":1},"q5":{"open":3,"twist":1},"q6":{"classic":3}}},{"id":"concubine","title":"패왕별희","dir":"천카이거","year":1993,"country":"중국·홍콩","rt":171,"g":"asia","region":"asia","gLabel":"중화권 드라마 · 시대","one":"무대 위 '우희'와 '우왕'으로 살아간 두 배우의 반세기.","why":"1924년부터 격변의 시대를 지나며 경극 배우가 된 두 소년의 우정과 배신, 예술을 향한 집착이 겹쳐져요. 아름다운 의상과 무대가 화려하게 펼쳐지고, 시대가 바뀌어도 무대를 떠나지 못하는 두 사람의 이야기가 깊은 여운을 남겨요. 칸 황금종려상을 받은 대서사예요.","forWhom":"격변의 역사와 예술, 두 사람의 우정을 다룬 묵직한 명작을 원한다면.","pts":["경극 무대 위의 분장과 동작, 영상의 붉은 색감.","세월이 지나도 변하지 않는 한 사람의 고집."],"next":"인생 — 구로사와 아키라","snack":"향긋한 국화차 — 오래 우린 꽃처럼","kw":["경극","시대","명작"],"moods":["deep","tear"],"w":{"q1":{"asia":3},"q2":{"deep":3,"tear":3},"q3":{"long":3,"two":1},"q4":{"solo":2,"friends":2},"q5":{"open":2,"happy":1},"q6":{"classic":3}}},{"id":"chungking","title":"중경삼림","dir":"왕가위","year":1994,"country":"홍콩","rt":102,"g":"asia","region":"asia","gLabel":"홍콩 로맨스 · 도시","one":"홍콩의 밤, 쓸쓸한 두 남자의 사랑을 흔들리는 카메라에 담은 영화.","why":"실연당한 경찰 두 사람과 그들 곁을 스쳐 지나가는 두 여자의 이야기가 두 편의 단편처럼 이어져요. 빠른 편집과 몽환적인 음악, 노란 불빛의 거리가 어우러져 홍콩이라는 도시의 밤기를 그대로 담았어요. 도시의 밤 분위기를 좋아한다면 금세 빠져들어요.","forWhom":"감성적인 도시 영화, 홍콩의 밤 분위기를 좋아한다면.","pts":["패스트푸드 가게에서 흐르는 노래 'California Dreamin'.","흔들리는 카메라와 노란 불빛이 만드는 밤의 리듬."],"next":"화양연화 — 왕가위","snack":"오렌지 소다 한 병 — 탄산처럼 톡 터지는 설렘","kw":["홍콩","도시","감성"],"moods":["love","heal"],"w":{"q1":{"asia":3},"q2":{"love":3,"heal":2,"deep":1},"q3":{"short":3,"two":2},"q4":{"couple":3,"solo":2},"q5":{"open":3},"q6":{"classic":3}}},{"id":"moodforlove","title":"화양연화","dir":"왕가위","year":2000,"country":"홍콩","rt":98,"g":"asia","region":"asia","gLabel":"홍콩 로맨스 · 멜로","one":"가까워질수록 더 멀어지는 두 사람, 말하지 않아 더 아름다운 사랑.","why":"같은 아파트 이웃이 된 주와 리가 각자의 배우자에 대한 상처를 나누며 가까워져요. 그러나 두 사람은 끝내 선을 넘지 않고, 그 절제가 오히려 더 애틋하게 다가와요. 붉은 조명과 몸에 감기는 치파오, 영상미만으로도 마음이 빼앗겨요.","forWhom":"절제된 멜로와 아름다운 영상미를 좋아한다면.","pts":["골목길에서 스치듯 마주 보는 두 사람의 시선.","앙코르와트의 폐허에 남겨진 비밀."],"next":"중경삼림 — 왕가위","snack":"따뜻한 대추차 — 밤이 깊은 골목에서","kw":["멜로","절제","영상미"],"moods":["love","deep"],"w":{"q1":{"asia":3},"q2":{"love":3,"deep":2,"tear":1},"q3":{"short":3,"two":2},"q4":{"couple":3,"solo":1},"q5":{"open":3,"happy":1},"q6":{"mid00":3}}},{"id":"infernal","title":"무간도","dir":"유위강·맥조휘","year":2002,"country":"홍콩","rt":101,"g":"asia","region":"asia","gLabel":"홍콩 범죄 · 스릴러","one":"경찰과 조폭, 서로의 조직에 스며든 두 남자의 숨 막히는 두뇌 싸움.","why":"경찰 학교를 수석으로 졸업하고 조직에 잠입한 진영인과, 조직에서 경찰이 되려는 유건명이 서로의 정체를 쫓아요. 서로가 서로를 감시하는 팽팽한 긴장이 끝까지 이어지고, 알고 보면 다시 보게 되는 옥상 장면이 오래 남아요. 홍콩 느와르의 정점으로 꼽히는 영화예요.","forWhom":"숨 막히는 잠입 수사와 두 남자의 대결 구도를 좋아한다면.","pts":["천국과 지옥을 오가는 두 남자의 처지를 상징하는 장면들.","처음엔 지나쳤던 장면이 결말에서 다시 떠오르는 순간."],"next":"신세계 — 박훈정","snack":"따뜻한 밀크티 — 홍콩의 밤, 테라스에서","kw":["잠입","느와르","스릴러"],"moods":["thrill","deep"],"w":{"q1":{"asia":3},"q2":{"thrill":3,"deep":2,"tear":1},"q3":{"short":3,"two":2},"q4":{"solo":3,"friends":2},"q5":{"twist":3,"open":2},"q6":{"mid00":3}}},{"id":"shoplifters","title":"어느 가족","dir":"고레에다 히로카즈","year":2018,"country":"일본","rt":121,"g":"asia","region":"asia","gLabel":"일본 드라마 · 가족","one":"가족이라는 이름으로 뭉친 사람들, 무엇이 진짜 가족일까.","why":"가장처럼 사는 오사무와 노부요, 노모, 그리고 두 아이의 집에 어린 소녀가 들어와 함께 살기 시작해요. 남의 물건을 훔치며 아슬아슬하게 살아가는 그들의 일상이 밝고 다정하게 그려져요. 그러다 모두에게 숨겨진 비밀이 드러나며 '가족'을 다시 묻게 해요.","forWhom":"잔잔하지만 뼈아픈 가족 드라마, 칸의 인정을 받은 수작을 원한다면.","pts":["함께 밥을 먹고 바다를 보러 가는 장면들이 왜 소중한지.","여름밤 마당에 쌓인 소리와 사람들의 온기."],"next":"몬스터 — 고레에다 히로카즈","snack":"따뜻한 밥과 된장국 — 함께 나눌 때 가장 맛있는","kw":["가족","일본","여운"],"moods":["deep","tear"],"w":{"q1":{"asia":3},"q2":{"deep":2,"tear":2,"heal":1},"q3":{"two":3,"long":1},"q4":{"family":3,"solo":2,"friends":1},"q5":{"open":3,"happy":2},"q6":{"mid00":3}}},{"id":"drivemycar","title":"드라이브 마이 카","dir":"하마구치 류스케","year":2021,"country":"일본","rt":179,"g":"asia","region":"asia","gLabel":"일본 드라마 · 문학","one":"대사를 연기하는 배우와 그의 운전기사, 이야기는 차 안에서 시작된다.","why":"아내를 잃은 연극 연출가 가후쿠가 히로시마에서 연극을 준비하며 운전기사 미사키와 매일 차를 함께해요. 두 사람이 나누는 조용한 대화와 차창 밖 풍경 속에서 상실과 화해의 이야기가 흘러요. 세 시간이 지루하기는커녕, 끝나고 나서도 오래 여운이 쌓여요.","forWhom":"천천히 곱씹는 문학적인 영화, 긴 호흡의 여운을 좋아한다면.","pts":["차 안에서 반복되는 도시와 풍경의 리듬.","결말의 운전석에서 두 사람이 서로에게 닿는 순간."],"next":"어느 가족 — 고레에다 히로카즈","snack":"따뜻한 호지차 — 조용히 오래 마시는 한 잔","kw":["연극","상실","긴 여운"],"moods":["deep","tear"],"w":{"q1":{"asia":3},"q2":{"deep":3,"tear":2},"q3":{"long":3,"two":1},"q4":{"solo":3,"friends":1},"q5":{"open":3,"happy":1},"q6":{"new":3}}},{"id":"cinema","title":"시네마 천국","dir":"주세페 토르나토레","year":1988,"country":"이탈리아","rt":155,"g":"europe","region":"eu","gLabel":"이탈리아 드라마 · 영화","one":"마을의 영사기사 알프레도가 소년 토토에게 건넨 가장 큰 선물.","why":"낡은 영화관 '시네마 파라디소'를 무대로, 소년 토토와 영사기사 알프레도의 우정이 자라요. 영화에 대한 사랑과 고향에 대한 그리움이 어린 시절의 기억처럼 따뜻하게 펼쳐져요. 마지막에 흘러나오는 필름 장면과 음악은 영화를 사랑하는 모든 사람에게 선물 같아요.","forWhom":"오래된 영화관 낭만과 영화에 대한 사랑을 느끼고 싶다면.","pts":["광장에 모여 영화를 보던 마을 사람들의 표정.","엔니오 모리코네의 음악이 만들어 내는 그리움."],"next":"인생은 아름다워 — 로베르토 베니니","snack":"따뜻한 에스프레소 — 마을 극장에 어울리는 한 잔","kw":["영화사랑","추억","명작"],"moods":["tear","deep"],"w":{"q1":{"eu":3},"q2":{"tear":3,"deep":2,"heal":1},"q3":{"long":3,"two":1},"q4":{"solo":3,"family":1,"friends":1},"q5":{"happy":2,"open":2},"q6":{"classic":3}}},{"id":"lifeisbeautiful","title":"인생은 아름다워","dir":"로베르토 베니니","year":1997,"country":"이탈리아","rt":116,"g":"europe","region":"eu","gLabel":"이탈리아 드라마 · 감동","one":"수용소에서도 아들에게 '우리는 게임 중'이라고 말해 준 아빠.","why":"유쾌한 남자 과이도가 사랑하는 여자를 만나 가정을 꾸리지만, 2차 세계대전의 수용소에 끌려가요. 아들이 겁먹지 않도록 온갖 재치로 '게임'을 이어 나가는 아빠의 사랑이 눈물을 멈추지 않게 해요. 웃음으로 포장한 슬픔과 부성애의 진심이 오래 남아요.","forWhom":"웃다가 결국 눈물이 나는 가슴 뭉클한 감동을 원한다면.","pts":["과이도가 아들에게 '게임 규칙'을 설명하는 장면.","마지막에 아들이 찾아낸 진짜 '보물'."],"next":"시네마 천국 — 주세페 토르나토레","snack":"달콤한 젤라토 — 아이와 함께라면 더 좋은","kw":["부성애","수용소","감동"],"moods":["tear","heal"],"w":{"q1":{"eu":3},"q2":{"tear":3,"heal":2},"q3":{"two":3,"short":1},"q4":{"family":3,"couple":1},"q5":{"happy":3},"q6":{"classic":3}}},{"id":"leon","title":"레옹","dir":"뤽 베송","year":1994,"country":"프랑스","rt":110,"g":"europe","region":"eu","gLabel":"프랑스 액션 · 드라마","one":"세상에서 가장 조용한 킬러가 어린 소녀를 만났을 때.","why":"냉정한 청부 살인사업자 레옹이 가족을 잃은 소녀 마틸다를 우연히 지키게 되며 이야기가 시작돼요. 묵묵하지만 다정한 레옹과 당찬 마틸다의 관계가 따뜻하고, 뉴욕의 차가운 빌딩 숲이 둘의 관계를 더 도드라지게 해요. 액션과 드라마의 균형이 아름다운 명작이에요.","forWhom":"따뜻함과 차가움이 공존하는 드라마, 어른과 아이의 우정을 좋아한다면.","pts":["뉴욕 거리를 함께 걷는 두 사람의 대화.","화분 속 식물이 영화 끝까지 따라다니는 이유."],"next":"언터처블: 1%의 우정 — 올리비에 나카슈·에릭 토레다노","snack":"우유 한 컵 — 레옹이 매일 마시는 그 한 잔","kw":["킬러","우정","명작"],"moods":["thrill","tear"],"w":{"q1":{"eu":3},"q2":{"thrill":2,"tear":2,"deep":1},"q3":{"two":3,"short":1},"q4":{"solo":3,"couple":1},"q5":{"open":2,"twist":1},"q6":{"classic":3}}},{"id":"lolarun","title":"롤라 런","dir":"톰 티크베어","year":1998,"country":"독일","rt":80,"g":"europe","region":"eu","gLabel":"독일 스릴러 · 실험","one":"20분 안에 10만 마르크, 달리지 않으면 사랑이 죽는다.","why":"남자 친구가 위기에 처하자 롤라가 단 20분 동안 베를린을 내달리며 돈을 구해요. 같은 시간을 세 번, 다른 선택으로 다시 달리며 운명이 어떻게 갈리는지 보여 주는 실험적인 구성이 짜릿해요. 빠른 음악과 편집이 80분을 순식간에 지나가게 해요.","forWhom":"빠른 템포의 독일 스릴러, 독특한 구성의 영화를 좋아한다면.","pts":["세 번의 달리기에서 조금씩 달라지는 골목 풍경.","작은 선택 하나가 누군가의 하루를 바꾸는 순간."],"next":"레옹 — 뤽 베송","snack":"에너지 드링크 한 캔 — 20분을 달려야 하니까","kw":["달리기","실험적","운명"],"moods":["thrill","love"],"w":{"q1":{"eu":3},"q2":{"thrill":3,"love":1},"q3":{"short":3,"two":1},"q4":{"friends":2,"solo":2,"couple":2},"q5":{"open":3,"twist":2},"q6":{"classic":3}}},{"id":"amelie","title":"아멜리에","dir":"장피에르 주네","year":2001,"country":"프랑스","rt":123,"g":"europe","region":"eu","gLabel":"프랑스 로맨스 · 힐링","one":"몽마르트르의 수줍은 소녀, 남의 행복을 몰래 만들다.","why":"카페 '두 개의 풍차'에서 일하는 아멜리에가 우연히 40년 전 남자가 숨긴 보물 상자를 찾아 주며 이야기가 시작돼요. 사람들의 삶에 몰래 작은 기적을 선물하는 그녀의 장난이 귀엽고 발랄해요. 초록빛 필터와 색색의 파리 풍경이 기분까지 상쾌하게 만들어요.","forWhom":"상상력 넘치는 힐링 영화, 기분이 맑아지는 이야기를 원한다면.","pts":["파리의 색감과 장난스러운 카메라 장치들.","아멜리에가 용기를 내어 사랑을 향해 문을 두드리는 순간."],"next":"퍼펙트 데이즈 — 빔 벤더스","snack":"따뜻한 카페 오레와 크렘 브륄레 — 파리의 아침","kw":["힐링","파리","상상력"],"moods":["heal","love"],"w":{"q1":{"eu":3},"q2":{"heal":3,"love":2},"q3":{"two":3,"long":1},"q4":{"couple":2,"solo":2,"friends":1},"q5":{"happy":3},"q6":{"mid00":3}}},{"id":"intouchables","title":"언터처블: 1%의 우정","dir":"올리비에 나카슈·에릭 토레다노","year":2011,"country":"프랑스","rt":112,"g":"europe","region":"eu","gLabel":"프랑스 드라마 · 우정","one":"휠체어에 갇힌 억만장자와 사고뭉치 간병인이 만든 기적 같은 우정.","why":"하반신이 마비된 부유한 남자 필리프가 장난기 가득한 청년 드리스를 간병인으로 채용하며 이야기가 시작돼요. 서로 전혀 다른 두 사람이 티격태격하며 조금씩 살아나고, 웃음이 끊이지 않아요. '두려움의 대상은 장애가 아니라 다른 사람의 시선'이라는 메시지가 따뜻해요.","forWhom":"누구나 부담 없이 웃고 감동받는 실화 바탕 이야기를 원한다면.","pts":["필리프와 드리스가 나누는 장난스러운 대화의 온도.","생일 파티의 클래식 음악과 대비되는 드리스의 음악."],"next":"레옹 — 뤽 베송","snack":"따뜻한 핫초코 — 겨울밤 파리의 우정","kw":["우정","실화바탕","힐링"],"moods":["heal","tear"],"w":{"q1":{"eu":3},"q2":{"heal":2,"tear":2,"deep":1},"q3":{"two":3,"short":1},"q4":{"friends":3,"solo":1},"q5":{"happy":3},"q6":{"mid00":3}}},{"id":"perfectdays","title":"퍼펙트 데이즈","dir":"빔 벤더스","year":2023,"country":"독일·일본","rt":124,"g":"europe","region":"eu","gLabel":"독일 드라마 · 힐링","one":"도쿄의 공중화장실을 청소하는 남자의, 완벽하게 단순한 하루.","why":"매일 아침 같은 시간에 일어나 화초를 돌보고 카세트테이프를 들으며 도쿄의 화장실을 청소하는 히라야마의 하루를 담담히 따라가요. 반복되는 일상 속에서 작은 행복을 찾는 태도가 잔잔하게 스며들어요. 보고 나면 지금 내 하루를 천천히 돌아보게 되는 영화예요.","forWhom":"조용히 마음을 비우고 싶거나, 일상의 소중함을 느끼고 싶다면.","pts":["매일 아침 카세트테이프로 고르는 그날의 노래.","필름 카메라로 찍는 나무와 빛의 장면들."],"next":"아멜리에 — 장피에르 주네","snack":"따뜻한 커피와 도시락 — 평범한 하루의 점심","kw":["일상","힐링","도쿄"],"moods":["heal","deep"],"w":{"q1":{"eu":3},"q2":{"heal":3,"deep":2},"q3":{"two":3,"long":1},"q4":{"solo":3},"q5":{"open":3,"happy":1},"q6":{"new":3}}},{"id":"totoro","title":"이웃집 토토로","dir":"미야자키 하야오","year":1988,"country":"일본","rt":86,"g":"anim","region":"an","gLabel":"일본 애니 · 힐링","one":"시골 마을의 여름, 아이들과 숲의 주인이 만난 가장 포근한 모험.","why":"엄마가 병원에 입원해 시골로 이사 온 사츠키와 메이가 숲속에서 토토로를 만나요. 큰 사건보다 아이들의 눈에 비친 작은 신비들이 가득해요. 보고 나면 시골 길을 걷고 싶어지는, 미야자키 하야오의 대표 힐링 애니메이션이에요.","forWhom":"마음이 몽글몽글해지는 힐링이 필요하거나, 가족과 함께 볼 만한 영화를 찾는다면.","pts":["버스 정류장에서 토토로와 만나는 비 오는 날 장면.","한여름 밤, 고양이 버스가 숲을 달리는 장면."],"next":"센과 치히로의 행방불명 — 미야자키 하야오","snack":"차가운 보리차와 수박 — 시골 여름의 정석","kw":["힐링","숲","가족"],"moods":["heal"],"w":{"q1":{"an":3},"q2":{"heal":3,"deep":1},"q3":{"short":3,"two":1},"q4":{"family":3,"solo":2,"friends":1},"q5":{"happy":3,"open":1},"q6":{"classic":3}}},{"id":"spiderverse","title":"스파이더맨: 뉴 유니버스","dir":"밥 페르시케티·피터 램지","year":2018,"country":"미국","rt":117,"g":"anim","region":"an","gLabel":"미국 애니 · 히어로","one":"누구나 스파이더맨이 될 수 있다, 애니메이션의 문법을 바꾼 히어로.","why":"뉴욕의 소년 마일스가 우연히 다른 우주의 스파이더맨들과 만나며 자신의 힘을 깨워요. 만화를 그대로 옮긴 듯한 화면과 엄청난 색감, 통통 튀는 음악이 눈과 귀를 즐겁게 해요. '누구든 마스크를 쓰면 히어로'라는 메시지가 신선하게 와닿아요.","forWhom":"감각적인 애니메이션과 신나는 히어로 액션을 좋아한다면.","pts":["장면마다 달라지는 만화풍 그래픽과 색감.","다른 세계의 스파이더맨들이 한자리에 모이는 장면."],"next":"스파이더맨: 어크로스 더 유니버스 — 호아킴 도스 산토스","snack":"뉴욕식 치즈 피자 한 조각 — 거리에서 한 손에","kw":["히어로","애니","색감"],"moods":["thrill","heal"],"w":{"q1":{"an":3},"q2":{"thrill":3,"heal":1},"q3":{"two":3,"short":1},"q4":{"friends":3,"family":3,"solo":1},"q5":{"happy":3,"twist":1,"open":1},"q6":{"mid00":3}}},{"id":"spirited","title":"센과 치히로의 행방불명","dir":"미야자키 하야오","year":2001,"country":"일본","rt":124,"g":"anim","region":"an","gLabel":"일본 애니 · 판타지","one":"이름을 잃은 소녀가 신들의 온천에서 이름을 되찾는 모험.","why":"이사 가는 길에 잘못 들어간 신비한 마을에서 치히로는 온천 주인 유바바에게 이름을 빼앗기고, '센'이라는 새 이름으로 일을 시작해요. 신기한 신들과 온천 마을의 상상력이 가득하고, 두려움 앞에서도 씩씩하게 일어서는 치히로의 성장이 감동적이에요. 아카데미 장편애니메이션상을 받은 걸작이에요.","forWhom":"상상력 가득한 판타지 애니메이션과 성장 이야기를 좋아한다면.","pts":["기찻길 위를 달리는 기차와 물에 잠긴 마을 풍경.","치히로가 '이름'을 기억하려 애쓰는 이유."],"next":"그대들은 어떻게 살 것인가 — 미야자키 하야오","snack":"고소한 주먹밥 — 치히로가 눈물을 삼킨 그 한 입","kw":["판타지","성장","명작"],"moods":["deep"],"w":{"q1":{"an":3},"q2":{"deep":3,"heal":1,"thrill":1},"q3":{"two":3,"long":1},"q4":{"family":2,"solo":2,"friends":1},"q5":{"open":3,"happy":1},"q6":{"mid00":3}}},{"id":"insideout","title":"인사이드 아웃","dir":"피트 닥터","year":2015,"country":"미국","rt":95,"g":"anim","region":"an","gLabel":"픽사 애니 · 감정","one":"머릿속에서 벌어지는 다섯 감정의 대소동, 내 마음을 이해하는 법.","why":"열한 살 라일리의 머릿속 본부에서 기쁨, 슬픔, 분노, 두려움, 혐오가 그녀의 하루를 조종해요. 새 동네로 이사 간 뒤 기쁨과 슬픔이 길을 잃으며 라일리의 마음이 흔들려요. 슬픔이 왜 필요한지 알려 주는 다정한 이야기라 어른이 봐도 울컥해요.","forWhom":"기분이 조금 가라앉은 날, 내 마음을 다독여 줄 따뜻한 애니메이션을 찾는다면.","pts":["감정마다 다른 색과 모양으로 꾸며진 본부.","슬픔이가 기쁨이의 역할을 대신하는 장면."],"next":"코코 — 리 언크리치","snack":"솜사탕 — 구름처럼 폭신한 기분 전환","kw":["감정","성장","힐링"],"moods":["heal","tear"],"w":{"q1":{"an":3},"q2":{"heal":3,"tear":2,"deep":1},"q3":{"short":3,"two":2},"q4":{"solo":3,"family":2},"q5":{"happy":3},"q6":{"mid00":3}}},{"id":"yourname","title":"너의 이름은.","dir":"신카이 마코토","year":2016,"country":"일본","rt":107,"g":"anim","region":"an","gLabel":"일본 애니 · 로맨스","one":"꿈속에서 다른 사람이 되어 산 소년과 소녀, 이름을 잊지 않으려는 약속.","why":"도쿄의 소년 타키와 시골 소녀 미츠하가 서로의 몸으로 바뀌는 꿈을 꾸며 이야기가 시작돼요. 아름다운 하늘과 빛의 표현, 그리고 두 사람을 잇는 '이름'에 대한 간절함이 애틋해요. 엔딩에서 두 사람이 다시 마주치는 장면은 꼭 여러 번 보고 싶어져요.","forWhom":"아름다운 영상과 애틋한 첫사랑 이야기를 좋아한다면.","pts":["하늘과 구름, 빛을 그리는 신카이 마코토 특유의 영상미.","두 사람이 시간을 넘어 서로를 찾아가는 이유."],"next":"그대들은 어떻게 살 것인가 — 미야자키 하야오","snack":"따뜻한 캔커피 — 혜성이 보이는 밤, 편의점에서","kw":["애니","첫사랑","시간"],"moods":["love","tear"],"w":{"q1":{"an":3},"q2":{"love":3,"tear":2},"q3":{"two":3,"short":1},"q4":{"couple":3,"solo":2},"q5":{"open":3,"happy":1},"q6":{"mid00":3}}},{"id":"coco","title":"코코","dir":"리 언크리치","year":2017,"country":"미국","rt":105,"g":"anim","region":"an","gLabel":"픽사 애니 · 가족","one":"음악을 사랑한 소년이 망자의 나라에서 가족의 노래를 찾다.","why":"음악가가 꿈인 소년 미구엘이 망자의 날에 우연히 '망자의 나라'로 건너가며 이야기가 시작돼요. 알록달록한 망자의 나라와 노래가 정말 아름답고, 가족을 기억한다는 것의 의미가 깊어요. 영화 속 노래 'Remember Me'를 듣고 나면 눈가가 젖어 있는 자신을 발견하게 돼요.","forWhom":"가족과 함께 보고 싶고, 노래와 따뜻한 감동을 좋아한다면.","pts":["망자의 날, 꽃잎으로 이어진 다리.","가족의 기억을 노래로 되살리는 순간."],"next":"인사이드 아웃 — 피트 닥터","snack":"따뜻한 핫초코와 초콜릿 과자 — 축제의 달콤함","kw":["가족","음악","감동"],"moods":["tear","heal"],"w":{"q1":{"an":3},"q2":{"tear":3,"heal":2},"q3":{"short":3,"two":2},"q4":{"family":3,"friends":1},"q5":{"happy":3},"q6":{"mid00":3}}},{"id":"heron","title":"그대들은 어떻게 살 것인가","dir":"미야자키 하야오","year":2023,"country":"일본","rt":124,"g":"anim","region":"an","gLabel":"일본 애니 · 성장","one":"상실을 안은 소년이 신비의 탑에서 묻는다, '어떻게 살 것인가'.","why":"어머니를 잃은 소년 마히토가 시골로 이사 와 오래된 탑과 말하는 왜가리를 만나며 이야기가 시작돼요. 꿈과 현실을 오가는 판타지 한가운데 미야자키 하야오가 직접 던지는 질문이 담겨 있어요. 화려하면서도 묵직한, 어른을 위한 애니메이션이에요.","forWhom":"새로운 미야자키 하야오의 세계와 깊은 질문을 함께 만나고 싶다면.","pts":["불과 꿈이 뒤섞인 탑 속 세계의 상상력.","왜가리와 마히토가 주고받는 작은 용기."],"next":"센과 치히로의 행방불명 — 미야자키 하야오","snack":"따뜻한 홍차와 스콘 — 꿈속 다과처럼","kw":["판타지","성장","질문"],"moods":["deep"],"w":{"q1":{"an":3},"q2":{"deep":3,"tear":1},"q3":{"two":3,"long":1},"q4":{"solo":3,"family":1},"q5":{"open":3,"twist":1},"q6":{"new":3}}},{"id":"sixthsense","title":"식스 센스","dir":"M. 나이트 샤말란","year":1999,"country":"미국","rt":107,"g":"mystery","region":"hw","gLabel":"미스터리 · 반전","one":"귀신을 보는 소년과 그를 돕는 심리학자, 마지막 1분의 반전.","why":"아이 심리학자 맬컴이 '죽은 사람이 보인다'고 말하는 소년 콜을 만나요. 소년의 비밀을 풀어 가는 과정이 섬뜩하면서도 다정하고, 마지막에 밝혀지는 진실이 보는 이를 얼어붙게 해요. 반전 영화의 교과서로 꼽히는 작품이에요.","forWhom":"섬뜩한 분위기와 충격적인 반전을 좋아한다면.","pts":["차가운 색감과 조용한 공포의 분위기.","마지막 반전이 밝혀진 뒤, 앞의 장면들을 다시 떠올려 보세요."],"next":"셔터 아일랜드 — 마틴 스코세이지","snack":"차가운 레몬에이드 — 등골이 오싹할 때","kw":["반전","스릴러","명작"],"moods":["thrill","deep"],"w":{"q1":{"hw":3},"q2":{"thrill":3,"deep":2,"tear":1},"q3":{"two":3,"short":1},"q4":{"solo":3,"couple":2},"q5":{"twist":3,"open":1},"q6":{"classic":3}}},{"id":"seven","title":"세븐","dir":"데이비드 핀처","year":1995,"country":"미국","rt":127,"g":"mystery","region":"hw","gLabel":"미스터리 · 스릴러","one":"죄의 이름으로 벌어지는 일곱 번의 살인, 따라가면 따라갈수록 깊어지는 어둠.","why":"은퇴를 앞둔 형사 서머싯과 젊은 형사 밀스가 '칠죄종'을 흉내 낸 연쇄살인 사건을 쫓아요. 비 오는 도시의 어두운 분위기와 조마조마한 추적이 끝까지 긴장을 놓지 못하게 해요. 충격적인 결말은 영화사에 오래 남은 장면이에요.","forWhom":"어두운 분위기의 강렬한 범죄 스릴러를 원한다면.","pts":["비가 내리는 도시의 색과 사운드.","사건 현장에 남겨진 단서들이 '칠죄종'과 이어지는 방식."],"next":"나를 찾아줘 — 데이비드 핀처","snack":"진한 블랙커피 — 잠을 잊게 하는 쓴맛","kw":["연쇄살인","스릴러","반전"],"moods":["thrill","deep"],"w":{"q1":{"hw":3},"q2":{"thrill":3,"deep":2},"q3":{"two":3,"long":1},"q4":{"friends":3,"solo":2,"couple":1},"q5":{"twist":3,"open":2},"q6":{"classic":3}}},{"id":"shutter","title":"셔터 아일랜드","dir":"마틴 스코세이지","year":2010,"country":"미국","rt":138,"g":"mystery","region":"hw","gLabel":"미스터리 · 심리 스릴러","one":"외딴 섬의 정신병원에서 사라진 환자, 안개 속에서 진실도 흔들린다.","why":"연방 보안관 테디가 외딴 섬의 정신병원에서 벌어진 실종 사건을 조사하러 들어가요. 폭풍이 몰아치며 섬에 갇히고, 꿈과 현실이 뒤섞이며 무엇이 진실인지 의심하게 돼요. 마지막까지도 '어느 쪽이 진짜일까'를 곱씹게 되는 심리 스릴러예요.","forWhom":"머리를 써야 하는 심리 스릴러와 반전을 좋아한다면.","pts":["폭풍이 치는 섬의 음산한 분위기와 음악.","테디의 꿈속 장면들이 서로 이어지는 단서."],"next":"식스 센스 — M. 나이트 샤말란","snack":"따뜻한 홍차 — 안개 낀 섬에서","kw":["심리","반전","스릴러"],"moods":["thrill","deep"],"w":{"q1":{"hw":3},"q2":{"thrill":3,"deep":3},"q3":{"long":3,"two":2},"q4":{"solo":3,"friends":1},"q5":{"twist":3,"open":2},"q6":{"mid00":3}}},{"id":"gonegirl","title":"나를 찾아줘","dir":"데이비드 핀처","year":2014,"country":"미국","rt":149,"g":"mystery","region":"hw","gLabel":"미스터리 · 실종 스릴러","one":"결혼기념일에 사라진 아내, 남편은 범인일까 피해자일까.","why":"기념일 아침, 아내 에이미가 사라지고 남편 닉에게 의심의 시선이 쏠려요. 아내의 일기와 남편의 시점이 번갈아 나오며 '누가 거짓말을 하고 있나'를 계속 의심하게 돼요. 사람들의 시선과 여론까지 들여다보는 날카로운 심리 스릴러예요.","forWhom":"예측할 수 없는 심리 스릴러와 날카로운 사회 풍자를 좋아한다면.","pts":["아내의 일기와 현재 시점이 엇갈리는 지점.","부부의 관계가 '여론'에 따라 뒤집히는 장면."],"next":"세븐 — 데이비드 핀처","snack":"드라이한 화이트와인 — 긴장감 있는 저녁 한 잔","kw":["실종","반전","심리"],"moods":["thrill","deep"],"w":{"q1":{"hw":3},"q2":{"thrill":3,"deep":2},"q3":{"long":3,"two":2},"q4":{"couple":3,"solo":2,"friends":1},"q5":{"twist":3,"open":2},"q6":{"mid00":3}}},{"id":"wailing","title":"곡성","dir":"나홍진","year":2016,"country":"한국","rt":156,"g":"mystery","region":"kr","gLabel":"한국 미스터리 · 공포","one":"산골 마을에 들어온 낯선 이, 누가 악마이고 누가 구원인가.","why":"외딴 마을에 기이한 괴담이 퍼지고, 경찰 종구의 딸에게도 이상한 일이 벌어지며 이야기가 시작돼요. 비와 흙, 닭울음소리가 뒤섞인 음산한 분위기와 끝까지 누가 적인지 알 수 없는 전개가 압도적이에요. 보고 나서 한참 동안 해석을 궁금해하게 되는 한국 미스터리의 걸작이에요.","forWhom":"소름 돋는 분위기와 해석할 거리가 있는 미스터리를 좋아한다면.","pts":["비 오는 산길, 인물들이 서로를 의심하는 표정.","엔딩 직전 찾아오는 손님, 그가 정말 누구였는지."],"next":"헤어질 결심 — 박찬욱","snack":"따뜻한 대추차 — 서늘한 마을을 데우는 한 잔","kw":["미스터리","공포","해석"],"moods":["thrill","deep"],"w":{"q1":{"kr":3},"q2":{"thrill":2,"deep":3},"q3":{"long":3,"two":1},"q4":{"solo":2,"friends":2},"q5":{"open":3,"twist":2},"q6":{"mid00":3}}},{"id":"decision","title":"헤어질 결심","dir":"박찬욱","year":2022,"country":"한국","rt":139,"g":"mystery","region":"kr","gLabel":"한국 미스터리 · 멜로","one":"산에서 떨어진 남자, 그를 조사하는 형사, 서로를 의심하며 끌려간다.","why":"산에서 변사체가 발견되고, 형사 해준이 피해자의 아내 서래를 조사하며 이야기가 시작돼요. 서로를 의심하는 두 사람 사이에 알 수 없는 끌림이 자라나고, 사건은 예상하지 못한 방향으로 흘러요. 박찬욱 감독이 칸에서 감독상을 받은, 아름답고도 서늘한 멜로 미스터리예요.","forWhom":"어른스러운 멜로와 추리, 섬세한 영상미를 좋아한다면.","pts":["대화가 아니라 시선과 침묵으로 전해지는 두 사람의 감정.","산과 바다, 파도와 안개가 바뀌는 배경."],"next":"화양연화 — 왕가위","snack":"따뜻한 홍차 — 안개 낀 산 아래에서","kw":["미스터리","멜로","영상미"],"moods":["deep","love"],"w":{"q1":{"kr":3},"q2":{"deep":2,"love":2,"thrill":1},"q3":{"long":3,"two":2},"q4":{"solo":3,"couple":2},"q5":{"open":3,"twist":1},"q6":{"new":3}}},{"id":"monster","title":"몬스터","dir":"고레에다 히로카즈","year":2023,"country":"일본","rt":125,"g":"mystery","region":"asia","gLabel":"일본 미스터리 · 드라마","one":"같은 사건을 세 사람의 시선으로 다시 보면, 누가 괴물인가.","why":"학교에서 벌어진 문제로 엄마와 선생님, 아이들이 서로 다른 진실을 말해요. 같은 시간을 각자의 시점으로 다시 보며 '우리가 보지 못한 것'이 드러나고, 마지막에는 마음이 뭉클해져요. 칸에서 각본상을 받은, 다정하면서도 날카로운 영화예요.","forWhom":"한 사건을 여러 시선으로 따라가는 탄탄한 이야기를 좋아한다면.","pts":["장면마다 시점이 바뀔 때 '지금은 누구의 이야기인지' 확인해 보세요.","폭우가 그친 뒤 두 아이가 달려가는 마지막 장면."],"next":"어느 가족 — 고레에다 히로카즈","snack":"달콤한 도라야키 — 아이들의 간식처럼","kw":["시점","미스터리","성장"],"moods":["deep","tear"],"w":{"q1":{"asia":3},"q2":{"deep":2,"tear":2,"thrill":1},"q3":{"two":3,"long":1},"q4":{"solo":2,"friends":1,"family":1},"q5":{"open":3,"twist":1},"q6":{"new":3}}}];
+
+  /* ---------------- data : 6문항 ---------------- */
+  var QUESTIONS = [{"cat":"지역","q":"오늘 스크린에서 보고 싶은 공기는?","opts":[{"k":"kr","t":"한국","s":"K-무비 · 우리 이야기"},{"k":"hw","t":"할리우드·SF","s":"블록버스터 · 상상력 · 명작"},{"k":"asia","t":"일본·아시아","s":"잔잔한 감성 · 아시아의 온기"},{"k":"eu","t":"유럽·예술","s":"작가주의 · 영상미 · 힐링"},{"k":"an","t":"애니메이션","s":"그림 속 세계로"},{"k":"any","t":"상관없음","s":"지역은 상관없어요"}]},{"cat":"기분","q":"지금 내 마음이 원하는 영화는?","opts":[{"k":"tear","t":"울고 싶을 때","s":"눈물 한 번 쏙 빼는 감동"},{"k":"thrill","t":"심장 쫄깃·스릴","s":"긴장감 있게 몰입"},{"k":"heal","t":"가볍게 웃고 힐링","s":"기분 좋아지는 웃음과 온기"},{"k":"love","t":"설레는 로맨스","s":"심장 두근거리는 사랑 이야기"},{"k":"deep","t":"깊이 생각할 명작","s":"보고 나서 오래 곱씹는"}]},{"cat":"러닝타임","q":"오늘 오롯이 쓸 수 있는 시간은?","opts":[{"k":"short","t":"가볍게 100분 안팎","s":"약속 전에 딱 좋은 짧은 호흡"},{"k":"two","t":"딱 적당한 2시간","s":"2시간 전후의 꽉 찬 이야기"},{"k":"long","t":"몰입형 2시간 이상","s":"두 시간 반, 오래 빠져들기"},{"k":"any","t":"상관없음","s":"시간은 상관없어요"}]},{"cat":"동행","q":"오늘 영화는 누구와 함께?","opts":[{"k":"solo","t":"혼자 집콕","s":"이불 속, 나만의 극장"},{"k":"couple","t":"연인·썸","s":"분위기 있게 둘이서"},{"k":"friends","t":"친구들과","s":"같이 보고 수다 떨기"},{"k":"family","t":"가족과 함께","s":"온 가족이 편안하게"}]},{"cat":"결말","q":"보고 나서 남았으면 하는 결말은?","opts":[{"k":"happy","t":"따뜻한 해피엔딩","s":"마음이 놓이는 결말"},{"k":"open","t":"여운 남는 열린 결말","s":"보고 나서도 계속 상상"},{"k":"twist","t":"통쾌한 반전·카타르시스","s":"뒤통수 맞고 시원하게"},{"k":"any","t":"상관없음","s":"결말은 상관없어요"}]},{"cat":"시대","q":"오늘 끌리는 작품의 시대는?","opts":[{"k":"new","t":"최신·현대 감성","s":"2020년대 화제작"},{"k":"mid00","t":"2000~2010년대 명작","s":"한 세대를 채운 그 시절 영화"},{"k":"classic","t":"시대를 넘는 클래식","s":"1990년대 이전의 걸작"},{"k":"any","t":"상관없음","s":"시대는 상관없어요"}]}];
+
+  var QKEYS = ["q1", "q2", "q3", "q4", "q5", "q6"];
+  var REGION_MUL = 6;
+  var MOOD_MUL = 2;
+  var MAX_TOTAL = 36;
+  var LETTERS = ["A", "B", "C", "D", "E", "F"];
+  var STORE_KEY = "movieMatch.lastResult.v1";
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  /* ---------------- scoring ---------------- */
+  function scoreAll(ansKeys) {
+    var rows = [];
+    for (var mi = 0; mi < MOVIES.length; mi++) {
+      var m = MOVIES[mi], total = 0;
+      for (var qi = 0; qi < QUESTIONS.length; qi++) {
+        var k = ansKeys[qi], qk = QKEYS[qi], v = 0;
+        if (k === null || k === undefined) continue;
+        if (k === "any") v = 1.5;
+        else if (m.w && m.w[qk] && m.w[qk][k]) v = m.w[qk][k];
+        if (qi === 0) v = v * REGION_MUL;
+        if (qi === 1) v = v * MOOD_MUL;
+        total += v;
+      }
+      rows.push({ m: m, i: mi, total: total });
+    }
+    rows.sort(function (x, y) { return (y.total - x.total) || (x.i - y.i); });
+    return rows;
+  }
+
+  function matchPercent(rows) {
+    if (!rows.length || rows[0].total <= 0) return 76;
+    return clamp(Math.round(50 + (rows[0].total / MAX_TOTAL) * 48), 72, 98);
+  }
+
+  /* ---------------- element refs ---------------- */
+  var el = {
+    start: document.getElementById("screen-start"),
+    quiz: document.getElementById("screen-quiz"),
+    result: document.getElementById("screen-result"),
+    startBtn: document.getElementById("startBtn"),
+    lastBtn: document.getElementById("lastBtn"),
+    backBtn: document.getElementById("backBtn"),
+    stepNo: document.getElementById("stepNo"),
+    fill: document.getElementById("fill"),
+    stage: document.getElementById("stage"),
+    qLabel: document.getElementById("qLabel"),
+    qCat: document.getElementById("qCat"),
+    qText: document.getElementById("qText"),
+    opts: document.getElementById("opts"),
+    quizAdA: document.getElementById("quizAdA"),
+    quizAdB: document.getElementById("quizAdB"),
+    resCover: document.getElementById("resCover"),
+    coverTitle: document.getElementById("coverTitle"),
+    coverAuthor: document.getElementById("coverAuthor"),
+    resCat: document.getElementById("resCat"),
+    resName: document.getElementById("resName"),
+    resAuthor: document.getElementById("resAuthor"),
+    resMatch: document.getElementById("resMatch"),
+    resChips: document.getElementById("resChips"),
+    resOne: document.getElementById("resOne"),
+    resWhy: document.getElementById("resWhy"),
+    resForWhom: document.getElementById("resForWhom"),
+    resPts: document.getElementById("resPts"),
+    resNext: document.getElementById("resNext"),
+    resSnack: document.getElementById("resSnack"),
+    resKw: document.getElementById("resKw"),
+    altList: document.getElementById("altList"),
+    resSummary: document.getElementById("resSummary"),
+    copyBtn: document.getElementById("copyBtn"),
+    shareBtn: document.getElementById("shareBtn"),
+    retryBtn: document.getElementById("retryBtn"),
+    toast: document.getElementById("toast")
+  };
+
+  var answers = new Array(QUESTIONS.length).fill(null);
+  var idx = 0;
+  var current = null;
+  var advanceTimer = null;
+
+  /* ---------------- helpers ---------------- */
+  function show(screen) {
+    [el.start, el.quiz, el.result].forEach(function (s) { s.classList.remove("on"); });
+    screen.classList.add("on");
+    window.scrollTo(0, 0);
+  }
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function chipsFor(ans) {
+    var out = [];
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      var a = ans[i];
+      if (a === null || a === undefined) continue;
+      var opt = QUESTIONS[i].opts[a];
+      if (opt) out.push(opt.t);
+    }
+    return out;
+  }
+
+  function coverSizeClass(title) {
+    var len = title.length;
+    if (len >= 16) return " xs";
+    if (len >= 10) return " sm";
+    return "";
+  }
+
+  function summarize(m, pct, alts) {
+    return [
+      "🎬 영화 취향 추천 테스트 — 오늘 볼 영화",
+      "1순위: " + m.title + " — " + m.dir + " (" + m.year + " · " + m.country + " · " + m.rt + "분)",
+      "· 분류: " + m.gLabel + " · 취향 일치도 " + pct + "%",
+      "",
+      "· 한 줄: " + m.one,
+      "· 왜 이 영화: " + m.why,
+      "· 이런 분께: " + m.forWhom,
+      "· 관람 포인트: " + m.pts[0] + " / " + m.pts[1],
+      "· 함께 보면 좋은: " + m.next,
+      "· 어울리는 간식: " + m.snack,
+      "· 키워드: " + m.kw.join(", "),
+      "· 2·3위 추천: " + alts.map(function (a) { return a.title + " — " + a.dir; }).join(" / "),
+      "",
+      "※ 코지 테스트 랩 · 영화 취향 추천 테스트 (movie-match.html)"
+    ].join("\n");
+  }
+
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add("on");
+    window.clearTimeout(toast._t);
+    toast._t = window.setTimeout(function () { el.toast.classList.remove("on"); }, 1900);
+  }
+
+  /* ---------------- last result ---------------- */
+  function readLast() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return null;
+      var data = JSON.parse(raw);
+      if (!data || !data.top || !data.top[0] || !data.top[0].title) return null;
+      return data;
+    } catch (e) { return null; }
+  }
+
+  function paintLastButton() {
+    var last = readLast();
+    if (!last) { el.lastBtn.hidden = true; return; }
+    el.lastBtn.hidden = false;
+    el.lastBtn.innerHTML = "지난번 추천 다시 보기 · <b>" + esc(last.top[0].title) + "</b>";
+  }
+
+  el.startBtn.addEventListener("click", function () { startQuiz(); });
+
+  el.lastBtn.addEventListener("click", function () {
+    var last = readLast();
+    if (!last) return;
+    renderResult(last.top, last.match || 90, last.answers || []);
+    show(el.result);
+  });
+
+  /* ---------------- quiz ---------------- */
+  function startQuiz() {
+    answers = new Array(QUESTIONS.length).fill(null);
+    idx = 0;
+    renderQuestion();
+    show(el.quiz);
+  }
+
+  function renderQuestion() {
+    var q = QUESTIONS[idx];
+    el.stepNo.textContent = "Q " + pad(idx + 1) + " / " + pad(QUESTIONS.length);
+    el.qLabel.textContent = "QUESTION " + pad(idx + 1);
+    el.qCat.textContent = q.cat;
+    el.qText.textContent = q.q;
+    el.fill.style.width = ((idx + 1) / QUESTIONS.length * 100) + "%";
+    el.backBtn.disabled = idx === 0;
+    el.quizAdA.hidden = !(idx === 1 || idx === 2);
+    el.quizAdB.hidden = !(idx === 4 || idx === 5);
+
+    el.opts.innerHTML = "";
+    q.opts.forEach(function (o, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt" + (answers[idx] === i ? " sel" : "");
+      b.setAttribute("aria-pressed", answers[idx] === i ? "true" : "false");
+
+      var ltr = document.createElement("span");
+      ltr.className = "ltr";
+      ltr.textContent = LETTERS[i];
+
+      var txt = document.createElement("span");
+      txt.className = "otxt";
+      var ot = document.createElement("span");
+      ot.className = "ot";
+      ot.textContent = o.t;
+      var os = document.createElement("span");
+      os.className = "os";
+      os.textContent = o.s;
+      txt.appendChild(ot);
+      txt.appendChild(os);
+
+      b.appendChild(ltr);
+      b.appendChild(txt);
+      b.addEventListener("click", function () { pick(i); });
+      el.opts.appendChild(b);
+    });
+
+    var stage = el.stage;
+    stage.classList.remove("anim");
+    void stage.offsetWidth;
+    stage.classList.add("anim");
+  }
+
+  function pick(i) {
+    answers[idx] = i;
+    var nodes = el.opts.querySelectorAll(".opt");
+    for (var k = 0; k < nodes.length; k++) {
+      var on = k === i;
+      nodes[k].classList.toggle("sel", on);
+      nodes[k].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    window.clearTimeout(advanceTimer);
+    advanceTimer = window.setTimeout(function () {
+      if (idx === QUESTIONS.length - 1) finish();
+      else { idx += 1; renderQuestion(); }
+    }, 290);
+  }
+
+  el.backBtn.addEventListener("click", function () {
+    if (idx === 0) return;
+    window.clearTimeout(advanceTimer);
+    idx -= 1;
+    renderQuestion();
+  });
+
+  function finish() {
+    var ansKeys = answers.map(function (a, qi) {
+      return QUESTIONS[qi].opts[a] ? QUESTIONS[qi].opts[a].k : null;
+    });
+    var rows = scoreAll(ansKeys);
+    var pct = matchPercent(rows);
+    var picks = rows.slice(0, 3).map(function (r) { return r.m; });
+    var payload = { top: picks, match: pct, answers: answers.slice(), at: new Date().toISOString() };
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify(payload)); } catch (e) {}
+    renderResult(picks, pct, answers);
+    paintLastButton();
+    show(el.result);
+  }
+
+  /* ---------------- result ---------------- */
+  function altHTML(m, i) {
+    var tag = (i === 0 ? "2위" : "3위") + " · " + (i === 0 ? "2ND PICK" : "3RD PICK");
+    return '<div class="alt" data-g="' + m.g + '">' +
+      '<span class="alt-cover" aria-hidden="true"><b>' + esc(m.title) + '</b></span>' +
+      '<span class="alt-body">' +
+        '<span class="alt-k">' + tag + '</span>' +
+        '<div class="alt-name">' + esc(m.title) + '</div>' +
+        '<div class="alt-meta">' + esc(m.dir) + ' · ' + m.year + ' · ' + esc(m.country) + ' · ' + m.rt + '분 · ' + esc(m.gLabel) + '</div>' +
+        '<div class="alt-why">' + esc(m.one) + '</div>' +
+      '</span></div>';
+  }
+
+  function renderResult(top, pct, ans) {
+    var m = top[0];
+    var alts = [];
+    for (var ai = 1; ai < top.length && alts.length < 2; ai++) {
+      if (top[ai] && top[ai].id !== m.id) alts.push(top[ai]);
+    }
+    current = m;
+
+    el.result.setAttribute("data-g", m.g);
+    el.resCover.className = "cover" + coverSizeClass(m.title);
+    el.resCover.setAttribute("data-g", m.g);
+    el.coverTitle.textContent = m.title;
+    el.coverAuthor.textContent = m.dir + " · " + m.year;
+    el.resCat.textContent = m.gLabel;
+    el.resName.textContent = m.title;
+    el.resAuthor.textContent = m.dir + " 감독 · " + m.country + " · " + m.year + " · " + m.rt + "분";
+    el.resMatch.textContent = String(pct);
+
+    el.resChips.innerHTML = "";
+    chipsFor(ans || []).forEach(function (label) {
+      var c = document.createElement("span");
+      c.className = "chip";
+      c.textContent = label;
+      el.resChips.appendChild(c);
+    });
+
+    el.resOne.textContent = m.one;
+    el.resWhy.textContent = m.why;
+    el.resForWhom.textContent = m.forWhom;
+
+    el.resPts.innerHTML = "";
+    (m.pts || []).forEach(function (line) {
+      var li = document.createElement("li");
+      li.textContent = line;
+      el.resPts.appendChild(li);
+    });
+
+    el.resNext.textContent = m.next;
+    el.resSnack.textContent = m.snack;
+
+    el.resKw.innerHTML = "";
+    (m.kw || []).forEach(function (k) {
+      var s = document.createElement("span");
+      s.className = "kw";
+      s.textContent = "# " + k;
+      el.resKw.appendChild(s);
+    });
+
+    el.altList.innerHTML = alts.map(function (a, i) { return altHTML(a, i); }).join("");
+    el.resSummary.textContent = summarize(m, pct, alts);
+  }
+
+  el.retryBtn.addEventListener("click", function () { startQuiz(); });
+
+  /* ---------------- copy / share ---------------- */
+  function selectSummary() {
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(el.resSummary);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function fallbackCopy(msg) {
+    if (!selectSummary()) { toast("요약 박스를 길게 눌러 주세요"); return; }
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    toast(ok ? (msg || "복사했어요!") : "길게 눌러 복사해 주세요");
+  }
+
+  function copyText(text, msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(msg || "복사했어요!"); }, function () { fallbackCopy(msg); });
+    } else {
+      fallbackCopy(msg);
+    }
+  }
+
+  el.copyBtn.addEventListener("click", function () {
+    if (!current) return;
+    copyText(el.resSummary.textContent || "", "결과를 복사했어요!");
+  });
+
+  el.shareBtn.addEventListener("click", function () {
+    if (!current) return;
+    var text = el.resSummary.textContent || "";
+    if (navigator.share) {
+      navigator.share({ title: "영화 취향 추천 테스트", text: text }).then(function () {
+        toast("공유 창을 열었어요");
+      }, function (err) {
+        if (err && err.name === "AbortError") return;
+        copyText(text, "공유 문구를 복사했어요!");
+      });
+    } else {
+      copyText(text, "공유 문구를 복사했어요!");
+    }
+  });
+
+  /* ---------------- boot ---------------- */
+  paintLastButton();
+
+  /* 테스트용(노드 점검)에도 쓸 수 있게 순수 함수만 노출 */
+  window.__MOVIE_MATCH__ = {
+    MOVIES: MOVIES,
+    QUESTIONS: QUESTIONS,
+    scoreAll: scoreAll,
+    matchPercent: matchPercent,
+    summarize: summarize
+  };
+})();
+</script>
+</body>
+</html>
